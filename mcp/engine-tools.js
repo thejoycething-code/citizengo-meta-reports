@@ -150,7 +150,7 @@ async function engineSave(store, args, { who }) {
   let doc = E.mergeDoc(post.doc, args.patch || {});
   if (args.patch && 'videoIdea' in args.patch) doc = VI.applyToDoc(doc, teamById(ctx, post.team_id));
   const rights = await store.engineRights({ who, kind: 'post' });
-  const allowed = E.saveAllowed({ status: post.status, before: post.doc, after: doc, team: teamById(ctx, post.team_id), rights, handoff: H.on() });
+  const allowed = E.saveAllowed({ status: post.status, before: post.doc, after: doc, team: teamById(ctx, post.team_id), rights, handoff: H.on(), direct: H.direct() });
   if (!allowed.ok) return json({ ok: false, error: allowed.error });
   const saved = await store.engineUpdatePost(post.id, post.version, {
     doc, title: String(doc.title || post.title || ''), post_at: E.postAt(doc), updated_by: who,
@@ -185,7 +185,7 @@ async function engineStatus(store, args, { who }) {
   }
   const rights = await store.engineRights({ who, kind: 'post' });
   const handoff = H.on();
-  const t = E.transition({ from: post.status, action: args.action, doc: post.doc, team: teamById(ctx, post.team_id), rights, note: args.note, handoff });
+  const t = E.transition({ from: post.status, action: args.action, doc: post.doc, team: teamById(ctx, post.team_id), rights, note: args.note, handoff, direct: H.direct() });
   if (!t.ok) return json({ ok: false, error: t.error });
   const review = { by: who, at: new Date().toISOString(), action: args.action };
   if (args.note) review.note = String(args.note).slice(0, 2000);
@@ -481,7 +481,7 @@ async function actOn(store, ctx, item, args, who, undoMs, rightsCache) {
   }
   // Hand-off mode: the app is in Development mode, so replies and moderation
   // made through it on Facebook aren't seen by the public. Business Suite instead.
-  if (H.on() && item.platform === 'facebook') return { ok: false, error: 'Facebook replies and moderation are done in Meta Business Suite for now: the desk Inbox is read-only for Facebook while the Meta app is in Development mode.' };
+  if (H.on() && !H.isDirect('facebook') && item.platform === 'facebook') return { ok: false, error: 'Facebook replies and moderation are done in Meta Business Suite for now: the desk Inbox is read-only for Facebook while the Meta app is in Development mode.' };
   const kind = ['reply', 'private_reply'].includes(action) ? 'reply' : 'moderate';
   const rights = (rightsCache && rightsCache[kind]) || (await store.engineRights({ who, kind })).map((r) => r.account_key);
   if (!rights.includes(item.account_key)) return { ok: false, error: `You can't act for ${item.account_key}: connect Facebook with a Page role on it, or leave it for someone who has one.` };

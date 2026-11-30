@@ -187,6 +187,18 @@ async function asanaPass({ store, live, now, log, token, fetchImpl, tally, siteC
         if (t.completed) { await closePosted({ store, post, t, live, stamp, label, log, tally }); continue; }
         if (!live) { tally.would++; log(`  → ${label}: missed, would delete task ${p.asanaTaskGid}`); continue; }
         await A.deleteTask(api, p.asanaTaskGid);
+        // Already out on an account the engine posts itself: keep it, it just
+        // missed the hand-posted part.
+        if (Object.keys(post.doc.published || {}).length) {
+          await patchDoc(store, post.id, (cur) => ({
+            ...(P.allOut(cur, [], { handoff: true }).done ? { posted: { at: stamp, by: 'publisher', linksPending: true } } : {}),
+            missed: { at: stamp, due: A.dueAt(post), task: p.asanaTaskGid, partial: true },
+            posting: { asanaDeletedAt: stamp, asanaClosedAt: stamp, asanaTaskGid: null, asanaUrl: null, asanaOldTask: p.asanaTaskGid },
+          }), (cur) => (P.allOut(cur, [], { handoff: true }).done ? { status: 'posted' } : {}));
+          tally.missed = (tally.missed || 0) + 1;
+          log(`  ✓ ${label}: hand-posted part missed; task ${p.asanaTaskGid} deleted, the post stays (it is out on ${Object.keys(post.doc.published).join(', ')})`);
+          continue;
+        }
         await patchDoc(store, post.id, () => ({
           review: { by: 'publisher', at: stamp, action: 'reject', reasons: ['Missed'], note: 'Not posted within 48 hours of its time, so its Asana task was deleted. This says nothing about the draft itself.' },
           missed: { at: stamp, due: A.dueAt(post), task: p.asanaTaskGid },
@@ -214,14 +226,27 @@ async function asanaPass({ store, live, now, log, token, fetchImpl, tally, siteC
 }
 
 // The task was completed: mark the post posted, links filed by account.
+// Accounts the engine posts itself (lib/handoff.js direct) are left to the
+// publisher: until they are out too, the post stays scheduled and the
+// publisher marks it posted when they are.
 async function closePosted({ store, post, t, live, stamp, label, log, tally }) {
   const p = post.doc.posting || {};
-  const keys = E.destinations(post.doc);
+  const direct = H.direct();
+  const all = E.destinations(post.doc);
+  const mine = all.filter((k) => direct.includes(P.platformOf(null, k)));
+  const keys = all.filter((k) => !mine.includes(k));
   const urls = A.linksByKey(keys, t.links);
   const at = t.completed_at || stamp;
-  if (!live) { tally.would++; log(`  → ${label}: task completed, would mark posted (${Object.keys(urls).length} link${Object.keys(urls).length === 1 ? '' : 's'})`); return; }
+  const waiting = mine.filter((k) => !(post.doc.published || {})[k]);
+  if (!live) { tally.would++; log(`  → ${label}: task completed, would mark ${waiting.length ? `its hand-posted accounts done (waiting for ${waiting.join(', ')})` : 'posted'} (${Object.keys(urls).length} link${Object.keys(urls).length === 1 ? '' : 's'})`); return; }
   const published = {};
   for (const k of keys) if (!(post.doc.published || {})[k]) published[k] = { at, by: 'hand', byHand: true, note: 'Posted by hand from its Asana task', ...(urls[k] ? { url: urls[k] } : {}) };
+  if (waiting.length) {
+    await patchDoc(store, post.id, () => ({ published, posting: { asanaClosedAt: stamp } }));
+    tally.closed = (tally.closed || 0) + 1;
+    log(`  ✓ ${post.id}: Asana task completed; ${waiting.join(', ')} still to go out from the engine`);
+    return;
+  }
   await patchDoc(store, post.id, () => ({ published, posted: { at, by: 'asana', linksPending: keys.some((k) => !urls[k]) }, posting: { asanaClosedAt: stamp } }), () => ({ status: 'posted' }));
   await store.engineEvent({ post_id: post.id, team_id: post.team_id, who: 'publisher', action: 'posted', detail: { via: 'asana', task: p.asanaTaskGid } });
   tally.closed = (tally.closed || 0) + 1;
@@ -329,7 +354,11 @@ async function run({ store, privateKey, live, now = Date.now(), log = console.lo
           log(`  · ${id}: video is out, ${n} stored piece${n === 1 ? '' : 's'} removed`);
         } catch (e) { log(`  ! ${id}: couldn't remove the video pieces (${e.message}); they stay in storage under ${cur.team_id}/${id}`); }
       }
-      if (!done || handOnly) continue;
+      // In hand-off mode the rest goes through its Asana task: posted once
+      // that task is completed too (closePosted), or when there is none.
+      const handDone = H.on() && !!(cur.doc.posting && cur.doc.posting.asanaClosedAt);
+      const handNone = H.on() && !A.keysOf(cur.doc).length;
+      if (!done || (handOnly && !handDone && !handNone)) continue;
       await patchDoc(store, id, () => ({ posted: { at: stamp(), by: 'publisher', linksPending: true } }), () => ({ status: 'posted' }));
       await store.engineEvent({ post_id: id, team_id: cur.team_id, who: 'publisher', action: 'posted', detail: {} });
       log(`  ✓ ${id}: everything is out, marked Posted`);
