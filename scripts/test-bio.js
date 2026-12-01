@@ -150,8 +150,9 @@ eq('page: what people typed is escaped', [html.includes('<script>x'), html.inclu
 }
 {
   const R = require('../lib/bio-refresh');
-  eq('refresh: reads a page\'s title and picture', R.readPage('<html><head><title>x</title><meta property="og:title" content="Stop the Bill | CitizenGO"><meta property="og:image" content="/img/a.jpg"></head></html>', 'https://citizengo.org/en-gb/fr/1'), { title: 'Stop the Bill', image: 'https://citizengo.org/img/a.jpg' });
-  eq('refresh: a page with no title tags gives nothing', R.readPage('<title>CitizenGO</title>', 'https://citizengo.org/x'), { title: null, image: null });
+  const pick = (x) => ({ title: x.title, image: x.image });
+  eq('refresh: reads a page\'s title and picture', pick(R.readPage('<html><head><title>x</title><meta property="og:title" content="Stop the Bill | CitizenGO"><meta property="og:image" content="/img/a.jpg"></head></html>', 'https://citizengo.org/en-gb/fr/1')), { title: 'Stop the Bill', image: 'https://citizengo.org/img/a.jpg' });
+  eq('refresh: a page with no title tags gives nothing', pick(R.readPage('<title>CitizenGO</title>', 'https://citizengo.org/x')), { title: null, image: null });
   eq('refresh: when a petition is due another look', [R.due(null, now), R.due({ page_checked_at: '2026-11-02T11:00:00Z', page_title: 't', page_image: 'i' }, now), R.due({ page_checked_at: '2026-10-29T12:00:00Z', page_title: 't', page_image: 'i' }, now), R.due({ page_checked_at: '2026-11-01T06:00:00Z', page_title: 't' }, now)], [true, false, true, true]);
   eq('refresh: closed petitions with no recent post leave the saved list; pinned and removed stay', R.staleSaved({ items: [{ id: 'c' }, { id: 'k' }, { id: 'p', pinned: true }, { id: 'h', hidden: true }, { id: 'n' }] }, { auto: [{ id: 'k' }], all: [{ id: 'c', why: 'closed' }, { id: 'k', why: 'closed' }, { id: 'p', why: 'closed' }, { id: 'h', why: 'removed' }, { id: 'n', why: null }] }), ['c']);
 }
@@ -237,12 +238,76 @@ function run(url, store, headers = { host: 'x.test', 'user-agent': 'Mozilla/5.0 
     handler({ method: 'GET', url, headers }, res);
   });
 }
+// Custom links [1 Dec 2026, Chris, look B]: a Give link is the green appeal
+// banner under the top card until its last day, news is a headline list.
+{
+  eq('links: kind guessed from the address', ['https://citizengo.org/en-gb/donate/year-end', 'https://www.justgiving.com/x', 'https://www.telegraph.co.uk/news/2026/12/01/a/', 'https://example.org/news/abc', 'https://example.org/vigil'].map(B.guessKind), ['give', 'give', 'news', 'news', 'other']);
+  eq('links: days left count today, then tomorrow, last day, gone', [B.daysLeftText('2026-12-31', '2026-12-01'), B.daysLeftText('2026-12-31', '2026-12-30'), B.daysLeftText('2026-12-31', '2026-12-31'), B.daysLeftText('2026-12-31', '2027-01-01')], ['31 days left', 'Ends tomorrow', 'Last day', null]);
+  eq('links: news age', [B.ageText('2026-12-01', '2026-12-01'), B.ageText('2026-11-30', '2026-12-01'), B.ageText('2026-11-28', '2026-12-01'), B.ageText('2026-11-02', '2026-12-01')], ['Today', 'Yesterday', '3 days ago', '2 Nov']);
+  const c = B.cleanItem({ id: 'g', title: 'Give', url: 'https://citizengo.org/en-gb/donate/x', kind: 'give', blurb: 'x'.repeat(200), added: '2026-12-01' });
+  eq('links: cleanItem keeps kind, a short line and the day added', [c.kind, c.blurb.length, c.added], ['give', 140, '2026-12-01']);
+  eq('links: a petition never has a kind; unknown kinds dropped', [B.cleanItem({ url: 'https://citizengo.org/en-gb/fr/123', kind: 'give' }).kind, B.cleanItem({ url: 'https://a.org/x', kind: 'nope' }).kind], [undefined, undefined]);
+  eq('links: bio tag on citizengo.org links only, never twice', [B.bioUtm('https://citizengo.org/en-gb/donate'), B.bioUtm('https://citizengo.org/x?utm_source=fb'), B.bioUtm('https://bbc.co.uk/a')], ['https://citizengo.org/en-gb/donate?utm_source=bio&utm_medium=linkinbio', 'https://citizengo.org/x?utm_source=fb', 'https://bbc.co.uk/a']);
+  const now2 = Date.parse('2026-12-01T12:00:00Z');
+  const bio2 = { slug: 'uk', title: 'CitizenGO UK', auto: false, items: [
+    { id: 'p1', title: 'Stop the Bill', url: 'https://citizengo.org/en-gb/fr/1', petition_id: '1' },
+    { id: 'g', title: 'Keep us <going>', url: 'https://citizengo.org/en-gb/donate/ye', kind: 'give', ends: '2026-12-31', blurb: 'Every gift counts' },
+    { id: 'g2', title: 'Give monthly', url: 'https://citizengo.org/en-gb/donate/m', kind: 'give' },
+    { id: 'n', title: 'Hackney drag show row', url: 'https://www.christiantoday.com/a', kind: 'news', pub: '2026-11-29', site: 'Christian Today' },
+    { id: 'e', title: 'Advent vigil', url: 'https://example.org/vigil', kind: 'event', cd_date: '2026-12-13', cd_label: 'Vigil' },
+  ] };
+  const r2 = B.resolve(bio2, [], { now: now2 });
+  eq('links: news goes In the news, the others in Get involved', r2.shown.map((i) => [i.id, i.section]), [['p1', 'Act now'], ['g', 'Get involved'], ['g2', 'Get involved'], ['n', 'In the news'], ['e', 'Get involved']]);
+  const hero = B.pickHero(r2.shown);
+  const html = B.pageHtml({ bio: bio2, items: r2.shown, hero, heroWhy: 'first', today: r2.today });
+  const at = (x) => html.indexOf(x);
+  eq('links: the first Give link is the banner right under the top card, escaped, with days left and Give now', [at('class="hero"') < at('class="apl"'), at('class="apl"') < at('<h2>'), html.includes('Year-end appeal'), html.includes('31 days left'), html.includes('Keep us &lt;going&gt;'), html.includes('Every gift counts'), html.includes('href="/links/uk/go/g" rel="nofollow">Give now')], [true, true, true, true, true, true, true]);
+  eq('links: a second Give link is a green-edged row; news is a headline list with its site and age; the event shows its countdown', [html.includes('k-give" href="/links/uk/go/g2"'), html.includes('<div class="nl"><a class="ni" href="/links/uk/go/n"'), html.includes('Christian Today'), html.includes('2 days ago'), html.includes('Vigil in 12 days')], [true, true, true, true, true]);
+  const jan = B.resolve(bio2, [], { now: Date.parse('2027-01-01T09:00:00Z') });
+  eq('links: on 1 January the appeal has gone by itself', [jan.all.find((i) => i.id === 'g').why, B.pageHtml({ bio: bio2, items: jan.shown, hero: B.pickHero(jan.shown), today: jan.today }).includes('Year-end appeal')], ['ended', false]);
+  const solo = B.pageHtml({ bio: bio2, items: r2.shown.filter((i) => !i.petition_id), hero: null, today: r2.today });
+  eq('links: with no petition the banner takes the top card\'s place', [solo.includes('class="apl up"'), solo.includes('class="band solo"')], [true, false]);
+}
+
+// Custom links' pages are read by the refresh and kept by address; the page
+// then shows their title, picture, site and date [1 Dec 2026].
+const linksDone = (async () => {
+  const R = require('../lib/bio-refresh');
+  const jpg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+  const html = '<html><head><title>Donate | CitizenGO</title><meta property="og:title" content="Keep CitizenGO UK fighting in 2027"><meta property="og:site_name" content="CitizenGO"><meta property="og:description" content="Every gift before 31 December keeps our petitions running."><meta property="og:image" content="/img/give.jpg"><meta property="article:published_time" content="2026-11-30T09:00:00Z"></head></html>';
+  const asked = [];
+  const web = async (url) => { asked.push(url); const pic = url.endsWith('.jpg'); return { status: 200, ok: true, headers: { get: (k) => (k === 'content-type' ? (pic ? 'image/jpeg' : 'text/html; charset=utf-8') : null) }, arrayBuffer: async () => (pic ? jpg : Buffer.from(html)) }; };
+  const lookup = async () => [{ address: '104.16.1.1', family: 4 }];
+  const cache = {}, copies = [];
+  const store = {
+    async engineCacheGet(k) { return cache[k] ? { value: cache[k] } : null; },
+    async engineCacheSet(k, v) { cache[k] = v; },
+    async publicAssetPut(path) { copies.push(path); return 'https://kept/' + path; },
+    async linkPostsSince() { return []; }, async enginePosts() { return []; },
+  };
+  const team = { id: 'uk', accounts };
+  const bio3 = { slug: 'uk', title: 'CitizenGO UK', auto: false, items: [{ id: 'g', title: 'Link', url: 'https://citizengo.org/en-gb/donate/ye', kind: 'give', ends: '2026-12-31' }, { id: 'p', title: 'P', url: 'https://citizengo.org/en-gb/fr/1', petition_id: '1' }, { id: 'h', title: 'Gone', url: 'https://example.org/h', hidden: true }] };
+  const t0 = Date.parse('2026-12-01T10:00:00Z');
+  const o1 = await R.refreshLinks(store, { team, bio: bio3, now: t0, opts: { fetchImpl: web, lookup } });
+  const x = cache['bio:links:uk'].links['https://citizengo.org/en-gb/donate/ye'];
+  eq('links refresh: reads the page and keeps its picture; skips petitions and removed links', [o1.links, x.title, x.site, x.pub, /^https:\/\/kept\/bio\/links\/uk\/[0-9a-f]{12}\.jpg/.test(x.image), Object.keys(cache['bio:links:uk'].links).length], [1, 'Keep CitizenGO UK fighting in 2027', 'CitizenGO', '2026-11-30', true, 1]);
+  asked.length = 0;
+  await R.refreshLinks(store, { team, bio: bio3, now: t0 + 3600e3, opts: { fetchImpl: web, lookup } });
+  eq('links refresh: not read again within 3 days', asked.length, 0);
+  const L = await B.load(store, { team, bio: bio3, now: t0 });
+  const g = L.shown.find((i) => i.id === 'g');
+  eq('links load: the page shows the read title, kept picture, site and a line from the page', [g.title, g.image.startsWith('https://kept/'), g.site, g.blurb], ['Keep CitizenGO UK fighting in 2027', true, 'CitizenGO', 'Every gift before 31 December keeps our petitions running.']);
+  const L2 = await B.load(store, { team, bio: { ...bio3, items: [{ ...bio3.items[0], title: 'My own words', retitled: true, blurb: 'Mine' }] }, now: t0 });
+  eq('links load: a title or line typed in the desk is kept', [L2.shown[0].title, L2.shown[0].blurb], ['My own words', 'Mine']);
+})();
+
 (async () => {
   await refreshDone;
+  await linksDone;
   const realNow = Date.now; Date.now = () => now;
   const s = fakeStore();
   const page = await run('/api/bio?slug=uk', s);
-  eq('endpoint: page has a hero and lists the other buttons', [page.status, (page.body.match(/class="b[ "]/g) || []).length, page.body.includes('class="hero"'), page.headers['content-security-policy'].includes("default-src 'none'"), page.headers['content-security-policy'].includes(B.COPY_HASH)], [200, 2, true, true, true]);
+  eq('endpoint: page has a hero, the Donate link as the appeal banner, and lists the other buttons', [page.status, (page.body.match(/class="b[ "]/g) || []).length, page.body.includes('class="hero"') && page.body.includes('class="apl'), page.headers['content-security-policy'].includes("default-src 'none'"), page.headers['content-security-policy'].includes(B.COPY_HASH)], [200, 1, true, true, true]);
   eq('endpoint: a page view is counted', s.clicks.splice(0), [['uk', '_v']]);
   await run('/api/bio?slug=uk&s=ig', s);
   await run('/api/bio?slug=uk&s=evil', s);
@@ -262,7 +327,7 @@ function run(url, store, headers = { host: 'x.test', 'user-agent': 'Mozilla/5.0 
   eq('endpoint: the global link sends the UK to its page, others to the picker', [g1.status, g1.headers.location, g2.status, g2.body.includes('Choose your country'), g3.status], [302, '/links/uk', 200, true, 200]);
   eq('endpoint: unknown page is a 404', (await run('/api/bio?slug=nope', s)).status, 404);
   const hand = await run('/api/bio?slug=uk&go=don', s);
-  eq('endpoint: a hand-added button goes straight to its link and counts', [hand.status, hand.headers.location, s.clicks.splice(0)], [302, 'https://citizengo.org/en-gb/donate', [['uk', 'don']]]);
+  eq('endpoint: a hand-added button goes straight to its link and counts', [hand.status, hand.headers.location, s.clicks.splice(0)], [302, 'https://citizengo.org/en-gb/donate?utm_source=bio&utm_medium=linkinbio', [['uk', 'don']]]);
   const T = require('../lib/tracked');
   const orig = T.trackLink;
   T.trackLink = async (o) => { const p = T.plan({ petition: T.petitionOf(o.url), info: {}, platform: o.platform, mark: o.mark, who: o.who, owner: o.owner, now: o.now }); return { to: p.long, code: p.code, via: 'long' }; };
