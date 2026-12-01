@@ -3783,7 +3783,7 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-pa
     toast(a==="go"?"Publishing paused. Scheduled posts will wait.":"Publishing resumed.")
   }catch(e){toast("Couldn't reach the Content Engine ("+whyFailed(e)+").");b.disabled=false}});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("#pauseDlg").hidden){$("#pauseDlg").hidden=true;ev.stopPropagation()}},true);
-function renderConnect(){const el=$("#fbConnect");if(!el)return;if(!S.mcp||!S.teams){el.innerHTML="";return}
+function renderConnect(){const el=$("#fbConnect");if(!el)return;{const sec=$("#st-conn");if(sec)sec.hidden=!S.maintainer}if(!S.maintainer||!S.mcp||!S.teams){el.innerHTML="";return}
   if(S.connectUrl){el.innerHTML=`<a class="btn small primary" href="${esc(S.connectUrl)}" target="_blank" rel="noopener">Continue to Facebook ↗</a>`;return}
   const n=(S.connected||[]).length;el.innerHTML=`<button class="btn small" data-connect="1" title="${n?"Reconnect to refresh the Pages you can post to":"Connect your Facebook so you can approve posts for the Pages you manage"}">${n?"Facebook connected ✓":"Connect Facebook"}</button>`}
 document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-connect]");if(!b)return;b.disabled=true;
