@@ -1690,6 +1690,9 @@ input[type=date],input[type=time],input[type=datetime-local],select,input[type=s
 .qtable .qready{margin-top:4px}.qtable .qt{font-size:13.5px}
 @media (min-width:961px){.desk{grid-template-columns:330px minmax(0,1fr)!important}}
 @media (min-width:1500px){.desk{grid-template-columns:380px minmax(0,1fr)!important}}
+/* Edit post docked (Chris, 1 Dec): these posts are already approved, so the list slims down and Edit post gets the room. */
+@media (min-width:961px){body.cpdocked .desk{grid-template-columns:230px minmax(0,1fr)!important}body.cpdocked .qtable .qitem{grid-template-columns:4px 30px minmax(0,1fr)!important;padding:6px 8px 6px 0}body.cpdocked .qtable .qthumb{width:30px;height:38px}body.cpdocked .qtable .qt{font-size:12.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}body.cpdocked .newbar small,body.cpdocked .qnew small{display:none}}
+@media (min-width:1500px){body.cpdocked .desk{grid-template-columns:260px minmax(0,1fr)!important}}
 .rvtabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 20px 0}.rvtabs .src{margin-left:auto;font-size:12.5px}
 .rvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:18px;padding:12px 20px 18px;align-items:start}
 .rvstage{background:var(--sunk);border-radius:10px;padding:18px;display:flex;justify-content:center;min-width:0}
