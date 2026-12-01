@@ -69,7 +69,9 @@ async function engineMe(store, args, { who }) {
     publish_rights: rights.map((r) => r.account_key),
     connected_rights: rights.filter((r) => r.source === 'meta').map((r) => r.account_key),
     pauses: await pausesFor(store, ctx, rights),
-    handoff: H.info(),
+    // Accounts with an Asana posting calendar (lib/asana.js): handed-off posts
+    // elsewhere are posted by hand and marked posted on the desk.
+    handoff: { ...H.info(), calendars: Object.keys(require('../lib/asana').CALENDARS) },
   });
 }
 
@@ -1093,10 +1095,26 @@ async function engineSources(store, args, ctx0) {
     have_your_say: say.filter(fresh).slice(0, 6).map((c) => ({ ...c, areas: c.areas.map((a) => a.name) })),
     quiet_petitions: quiet.filter(fresh),
   };
+  // Every country (Chris, 1 Dec 2026): the run calls this for uk every
+  // morning, so the other teams to draft for come back here (lib/countries.js).
+  // A country team's own call gets its own brief.
+  const CO = require('../lib/countries');
+  const since14 = new Date(Date.now() - 14 * 864e5).toISOString();
+  const pagePosts = async (t) => {
+    const ids = (t.accounts || []).filter((a) => a.platform === 'facebook' && a.page_id).map((a) => a.page_id);
+    const rows = [];
+    for (const id of ids) rows.push(...await safe(() => store.searchPosts({ page_id: id, since: since14, limit: 6 }), []));
+    return rows.sort((a, b) => (b.views_unique || 0) - (a.views_unique || 0));
+  };
+  let countries = null, country = null;
+  if (teamId === 'uk') countries = await Promise.all(CO.draftingTeams(ctx.teams).map(async (t) => CO.briefFor(t, { posts: await pagePosts(t) })));
+  else if (CO.CFG.teams[teamId] && teamById(ctx, teamId)) { const t = teamById(ctx, teamId); country = CO.briefFor(t, { posts: await pagePosts(t) }); }
   return json({
     ok: true, team: teamId, since_days: days, parliament: parliament.slice(0, 40), parliament_error: parliamentError, key_clips: keyClips, campaigns, kits, listening, ...more,
+    ...(countries ? { countries } : {}), ...(country ? { country } : {}),
     video_limit: { base: VI.DAY_BASE, max: VI.DAY_MAX },
     rules: [
+      ...(countries && countries.length ? [CO.RULE] : []),
       'Check facts yourself (every run, every draft, Chris 1 Dec): before saving, open the source of each claim and confirm it there; only a claim you could not confirm goes in facts with status "check". Go to the ORIGINAL: when a page quotes or reports another outlet ("told the Disability News Service", "according to the BBC"), follow its link and check the words in that article; a number goes back to the primary release (Hansard, Commons Votes API, ONS, the FOI reply, the judgment). Quotes must match word for word, the speaker and role must match, and reported speech stays reported speech. Confirmed: status "verified", url = the page you checked it on (the original, not the page that quoted it), source = "Checked <date> against <outlet>, <date of piece>: \'<the exact words found>\'". Wrong: fix the words in every platform, the card and cardOptions, then verify the corrected claim. Use free, public pages only; a paywall, login, block or captcha means you stop for that claim (never work around one) and leave it "check" with source saying why ("DNS article paywalled", "no original found; only Right To Life UK quoting it"). Say in the run summary how many facts you checked yourself and how many are left for a person.',
       `Video ideas: up to ${VI.DAY_BASE} a day, and up to ${VI.DAY_MAX} when there is good enough content from at least two kinds of source (parliament, campaign, news, own). Give every video idea its videoIdea.source; engine_create refuses beyond the limit.`,
       'Existing footage is welcome: put it in videoIdea.footage [{ url, from, to, who, title }] and use route clip. Parliament footage stays fair and in context: no cuts that change meaning, no mocking.',

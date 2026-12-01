@@ -59,6 +59,7 @@
     "test:ig": "node scripts/test-ig.js",
     "test:ig-weekly": "node scripts/test-ig-weekly.js",
     "test:engine": "node scripts/test-engine.js",
+    "test:countries": "node scripts/test-countries.js",
     "test:fb-connect": "node scripts/test-fb-connect.js",
     "test:publish": "node scripts/test-publish.js",
     "test:rights-check": "node scripts/test-rights-check.js",

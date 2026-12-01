@@ -1699,7 +1699,21 @@ input[type=date],input[type=time],input[type=datetime-local],select,input[type=s
 .rvstage{background:var(--sunk);border-radius:10px;padding:18px;display:flex;justify-content:center;min-width:0}
 .rvpost{width:100%;max-width:460px;box-shadow:0 1px 4px rgba(20,30,50,.08)}
 .rvpost.x{border-radius:16px}.rvpost.x .rvpic{padding:0 12px 8px}.rvpost.x .rvpic canvas{border-radius:14px}
-.rvpic canvas,.rvpic .inopic{width:100%;height:auto;display:block}.rvpic .inopic{padding:14px;color:var(--muted);font-size:13px;background:var(--surface);border-top:1px solid var(--line)}
+.rvpic canvas,.rvpic .inopic{width:100%;height:auto;display:block}
+.pvx:has(.pvcar){aspect-ratio:auto;overflow:visible}.pvx .pvcar img{height:auto}
+.pvcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px}.pvcar img{flex:0 0 100%;width:100%;scroll-snap-align:start}.pvcarn{display:block;padding:2px 10px}
+.rvcar{min-width:0}.rvcarw{position:relative}
+.rvtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.rvtrack::-webkit-scrollbar{display:none}
+.rvtrack:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rvpic .rvtrack canvas{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.rvnav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1d2330;font-size:20px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rvnav.prev{left:8px}.rvnav.next{right:8px}.rvnav:disabled{opacity:0;pointer-events:none}
+.rvcount{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px}
+.rvstrip{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:thin}
+.rvstrip button{flex:0 0 54px;padding:0;border:2px solid transparent;border-radius:6px;background:none;cursor:pointer;line-height:0}
+.rvstrip button[aria-current="true"]{border-color:var(--accent)}
+.rvpic .rvstrip canvas{width:100%;height:auto;border-radius:4px}
+.rvxnote{padding:4px 2px 0}.rvpic .inopic{padding:14px;color:var(--muted);font-size:13px;background:var(--surface);border-top:1px solid var(--line)}
 .rvreact{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding:7px;color:var(--muted);font-weight:700;font-size:12.5px}
 .rvvid{width:100%;max-width:320px}
 .rvside{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -2509,6 +2523,9 @@ function rvPreview(d,pic,sp,top){const vid=isVidIdea(d);const ps=rvPlats(d);cons
   const txt=short(asPosts(textFor(d,tab)).map(x=>withLink(x,d,tab)).filter(Boolean).join("\n\n— next post in the thread —\n\n"));
   const cmK=tab==="facebook"?"facebookComment":tab==="instagram"?"instagramComment":null;const cm=cmK&&textFor(d,cmK)?short(withLink(asPosts(textFor(d,cmK)).join("\n"),d,tab)):"";
   const xl=tab==="x"?asPosts(textFor(d,"x")).map(x=>xLen(withLink(x,d,"x"))):[];
+  /* Carousels show every slide (Chris, 1 Dec 2026): swipe or use the arrows, with all slides in a strip below. */
+  {const car=cardFor(d,tab);const n=car.template==="carousel"?(car.slides||[]).length:0;
+   if(!vid&&n>1&&/id="card"/.test(pic))pic=`<div class="rvcar" role="group" aria-roledescription="carousel" aria-label="${n} slides"><div class="rvcarw"><div class="rvtrack" tabindex="0" aria-label="Slides: scroll sideways">${car.slides.map((_,i)=>`<canvas data-rvslide="${i}" data-rvplat="${tab}" width="1080" height="1080" role="img" aria-label="Slide ${i+1} of ${n}"></canvas>`).join("")}</div><button class="rvnav prev" data-rvnav="-1" aria-label="Previous slide">‹</button><button class="rvnav next" data-rvnav="1" aria-label="Next slide">›</button><span class="rvcount" aria-live="polite">1 / ${n}</span></div><div class="rvstrip">${car.slides.map((_,i)=>`<button data-rvgo="${i}" aria-label="Show slide ${i+1}"${i?"":' aria-current="true"'}><canvas data-rvthumb="${i}" width="10" height="10"></canvas></button>`).join("")}</div>${tab==="x"&&n>4?`<div class="src rvxnote">X takes up to 4 images a post: the rest go in the replies.</div>`:""}</div>`}
   const tabs=vid?"":`<div class="rvtabs" role="group" aria-label="Network">${ps.map(p=>`<button class="tab" data-platform="${p}" aria-pressed="${p===tab}">${{facebook:"Facebook",instagram:"Instagram",x:"X"}[p]}</button>`).join("")}<span class="src">${esc(when)}</span></div>`;
   const post=vid?`<div class="rvvid">${pic}</div>`:`<div class="cp-post rvpost ${tab}"><div class="cp-who"><span class="av">GO</span><div><b>${esc(tab==="x"?"@"+String(nm).replace(/^@/,""):nm)}</b><small>${esc(when)}${tab==="x"&&xl.length?` · ${xl.map(n=>n+"/280").join(", ")}`:""}</small></div></div>
      ${tab==="instagram"?`<div class="rvpic">${pic}</div><div class="cp-ptx">${esc(txt)||'<span class="src">No words for Instagram yet</span>'}</div>`:`<div class="cp-ptx">${esc(txt)||`<span class="src">No words for ${tab==="x"?"X":"Facebook"} yet</span>`}</div><div class="rvpic">${pic}</div>`}
@@ -2628,7 +2645,7 @@ document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-st
 function asanaStage(d){const g=d.posting||{};if(d.status==="posted")return["Posted","ok"];if(g.asanaError)return["Task failed","bad"];
   if(d.status==="scheduled"){if(hoOverdue(d)){const m=Math.round((Date.now()-Date.parse(g.at))/60e3);return[`Overdue ${m<120?m+" min":Math.round(m/60)+" h"}`,"bad"]}return["Ready to Post","ok"]}
   if(d.status==="hold")return g.asanaTaskGid||g.asanaUrl?["In Progress","warn"]:["No task yet","warn"];return null}
-function asanaCard(d,st){if(!HO())return"";const g=d.posting||{};const sg=asanaStage(d);const at=g.at||g.suggestedAt;const ds=g.destinations||defaultDests(d);
+function asanaCard(d,st){if(!HO())return"";if(hoNoCal(d)){const tm=(S.teams||[]).find(x=>x.id===S.team);return `<section class="rvbox asbox"><h3>Posting</h3><span class="src">${esc(tm?tm.name:"This team")} has no Asana posting calendar yet, so no task is made. ${st==="hold"?"Once it's finished and handed off, post":"Post"} it by hand in Business Suite or on X, then use Mark as posted.</span></section>`}const g=d.posting||{};const sg=asanaStage(d);const at=g.at||g.suggestedAt;const ds=g.destinations||defaultDests(d);
   /* lib/asana.js assigns Scotland-only posts to Tobias, the rest to Chris */
   const who=ds.length&&ds.every(k=>/^sc-/.test(k))?"Tobias":"Chris";
   return `<section class="rvbox asbox"><h3>Asana</h3>${sg?`<span class="rp ${sg[1]}">${esc(sg[0])}</span>`:""}
@@ -2646,9 +2663,9 @@ function renderDetail0(){
   const el=$("#detail");
   if(!d||!filtered().includes(d)){el.innerHTML=S.drafts.length?"":emptyState("none","Drafts open here","Pick one from the list.");return}
   const st=d.status||"pending";
-  if(isIdea(d)||st==="rejected"){el.innerHTML=ideaView(d,st);if(!d.fbTextOnly)drawCard(d,null,null);savePrefs();return}
+  if(isIdea(d)||st==="rejected"){el.innerHTML=ideaView(d,st);if(!d.fbTextOnly)drawCard(d,null,null);drawRvSlides(d);document.querySelectorAll(".rvtrack").forEach(rvMark);savePrefs();return}
   if(isFinish(d)&&S.db&&cpDockable()){el.innerHTML=`<div class="cpdockph" aria-hidden="true"></div>`;savePrefs();cpDockOpen(d);return}
-  if(isFinish(d)&&S.db){el.innerHTML=finishOpener(d,st);if(!d.fbTextOnly)drawCard(d,null,null);savePrefs();return}
+  if(isFinish(d)&&S.db){el.innerHTML=finishOpener(d,st);if(!d.fbTextOnly)drawCard(d,null,null);drawRvSlides(d);document.querySelectorAll(".rvtrack").forEach(rvMark);savePrefs();return}
   if(isFinish(d)){el.innerHTML=finishView(d,st);{const r=$("#ready");if(r)r.outerHTML=readyBox(d)}drawCard(d,null,S.gPreview?.id===d.id?S.gPreview.card:null);drawThumbs(d);savePrefs();markPlatform(S.platform);refreshLane();return}
   const slides=d.card?.template==="carousel"?d.card.slides.length:1;
   if(S.platform==="all")S.platform="facebook";const ALL=false;const pf=PLATFORMS.find(p=>p.key===S.platform)||PLATFORMS[0];
@@ -3110,7 +3127,15 @@ document.addEventListener("change",async ev=>{const t=ev.target;const d=S.drafts
   if(t.matches&&t.matches("[data-wig-same]")){if(t.checked){S.perPlat=false;if(!samePlatforms(d)){try{await S.db.doc("drafts/"+d.id).update({cards:null});toast("Same graphic everywhere again")}catch(e){failToast(e,"Couldn't change it")}}}else S.perPlat=true;renderDetail();return}
   if(t.matches&&t.matches("[data-wig-pick]")){const p=t.dataset.wigPick;const o=(d.cardOptions||[]).find(x=>x.id===t.value);
     try{await S.db.doc("drafts/"+d.id).update({cards:{[p]:o?JSON.parse(JSON.stringify(o.card)):null}});toast(o?`${p}: “${String(o.label||"").replace(/^(AI|Set|Previous) · /,"")}”`:`${p}: the main graphic`)}catch(e){failToast(e,"Couldn't change it")}renderDetail()}});
-function drawThumbs(d){document.querySelectorAll("canvas[data-plat]").forEach(cv=>{try{drawCard(d,cv,S.gPreview?.id===d.id&&cv.classList.contains("pimg")?S.gPreview.card:cardFor(d,cv.dataset.plat))}catch(e){}});document.querySelectorAll("canvas[data-opt]").forEach(cv=>{const o=(d.cardOptions||[]).find(x=>x.id===cv.dataset.opt);if(o)drawCard(d,cv,o.card)});document.querySelectorAll("canvas[data-story]").forEach(cv=>{const s=(d.story||[])[+cv.dataset.story];if(s)drawCard(d,cv,s)});document.querySelectorAll("canvas[data-prev]").forEach(cv=>{const h=(d.history||[]).slice(-1)[0];const c=cv.dataset.prev==="1"?h?.card:curCard(d);if(c)try{drawCard(d,cv,c)}catch(e){}})}
+function drawRvSlides(d){document.querySelectorAll("canvas[data-rvslide]").forEach(cv=>{const c=cardFor(d,cv.dataset.rvplat);const k=S.slide;try{S.slide=+cv.dataset.rvslide;drawCard(d,cv,c)}catch(e){}finally{S.slide=k}
+  const th=document.querySelector(`canvas[data-rvthumb="${cv.dataset.rvslide}"]`);if(th){th.width=cv.width/8;th.height=cv.height/8;try{th.getContext("2d").drawImage(cv,0,0,th.width,th.height)}catch(e){}}})}
+function rvSlideAt(tr){return Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth))}
+function rvMark(tr){const car=tr.closest(".rvcar");if(!car)return;const n=tr.children.length;const i=Math.min(n-1,Math.max(0,rvSlideAt(tr)));const c=car.querySelector(".rvcount");if(c)c.textContent=`${i+1} / ${n}`;car.querySelectorAll("[data-rvgo]").forEach(b=>{if(+b.dataset.rvgo===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});const pv=car.querySelector(".rvnav.prev"),nx=car.querySelector(".rvnav.next");if(pv)pv.disabled=i===0;if(nx)nx.disabled=i===n-1}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-rvnav],[data-rvgo]");if(!b)return;const tr=b.closest(".rvcar")?.querySelector(".rvtrack");if(!tr)return;ev.preventDefault();
+  const i=b.dataset.rvgo!=null?+b.dataset.rvgo:rvSlideAt(tr)+(+b.dataset.rvnav);tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})});
+document.addEventListener("scroll",ev=>{const tr=ev.target;if(tr&&tr.classList&&tr.classList.contains("rvtrack"))rvMark(tr)},true);
+document.addEventListener("keydown",ev=>{const tr=ev.target;if(!(tr&&tr.classList&&tr.classList.contains("rvtrack"))||!["ArrowLeft","ArrowRight"].includes(ev.key))return;ev.preventDefault();tr.scrollTo({left:(rvSlideAt(tr)+(ev.key==="ArrowRight"?1:-1))*tr.clientWidth,behavior:"smooth"})});
+function drawThumbs(d){drawRvSlides(d);document.querySelectorAll(".rvtrack").forEach(rvMark);document.querySelectorAll("canvas[data-plat]").forEach(cv=>{try{drawCard(d,cv,S.gPreview?.id===d.id&&cv.classList.contains("pimg")?S.gPreview.card:cardFor(d,cv.dataset.plat))}catch(e){}});document.querySelectorAll("canvas[data-opt]").forEach(cv=>{const o=(d.cardOptions||[]).find(x=>x.id===cv.dataset.opt);if(o)drawCard(d,cv,o.card)});document.querySelectorAll("canvas[data-story]").forEach(cv=>{const s=(d.story||[])[+cv.dataset.story];if(s)drawCard(d,cv,s)});document.querySelectorAll("canvas[data-prev]").forEach(cv=>{const h=(d.history||[]).slice(-1)[0];const c=cv.dataset.prev==="1"?h?.card:curCard(d);if(c)try{drawCard(d,cv,c)}catch(e){}})}
 function commentBox(d,force){
   if(!force&&S.platform!=="facebook")return"";
   const c=textFor(d,"facebookComment");const own=!!(d.own&&S.db&&!S.ro);if(!c&&!own)return"";
@@ -3709,13 +3734,16 @@ function teamDests(){const t=(S.teams||[]).find(x=>x.id===S.team);const a=t&&t.a
 /* Hand-off mode (8 Nov 2026): the engine publishes nothing itself while the Meta app is in Development mode.
    Approving hands the post to a person through its Asana task; they post it in Business Suite or on X. */
 function HO(){return !!(S.handoff&&S.handoff.on)}
+/* Every country drafts now (1 Dec 2026), but only some have an Asana posting calendar (lib/asana.js CALENDARS).
+   Elsewhere a handed-off post gets no task: someone posts it by hand, then Mark as posted. */
+function hoNoCal(d){const cs=S.handoff&&S.handoff.calendars;if(!Array.isArray(cs))return false;const ds=((d.posting||{}).destinations)||defaultDests(d);return !ds.some(k=>cs.includes(k))}
 function schedBtn(){return HO()?"Hand off":"Schedule"}
 function schedWord(){return HO()?"Handed off":"Scheduled"}
 function hoOverdue(d){if(!HO()||d.status!=="scheduled")return false;const at=Date.parse((d.posting||{}).at||"");return Number.isFinite(at)&&Date.now()-at>((S.handoff.overdue_minutes||30)*60e3)}
 function hoDirect(){return (S.handoff&&S.handoff.direct)||[]}
 function hoSplit(d){const dir=hoDirect(),ds=((d.posting||{}).destinations)||[],accs=[].concat(...(S.teams||[]).map(t=>t.accounts||[])),pf=k=>{const a=accs.find(x=>x.key===k);return a?a.platform:/-fb$/.test(k)?"facebook":/-ig$/.test(k)?"instagram":"x"};return {self:ds.filter(k=>dir.includes(pf(k))),hand:ds.filter(k=>!dir.includes(pf(k)))}}
 function hoSelfTag(d){const sp=hoSplit(d);if(!sp.self.length)return "";const pub=d.published||{},out=sp.self.filter(k=>pub[k]).length;return `<span class="qf" title="The engine posts these itself: ${esc(sp.self.join(", "))}">${out===sp.self.length?"Facebook out":"Facebook posts itself"}</span>`}
-function hoTag(d){const g=d.posting||{};const sp=hoSplit(d);if(!sp.hand.length)return hoSelfTag(d);return `${hoSelfTag(d)}${g.asanaClosedAt?`<span class="qf">Asana done</span>`:g.asanaUrl?`<a class="qf" href="${esc(g.asanaUrl)}" target="_blank" rel="noopener" title="Post it from its Asana task, then complete the task">Asana task ↗</a>`:g.asanaError?`<span class="qf c" title="${esc(g.asanaError.message||"")}">Asana task failed</span>`:`<span class="qf" title="The Mac Mini makes its Asana task within 5 minutes">Task coming</span>`}${hoOverdue(d)?`<span class="qf c" title="Its time passed over ${S.handoff.overdue_minutes||30} minutes ago and the task isn't closed: chase it">Overdue</span>`:""}`}
+function hoTag(d){const g=d.posting||{};const sp=hoSplit(d);if(!sp.hand.length)return hoSelfTag(d);if(hoNoCal(d))return `${hoSelfTag(d)}<span class="qf" title="No Asana posting calendar for this team yet: post it by hand, then Mark as posted">Post by hand</span>${hoOverdue(d)?`<span class="qf c" title="Its time passed over ${S.handoff.overdue_minutes||30} minutes ago and it isn't marked posted">Overdue</span>`:""}`;return `${hoSelfTag(d)}${g.asanaClosedAt?`<span class="qf">Asana done</span>`:g.asanaUrl?`<a class="qf" href="${esc(g.asanaUrl)}" target="_blank" rel="noopener" title="Post it from its Asana task, then complete the task">Asana task ↗</a>`:g.asanaError?`<span class="qf c" title="${esc(g.asanaError.message||"")}">Asana task failed</span>`:`<span class="qf" title="The Mac Mini makes its Asana task within 5 minutes">Task coming</span>`}${hoOverdue(d)?`<span class="qf c" title="Its time passed over ${S.handoff.overdue_minutes||30} minutes ago and the task isn't closed: chase it">Overdue</span>`:""}`}
 function locked(k){if(HO())return false;if(!S.rights)return false;const t=(S.teams||[]).find(x=>x.id===S.team);const acc=t&&(t.accounts||[]).find(a=>a.key===k);const plat=acc?acc.platform:(/-x$/.test(k)?"x":"meta");return plat!=="x"&&!S.rights.includes(k)}
 /* Pause everything (A switch on the Calendar queue, B chip + red line on
    every view, C confirm with scope). Pausing never deletes or changes a
@@ -4008,16 +4036,18 @@ document.addEventListener("click",ev=>{const b=ev.target.closest('[data-act="apN
 function cardURL(d,card){const cv=document.createElement("canvas");try{drawCard(d,cv,card||curCard(d));return cv.toDataURL("image/jpeg",0.85)}catch(e){return ""}}
 const PV_TABS=[["facebook","Facebook"],["instagram","Instagram"],["x","X"],["story","Story"],["places","Every placement"]];
 function openPreview(tab){S.pv=tab||S.platform||"facebook";if(S.pv==="all")S.pv="facebook";renderPreview();$("#pvDlg").hidden=false}
-function renderPreview(){const d=S.drafts.find(x=>x.id===S.openId);if(!d)return;const img=cardURL(d);const names=Object.fromEntries(teamDests());
+function slideURLs(d){const c=curCard(d);if(c.template!=="carousel"||(c.slides||[]).length<2)return null;const k=S.slide;try{return c.slides.map((_,i)=>{S.slide=i;return cardURL(d,c)})}finally{S.slide=k}}
+function pvMedia(img,all){return all?`<div class="pvcar">${all.map((u,i)=>`<img src="${u}" alt="Slide ${i+1} of ${all.length}">`).join("")}</div><small class="src pvcarn">${all.length} slides: scroll sideways</small>`:img?`<img src="${img}" alt="">`:""}
+function renderPreview(){const d=S.drafts.find(x=>x.id===S.openId);if(!d)return;const img=cardURL(d);const all=slideURLs(d);const names=Object.fromEntries(teamDests());
   const acct=pl=>{const k=((d.posting||{}).destinations||defaultDests(d)).find(x=>leadOf(x)===(pl==="facebook"?"fb":pl==="instagram"?"ig":"x"));return names[k]||"Citizen GO UK"};
   const tabs=`<div class="tabs">${PV_TABS.map(([k,l])=>`<button class="tab" data-pv="${k}" aria-pressed="${S.pv===k}">${l}</button>`).join("")}</div>`;
   const phone=inner=>`<div class="pvphone">${inner}</div>`;let body="";
   if(S.pv==="facebook"){const t=withLink(asPosts(textFor(d,"facebook"))[0]||"",d,"facebook");const c=textFor(d,"facebookComment");
-    body=phone(`<div class="pvhead"><i>CG</i><b>${esc(acct("facebook"))}</b><small>Just now · 🌍</small></div><div class="pvtext clamp3">${esc(t)}</div><small class="pvmore">See more</small>${img?`<img src="${img}" alt="">`:""}<div class="pvbar">${sideSvg("thumb",14)}Like · 💬 Comment · ↗ Share</div>${c?`<div class="pvcomment"><i>CG</i><span><b>${esc(acct("facebook"))}</b> ${esc(withLink(c,d,"facebook"))}</span></div>`:""}`)+`<p class="src">Facebook shows about 3 lines before "See more"; the first comment goes straight under the post.</p>`}
+    body=phone(`<div class="pvhead"><i>CG</i><b>${esc(acct("facebook"))}</b><small>Just now · 🌍</small></div><div class="pvtext clamp3">${esc(t)}</div><small class="pvmore">See more</small>${pvMedia(img,all)}<div class="pvbar">${sideSvg("thumb",14)}Like · 💬 Comment · ↗ Share</div>${c?`<div class="pvcomment"><i>CG</i><span><b>${esc(acct("facebook"))}</b> ${esc(withLink(c,d,"facebook"))}</span></div>`:""}`)+`<p class="src">Facebook shows about 3 lines before "See more"; the first comment goes straight under the post.</p>`}
   else if(S.pv==="instagram"){const t=withLink(asPosts(textFor(d,"instagram"))[0]||"",d,"instagram");const col=((d.posting||{}).collaborators||[]);
-    body=phone(`<div class="pvhead"><i>CG</i><b>${esc(acct("instagram"))}${col.length?` and ${col.map(h=>"@"+esc(h)).join(", ")}`:""}</b></div>${img?`<img src="${img}" alt="">`:""}<div class="pvbar">♡ 💬 ➤ <span style="float:right">🔖</span></div><div class="pvtext"><b>${esc(acct("instagram"))}</b> ${esc(t.length>125?t.slice(0,125)+"…":t)}</div>${t.length>125?'<small class="pvmore">more</small>':""}`)+`<p class="src">Instagram shows about 125 characters before "more"; links in captions don't click, so the ask points to the link in bio.</p>`}
+    body=phone(`<div class="pvhead"><i>CG</i><b>${esc(acct("instagram"))}${col.length?` and ${col.map(h=>"@"+esc(h)).join(", ")}`:""}</b></div>${pvMedia(img,all)}<div class="pvbar">♡ 💬 ➤ <span style="float:right">🔖</span></div><div class="pvtext"><b>${esc(acct("instagram"))}</b> ${esc(t.length>125?t.slice(0,125)+"…":t)}</div>${t.length>125?'<small class="pvmore">more</small>':""}`)+`<p class="src">Instagram shows about 125 characters before "more"; links in captions don't click, so the ask points to the link in bio.</p>`}
   else if(S.pv==="x"){const posts=asPosts(textFor(d,"x"));
-    body=phone(posts.map((t,i)=>`<div class="pvhead"><i>CG</i><b>${esc(acct("x"))}</b><small>${i?"· reply":""}</small></div><div class="pvtext">${esc(withLink(t,d,"x"))}</div>${i===0&&img?`<div class="pvx"><img src="${img}" alt=""></div>`:""}`).join('<hr style="border:0;border-top:1px solid var(--line)">'))+`<p class="src">X crops a 4:5 image to 16:9 in the timeline: what's outside the middle band is hidden until tapped.</p>`}
+    body=phone(posts.map((t,i)=>`<div class="pvhead"><i>CG</i><b>${esc(acct("x"))}</b><small>${i?"· reply":""}</small></div><div class="pvtext">${esc(withLink(t,d,"x"))}</div>${i===0&&(img||all)?`<div class="pvx">${pvMedia(img,all)}</div>`:""}`).join('<hr style="border:0;border-top:1px solid var(--line)">'))+`<p class="src">X crops a 4:5 image to 16:9 in the timeline: what's outside the middle band is hidden until tapped.</p>`}
   else if(S.pv==="story"){const fr=d.story||[];
     body=fr.length?`<div class="pvstories">${fr.map((f,i)=>`<div class="pvstory">${(f.frame==="poll"||f.options)?'<span class="pvwarn">Poll sticker: add it in the app</span>':""}<img src="${cardURL(d,f)}" alt="Story frame ${i+1}"></div>`).join("")}</div><p class="src">Stories are 9:16. Stickers (polls, links) can't be added through Meta's API, so add those in the app.</p>`:`<p class="src">This post has no Story frames.</p>`}
   else{const P=[["Facebook feed","4 / 5",""],["Instagram feed","4 / 5",""],["Instagram grid","3 / 4","Top and bottom trimmed"],["Reel cover","9 / 16","Sides trimmed: keep text in the middle"],["Story","9 / 16","Sides trimmed: keep text above the caption area"],["X timeline","16 / 9","X crops 4:5 to 16:9: the top and bottom are hidden"]];

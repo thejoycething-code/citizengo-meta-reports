@@ -1,0 +1,36 @@
+{
+  "why": "Every country gets suggested posts (Chris, 1 Dec 2026). The morning run drafts for these teams after UK and Scotland, in each team's language, and reads this list through engine_sources (team uk), so the runbook on the Air needs no change.",
+  "volume": {
+    "note": "Per country per day, a lighter start than UK's 3-12 so the morning run in Chris's own Claude still finishes. 0 is fine when nothing passes the house rules.",
+    "mon": 3, "weekday": 2, "weekend": 1
+  },
+  "news_approved": true,
+  "news_approved_by": "Chris, 1 Dec 2026 (decision card in the thread \"Draft suggested posts for every country\")",
+  "news_note": "Google News for each country (its edition and language) is a new source and needs Chris's OK. Until news_approved is true, country drafts use only our own material: the Page's recent posts, its live CitizenGO petitions, international petitions and key dates.",
+  "skip": ["uk", "scotland", "test"],
+  "teams": {
+    "global": { "lang": "en", "language": "English", "gl": "US" },
+    "mx": { "lang": "es", "language": "Mexican Spanish", "gl": "MX" },
+    "ie": { "lang": "en", "language": "Irish English", "gl": "IE" },
+    "africa": { "lang": "en", "language": "English (Kenya and Nigeria first)", "gl": "KE" },
+    "au": { "lang": "en", "language": "Australian English", "gl": "AU" },
+    "ca": { "lang": "en", "language": "Canadian English", "gl": "CA" },
+    "us": { "lang": "en", "language": "American English", "gl": "US" },
+    "qc": { "lang": "fr", "language": "Québec French", "gl": "CA" },
+    "uses": { "lang": "es", "language": "US Spanish", "gl": "US" },
+    "ar": { "lang": "es", "language": "Argentine Spanish", "gl": "AR" },
+    "br": { "lang": "pt", "language": "Brazilian Portuguese", "gl": "BR" },
+    "es": { "lang": "es", "language": "Spanish (Spain)", "gl": "ES" },
+    "fr": { "lang": "fr", "language": "French", "gl": "FR" },
+    "be": { "lang": "nl", "language": "Flemish Dutch", "gl": "BE" },
+    "nl": { "lang": "nl", "language": "Dutch", "gl": "NL" },
+    "de": { "lang": "de", "language": "German", "gl": "DE" },
+    "at": { "lang": "de", "language": "Austrian German", "gl": "AT" },
+    "ch": { "lang": "de", "language": "Swiss German (standard written German, ss not ß)", "gl": "CH" },
+    "it": { "lang": "it", "language": "Italian", "gl": "IT" },
+    "pl": { "lang": "pl", "language": "Polish", "gl": "PL" },
+    "hu": { "lang": "hu", "language": "Hungarian", "gl": "HU" },
+    "sk": { "lang": "sk", "language": "Slovak", "gl": "SK" },
+    "hr": { "lang": "hr", "language": "Croatian", "gl": "HR" }
+  }
+}
