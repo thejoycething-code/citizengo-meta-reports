@@ -269,6 +269,27 @@ async function attachMedia({ store, api, gid, post, done, log, label }) {
   return out;
 }
 
+async function staleSweep({ store, live, now, log, tally }) {
+  const posts = await store.enginePosts({ statuses: P.STALE_STATUSES, limit: 500 });
+  const stamp = new Date(now).toISOString();
+  for (const post of posts) {
+    if (!P.staleDraft(post, now)) continue;
+    if (!live) { tally.would++; log(`  → ${post.id}: stale, would move it to the Bin`); continue; }
+    const from = post.status;
+    let saved = null;
+    for (let i = 0; i < 3 && !saved; i++) {
+      const cur = i ? await store.enginePost(post.id) : post;
+      if (!cur || !P.staleDraft(cur, now)) break; // someone acted on it meanwhile
+      const doc = E.mergeDoc(cur.doc, { review: { by: 'publisher', at: stamp, action: 'reject', reasons: ['Not used'], note: 'Cleared automatically: nobody acted on it for 36 hours and its time had passed. Restore it from the Bin if you still want it.' }, cleared: { at: stamp, from, why: 'stale' } });
+      saved = await store.engineUpdatePost(post.id, cur.version, { status: 'rejected', doc, updated_by: 'publisher' });
+    }
+    if (!saved) continue;
+    await store.engineEvent({ post_id: post.id, team_id: post.team_id, who: 'publisher', action: 'stale', detail: { from } });
+    tally.stale = (tally.stale || 0) + 1;
+    log(`  ✓ ${post.id}: stale (${from}), moved to the Bin`);
+  }
+}
+
 // runner: 'mini' (every 5 minutes) or 'cloud' (the Vercel backup, every 15).
 // minLateMs: leave anything due more recently than this to the other runner,
 // so the backup only steps in when the Mini hasn't.
@@ -369,6 +390,11 @@ async function run({ store, privateKey, live, now = Date.now(), log = console.lo
     try { await videoComments({ store, privateKey, now, log, fetchImpl, runner }); }
     catch (e) { log(`  ! video comments: ${e.message}`); }
   }
+  // Stale drafts to the Bin (P.staleDraft). Both runners do it; the version
+  // check means only one wins. A task in Finishing's early Asana task is then
+  // cancelled by the Asana pass below (step 'cancel').
+  try { await staleSweep({ store, live, now, log, tally }); }
+  catch (e) { log(`  ! stale drafts: ${e.message}`); }
   // Hand-off mode: the Asana tasks (Mini only, where the token is).
   if (asanaToken) {
     try { await asanaPass({ store, live, now, log, token: asanaToken, fetchImpl: asanaFetch || fetch, tally, ...(siteCount ? { siteCount } : {}) }); }
