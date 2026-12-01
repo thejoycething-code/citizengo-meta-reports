@@ -74,6 +74,7 @@
     "test:desk-ai": "node scripts/test-desk-ai.js",
     "publish": "node collector/publish.js",
     "publish:dry": "node collector/publish.js --dry-run",
-    "test:adspend": "node scripts/test-adspend.js"
+    "test:adspend": "node scripts/test-adspend.js",
+    "test:clip-queue": "node scripts/test-clip-queue.js"
   }
 }

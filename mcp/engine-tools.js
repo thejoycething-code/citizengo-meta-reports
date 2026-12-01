@@ -1047,6 +1047,17 @@ async function engineSources(store, args, ctx0) {
     }
     campaigns = Object.values(by).sort((a, b) => b.signatures - a.signatures).slice(0, 8);
   } catch (e) { campaigns = []; }
+  // Key-debate clips (Chris, 1 Dec 2026): speeches the Mini already cut from a
+  // debate the Parliamentary Monitor watched live (collector/clip-queue.js
+  // suggest), for the run to offer as footage. Cutting is the Mini's, on request.
+  let keyClips = [];
+  try {
+    const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+    keyClips = (await D.docsList('videoRequests', { team: teamId, limit: 500 })).map((r) => r.data || {})
+      .filter((c) => c.kind === 'suggestion' && c.team === teamId && c.status === 'suggested' && String(c.dated || '') >= since)
+      .map((c) => ({ url: c.url, from: c.start, to: c.end, who: c.who || null, party: c.party || null, title: c.title || null, quote: c.quote || null, dated: c.dated || null, place: c.place || null }))
+      .slice(0, 20);
+  } catch (e) { keyClips = []; }
   let kits = [];
   try { kits = (await D.docsList('kits', { team: teamId })).map((r) => ({ id: r.id, ...r.data })).filter((k) => k.team === teamId && k.status === 'requested'); }
   catch (e) { kits = []; }
@@ -1083,12 +1094,13 @@ async function engineSources(store, args, ctx0) {
     quiet_petitions: quiet.filter(fresh),
   };
   return json({
-    ok: true, team: teamId, since_days: days, parliament: parliament.slice(0, 40), parliament_error: parliamentError, campaigns, kits, listening, ...more,
+    ok: true, team: teamId, since_days: days, parliament: parliament.slice(0, 40), parliament_error: parliamentError, key_clips: keyClips, campaigns, kits, listening, ...more,
     video_limit: { base: VI.DAY_BASE, max: VI.DAY_MAX },
     rules: [
       'Check facts yourself (every run, every draft, Chris 1 Dec): before saving, open the source of each claim and confirm it there; only a claim you could not confirm goes in facts with status "check". Go to the ORIGINAL: when a page quotes or reports another outlet ("told the Disability News Service", "according to the BBC"), follow its link and check the words in that article; a number goes back to the primary release (Hansard, Commons Votes API, ONS, the FOI reply, the judgment). Quotes must match word for word, the speaker and role must match, and reported speech stays reported speech. Confirmed: status "verified", url = the page you checked it on (the original, not the page that quoted it), source = "Checked <date> against <outlet>, <date of piece>: \'<the exact words found>\'". Wrong: fix the words in every platform, the card and cardOptions, then verify the corrected claim. Use free, public pages only; a paywall, login, block or captcha means you stop for that claim (never work around one) and leave it "check" with source saying why ("DNS article paywalled", "no original found; only Right To Life UK quoting it"). Say in the run summary how many facts you checked yourself and how many are left for a person.',
       `Video ideas: up to ${VI.DAY_BASE} a day, and up to ${VI.DAY_MAX} when there is good enough content from at least two kinds of source (parliament, campaign, news, own). Give every video idea its videoIdea.source; engine_create refuses beyond the limit.`,
       'Existing footage is welcome: put it in videoIdea.footage [{ url, from, to, who, title }] and use route clip. Parliament footage stays fair and in context: no cuts that change meaning, no mocking.',
+      'Key debate clips (key_clips, Chris 1 Dec): speeches the Mini already cut from a key debate. Prefer them for Parliament video: put the clip in videoIdea.footage exactly as given ({ url, from, to, who, title }) with route clip and rights_ok true, on the post about that speech. Never cut, render or download video yourself: the desk\'s Cut it sends the request to the Mini, which cuts it for free and attaches it to the post.',
       'A speech from parliament becomes a post with doc.source (kind parliament, ref, who, party, title, quote, dated, place) and, when it would work as one, a video idea (standalone: false, same source). Whether the post backs or challenges the speaker follows from what they said and our position on the issue; never attack the person.',
       'Listening (every run): each listening.signals item is a candidate draft. Opponent posts, ad bursts and converging opponent pushes get a counter with facts (title "Counter: <who>: <one line>"), never quoting or linking the opponent; ally posts get a rework in our own words (title "Rework: <who>: <one line>"); a gap gets a post on that topic (title "Gap: <topic>"). Use the signal\'s petition as the ask when it fits; skip a signal when last shows a post on that topic in the last 2 days unless the story is new; a desk request already filed for it wins. A climbing petition on our side can be a share; opponents_news is context only, never linked. Say in the summary how many signals there were and which became drafts.',
       'Petitions near 100,000 (listening.petitions_near_100k): draft one post for each. If the petition is on our side, a push to get it over the line (at 100,000 signatures Parliament considers it for a debate) with its link, title "Petition push: <title>". If it is against us, a post making our case on the issue, never linking or naming the petition as a target, title "Answer: <title>". Give the post doc.source = { kind: "parliament", ref (the item\'s ref), title, url }, so it is never drafted twice.',
