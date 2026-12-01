@@ -1910,7 +1910,7 @@ body.vsopen{overflow:hidden}
 #cpDlg.dock:not(.full) .cp-top h2{font-size:18px}
 .cpdockph{min-height:calc(100vh - 140px)}
 /* Link in bio upgrades (12 Nov 2026) */
-.biorow{align-items:flex-start}.biorow .bioth{width:52px;height:52px;border-radius:10px}.biorow .biograb{align-self:center}.biotl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.biotl .biot{flex:1 1 220px}.biobad{font-size:12px;font-weight:700;color:var(--warn,#b5600b);background:var(--sunk);border-radius:999px;padding:1px 8px}.biosrcl{font-size:12px}
+.biorow{align-items:flex-start}.biorow .bioth{width:52px;height:52px;border-radius:10px}.biorow .biograb{align-self:center}.biotl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.biotl .biot{flex:1 1 220px}.biobad{font-size:12px;font-weight:700;color:var(--warn,#b5600b);background:var(--sunk);border-radius:999px;padding:1px 8px}.biosrcl{font-size:12px}.biokind{font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--sunk);color:var(--fg)}.biokind.give{background:#1b7343;color:#fff}.biokind.event{background:var(--danger,#b4282e);color:#fff}.bionew{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}.bionew label{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:600}.bionew input[type=url],.bionew input[type=text]{font:inherit;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:6px 9px;background:var(--surface);color:var(--fg);flex:1 1 220px;min-width:0}.bionew select,.bionew input[type=date],.biomenub input.bioblurb{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);padding:4px 6px;max-width:100%}.biomenub input.bioblurb{flex:1 1 220px;min-width:0}.biopeek{display:flex;gap:10px;align-items:center;border:1px dashed var(--line);border-radius:10px;padding:8px}.biopeek img,.biopeek .bioth{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none}.biopeek b{display:block}
 .biomenu{position:relative}.biomenu>summary{list-style:none;cursor:pointer;min-width:34px;text-align:center}.biomenu>summary::-webkit-details-marker{display:none}.biomenub{position:absolute;right:0;top:calc(100% + 4px);z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:10px;display:flex;flex-direction:column;gap:8px;width:min(340px,80vw)}
 .biohealth{display:flex;flex-direction:column;gap:8px}.biochk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}.biochk>span:first-of-type{flex:1 1 260px;min-width:0}.biodot{width:10px;height:10px;border-radius:50%;flex:none}.biodot.r{background:#c23a3a}.biodot.y{background:#d18a1c}.biodot.g{background:#2e9b5f}
 .biopv{position:sticky;top:12px;display:flex;flex-direction:column;gap:8px}.biopvbar{display:flex;justify-content:space-between;align-items:center;gap:8px}.biophone2{background:#11151f;border-radius:34px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}.biophone2 iframe{display:block;width:100%;height:620px;border:0;border-radius:26px;background:#fff}
@@ -4744,12 +4744,13 @@ function tlBio(){if(TL.bio&&TL.bio.team!==S.team){TL.bio=null;TL.bioDirty=false;
     return `<div class="biorow${off?" off":""}${B.hero===i.id?" hero":""}" draggable="true" data-bio-k="${k}"><span class="biograb" aria-hidden="true" title="Drag to move">⋮⋮</span>
       ${i.image?`<img class="bioth" src="${esc(i.image)}" alt="" referrerpolicy="no-referrer">`:`<span class="bioth none" aria-hidden="true">${esc((i.title||"?")[0])}</span>`}
       <div class="biomain"><span class="biotl"><input type="text" class="biot" data-bio-title="${k}" value="${esc(i.title)}" maxlength="100" aria-label="Button title">${bad}</span>
-      <span class="src">${tag}</span>${src?`<span class="src biosrcl">${src} · <a href="${esc(i.url)}" target="_blank" rel="noopener">open</a></span>`:`<span class="src biosrcl"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.url.replace(/^https:\/\//,"").slice(0,40))}</a></span>`}${hint}</div>
+      <span class="src">${!pet&&i.kind?`<span class="biokind ${esc(i.kind)}">${esc(BIO_KIND[i.kind]||i.kind)}</span> ${i.kind==="give"&&i.shown&&B.items.find(o=>o.shown&&o.kind==="give"&&!o.petition_id)===i?"<b>The green banner under the top card</b>"+(i.ends?`, until ${esc(i.ends)}`:", no end date")+" · ":""}${i.site?esc(i.site)+" · ":""}`:""}${tag}</span>${src?`<span class="src biosrcl">${src} · <a href="${esc(i.url)}" target="_blank" rel="noopener">open</a></span>`:`<span class="src biosrcl"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.url.replace(/^https:\/\//,"").slice(0,40))}</a></span>`}${hint}</div>
       <span class="bioclk bioc1"><b>${anN(i.clicks||0)}</b><small class="src">clicks</small></span>${pet?`<span class="bioclk"><b>${i.signatures==null?"—":anN(i.signatures)}</b><small class="src">signed</small></span>`:""}
       <details class="biomenu" data-bio-menu="${esc(i.id)}"${TL.bioMenu===i.id?" open":""}><summary class="btn small" aria-label="More for ${esc(i.title)}">⋯</summary><div class="biomenub">
         <span class="bioacts"><button class="btn small" data-bio-mv="-1" data-k="${k}"${k===0?" disabled":""}>Move up</button><button class="btn small" data-bio-mv="1" data-k="${k}"${k===B.items.length-1?" disabled":""}>Move down</button></span>
         <span class="bioacts"><button class="btn small" data-bio-flag="pinned" data-k="${k}" aria-pressed="${!!i.pinned}">Pin to the top</button><button class="btn small" data-bio-flag="featured" data-k="${k}" aria-pressed="${!!i.featured}">Make it the top card</button></span>
         ${pet?`<span class="bioacts"><button class="btn small" data-bio-flag="closed" data-k="${k}" aria-pressed="${!!i.closed}">Closed</button><button class="btn small" data-bio-flag="won" data-k="${k}" aria-pressed="${!!i.won}">Won</button><button class="btn small" data-bio-copy="${esc(url)}/p/${esc(i.petition_id)}" title="A link whose preview shows this petition's picture and total">Copy share card link</button>${i.retitled&&i.page_title?`<button class="btn small" data-bio-untitle="${k}">Use the petition's own title</button>`:""}</span>`:""}
+        ${pet?"":`<span class="bioacts"><label class="src">Kind <select data-bio-kind="${k}" aria-label="Kind">${Object.entries(BIO_KIND).map(([v,l])=>`<option value="${v}"${(i.kind||"other")===v?" selected":""}>${l}</option>`).join("")}</select></label>${i.kind==="give"?`<input type="text" class="bioblurb" data-bio-blurb="${k}" value="${esc(i.blurb||"")}" maxlength="140" placeholder="Line under it, e.g. Every gift before 31 December counts" aria-label="Line under the appeal">`:""}</span>`}
         ${i.won?"":`<label class="src">Section <select data-bio-sec="${k}" aria-label="Section">${secs.map(s=>`<option${(i.section||"")===s?" selected":""}>${esc(s)}</option>`).join("")}</select></label>`}
         <label class="src">Last day it shows <input type="date" data-bio-ends="${k}" value="${esc(i.ends||"")}"></label>
         <span class="bioacts"><input type="text" data-bio-cdl="${k}" value="${esc(i.cd_label||"")}" maxlength="40" placeholder="Countdown, e.g. Council decides" aria-label="Countdown words"><input type="date" data-bio-cdd="${k}" value="${esc(i.cd_date||"")}" aria-label="Countdown date">${(TL.bioParl||[]).length?`<select data-bio-parl="${k}" aria-label="Use a Parliament date"><option value="">Use a Parliament date…</option>${TL.bioParl.map((p,n)=>`<option value="${n}">${esc(p.when)} · ${esc(String(p.title).slice(0,60))}</option>`).join("")}</select>`:""}</span>
@@ -4787,13 +4788,47 @@ function tlBio(){if(TL.bio&&TL.bio.team!==S.team){TL.bio=null;TL.bioDirty=false;
   ${B.bio.saved?health:""}
   <div class="biowrap"><div class="biocol">
     <section class="rsbox"><h3>Buttons, in page order</h3>${B.items.map(row).join("")||'<p class="src" style="margin:0">No campaigns linked in the last 30 days yet. Add a link below.</p>'}
-      <div class="bioadd"><input type="text" id="bioNewT" placeholder="Button title, e.g. Pray for Maria" maxlength="100" aria-label="New button title"><input type="url" id="bioNewU" placeholder="https://…" aria-label="New button link"><select id="bioNewS" aria-label="Section">${secs.map(s=>`<option>${esc(s)}</option>`).join("")}</select><button class="btn small" data-bio-add>Add a link</button></div></section>
+      ${bioAddHtml(secs)}</section>
     ${B.bio.saved?stats:""}
     ${B.bio.saved?`<section class="rsbox"><h3>Put it in your bios</h3><p class="src" style="margin:0">Use the same words in every bio, and each platform's own address so we can see which bio works. A tick shows once a visit arrives from it. The QR code uses its own.</p><label class="biobioline">Bio words <textarea data-bio-line rows="2" maxlength="160" placeholder="Sign, share, pray. Our live petitions 👇">${esc(set.bio_line||"")}</textarea><span class="src">${(set.bio_line||"").length}/160 · fits Instagram (150) when under 150</span></label>${set.bio_line?`<span class="bioacts"><button class="btn small" data-bio-copy="${esc(set.bio_line)}" data-bio-what="Bio words">Copy the bio words</button></span>`:""}${addr}<p class="src" style="margin:0">For everyone: <code>${esc(location.origin)}/links</code> sends each visitor to their own country's page.</p></section>`:""}
     <section class="rsbox" id="bioPage"><h3>The page</h3><div class="biosets"><label>Title <input type="text" data-bio-set="title" value="${esc(B.bio.title)}" maxlength="60"></label><label>Line under it <input type="text" data-bio-set="intro" value="${esc(B.bio.intro)}" maxlength="160" placeholder="e.g. Stand up for life, family and freedom"></label><label>Address <span class="src">/links/</span><input type="text" data-bio-set="slug" value="${esc(B.bio.slug)}" maxlength="31" style="width:9em"></label>
       <label>Donate link <input type="url" data-bio-url="donate_url" value="${esc(set.donate_url||"")}" placeholder="https://citizengo.org/…"></label><label>Emails sign-up link <input type="url" data-bio-url="emails_url" value="${esc(set.emails_url||"")}" placeholder="https://citizengo.org/…"></label><label>WhatsApp channel <input type="url" data-bio-url="whatsapp_url" value="${esc(set.whatsapp_url||"")}" placeholder="https://whatsapp.com/channel/…"></label>
       <label class="lg"><input type="checkbox" data-bio-set="auto"${B.bio.auto?" checked":""}> Fill with recent campaigns</label>${box("totals","Show signature totals (Bluebook)")}${box("quiet","Take petitions off after 14 days with no signatures")}${box("grid","Show our latest Instagram posts")}${box("socials","Show our social icons")}</div></section></div>
     ${phone}</div>`}
+
+// Custom links [1 Dec 2026, Chris, look B]: paste a link, the desk reads its
+// page (title, picture, site) and guesses what it is. A Give link is the
+// green appeal banner under the top card until its last day (the end of
+// this month unless changed); news goes in the In the news headline list.
+const BIO_KIND={give:"Give",news:"News",event:"Event",other:"Other"};
+function bioMonthEnd(){const d=new Date();return new Date(Date.UTC(d.getFullYear(),d.getMonth()+1,0)).toISOString().slice(0,10)}
+function bioAddHtml(secs){const P=TL.bioPeek||{};const d=P.data||{};const kind=P.kind||d.kind;
+  const pv=P.loading?`<div class="biopeek"><span class="bioth none">…</span><span class="src">Reading the page…</span></div>`:d.url?`<div class="biopeek">${d.image?`<img src="${esc(d.image)}" alt="" referrerpolicy="no-referrer">`:`<span class="bioth none" aria-hidden="true">${esc((d.title||d.site||"?")[0])}</span>`}<span><b>${esc(d.title||"No title found: type one below")}</b><span class="src">${esc(d.site||"")}${d.pub?` · ${esc(d.pub)}`:""}${d.problem?` · ${esc(d.problem)}`:" · title and picture from the page, kept up to date"}</span></span></div>`:"";
+  const pet=kind==="petition";
+  return `<div class="bionew"><b>Add a link</b><label>Link <input type="url" id="bioNewU" value="${esc(P.url||"")}" placeholder="Paste a link: a donation page, a news article, an event…" aria-label="New link"></label>${pv}
+  ${d.url||P.url?`<label>Title <input type="text" id="bioNewT" value="${esc(P.typed||"")}" maxlength="100" placeholder="${esc(d.title||"Button title")}"> <span class="src">blank uses the page's own</span></label>
+  ${pet?`<span class="src">That's a petition: it joins Act now with its total and picture.</span>`:`<label>Kind <select id="bioNewK">${Object.entries(BIO_KIND).map(([v,l])=>`<option value="${v}"${(kind||"other")===v?" selected":""}>${l}</option>`).join("")}</select> <span class="src">${{give:"the green banner under the top card, with a Give now button",news:"the In the news headline list",event:"a row with its date",other:"a row in Get involved"}[kind||"other"]}</span></label>`}
+  ${kind==="give"?`<label>Line under it <input type="text" id="bioNewB" value="${esc(P.blurb||"")}" maxlength="140" placeholder="${esc(d.desc?String(d.desc).slice(0,80):"e.g. Every gift before 31 December keeps us going")}"> <span class="src">${d.desc?"blank uses the page's own":"optional"}</span></label>`:""}
+  <span class="bioacts"><label>Shows until <input type="date" id="bioNewE" value="${esc(P.ends||"")}"></label><span class="src">${kind==="give"?"It counts down the days left and comes off by itself after this day.":"Blank keeps it on the page."}</span></span>
+  ${!pet&&kind!=="give"&&kind!=="news"?`<label>Section <select id="bioNewS">${secs.map(s=>`<option${s===(kind==="event"?"Pray with us":"Get involved")?" selected":""}>${esc(s)}</option>`).join("")}</select></label>`:""}
+  <span class="bioacts"><button class="btn small primary" data-bio-add${P.loading?" disabled":""}>Add to the page</button></span>`:""}</div>`}
+async function bioPeek(u){const P=TL.bioPeek=(TL.bioPeek&&TL.bioPeek.url===u?TL.bioPeek:{url:u});if(!u){TL.bioPeek=null;renderTools();return}
+  if(!/^https:\/\/\S+\.\S+/.test(u)){toast("Links start with https://");return}
+  P.loading=true;renderTools();
+  try{const r=await eng("engine_bio",{team:TL.bio.team,action:"peek",url:u});if(TL.bioPeek!==P)return;P.data=r;P.kind=P.kind||r.kind;if(P.kind==="give"&&!P.ends)P.ends=bioMonthEnd()}
+  catch(e){if(TL.bioPeek===P)P.data={url:u,problem:whyFailed(e),kind:"other"}}
+  finally{if(TL.bioPeek===P){P.loading=false;renderTools()}}}
+function bioAdd(){const P=TL.bioPeek||{};const u=($("#bioNewU")||{}).value?$("#bioNewU").value.trim():P.url;const d=P.data||{};
+  if(!u||!/^https:\/\/\S+\.\S+/.test(u)){toast("Paste a link starting with https://");return}
+  const typed=(($("#bioNewT")||{}).value||P.typed||"").trim();const title=typed||d.title;
+  if(!title){toast("That page has no title we could read: type one.");return}
+  const kind=P.kind||d.kind||"other";const pet=kind==="petition";const sel=$("#bioNewS");
+  const today=new Date().toISOString().slice(0,10);
+  const it={id:"l"+Date.now().toString(36),title,url:u,auto:false,shown:true,clicks:0,touched:true,retitled:!!typed,title_src:typed?null:"page",image:d.image||null,site:d.site||null,added:today,ends:(($("#bioNewE")||{}).value||P.ends||null)};
+  if(!pet){it.kind=kind;it.section=kind==="news"?"In the news":kind==="give"?"Get involved":(sel?sel.value:"Get involved");const b=(($("#bioNewB")||{}).value||P.blurb||"").trim();if(kind==="give"&&b)it.blurb=b}
+  else it.section="Act now";
+  TL.bio.items.unshift(it);TL.bioOrdered=true;TL.bioPeek=null;
+  toast(kind==="give"?"Added: it's the green banner under the top card.":"Added to the page.");bioSoon();renderTools()}
 
 // Changes save themselves [12 Nov 2026]: a short pause after the last change.
 function bioSoon(){TL.bioDirty=true;if(!TL.bio||!TL.bio.bio.saved)return;clearTimeout(bioSoon._t);bioSoon._t=setTimeout(bioSave,900)}
@@ -4803,11 +4838,11 @@ function bioEdit(k,f){const i=TL.bio.items[Number(k)];if(!i)return;f(i);i.touche
 function bioMove(from,to){const a=TL.bio.items;if(to<0||to>=a.length||from===to)return;const [x]=a.splice(from,1);a.splice(to,0,x);TL.bioOrdered=true;bioSoon();bioView()}
 // Redraw, unless someone is typing in the tool: then only the preview and the
 // save note change, and the rest waits until they leave the field.
-function bioTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest("#toolsBody, .tlbody, main")&&a.matches("input[type=text],input[type=url],textarea")&&a.closest("[data-bio-k], .biosets, .bioadd"))}
+function bioTyping(){const a=document.activeElement;return !!(a&&a.closest&&a.closest("#toolsBody, .tlbody, main")&&a.matches("input[type=text],input[type=url],textarea")&&a.closest("[data-bio-k], .biosets, .bioadd, .bionew"))}
 function bioView(){if(TL.tab!=="bio")return;if(bioTyping()){TL.bioLater=true;const f=document.querySelector(".biophone2 iframe"),pv=bioPv(TL.bio);if(f&&pv&&f.srcdoc!==pv)f.srcdoc=pv;const n=document.querySelector(".biosave");if(n)n.textContent=TL.bioSaving?"Saving…":TL.bioDirty?"Changes not saved yet":"All changes saved";return}TL.bioLater=false;renderTools()}
 document.addEventListener("focusout",()=>{if(TL.bioLater)setTimeout(()=>{if(TL.bioLater&&!bioTyping())bioView()},0)});
 async function bioSave(){const B=TL.bio;if(!B)return;if(TL.bioSaving){TL.bioAgain=true;return}const first=!B.bio.saved;
-  const items=B.items.filter(i=>TL.bioOrdered||!i.auto||i.saved||i.touched||i.pinned||i.hidden||i.featured||i.ends||i.closed||i.won||i.cd_date||i.retitled).map(({id,title,url,petition_id,pinned,featured,hidden,closed,won,won_at,section,starts,ends,cd_date,cd_label,auto,retitled,title_src})=>({id,title,url,petition_id,pinned,featured,hidden,closed,won,won_at,section:won?null:section,starts,ends,cd_date,cd_label,auto,retitled,title_src}));
+  const items=B.items.filter(i=>TL.bioOrdered||!i.auto||i.saved||i.touched||i.pinned||i.hidden||i.featured||i.ends||i.closed||i.won||i.cd_date||i.retitled).map(({id,title,url,petition_id,pinned,featured,hidden,closed,won,won_at,section,starts,ends,cd_date,cd_label,auto,retitled,title_src,kind,blurb,added})=>({id,title,url,petition_id,pinned,featured,hidden,closed,won,won_at,section:won?null:section,starts,ends,cd_date,cd_label,auto,retitled,title_src,kind:petition_id?undefined:kind,blurb,added}));
   TL.bioSaving=true;TL.bioDirty=false;TL.bioSaveErr=null;bioView();
   try{const r=await eng("engine_bio",{team:B.team,action:"save",slug:B.bio.slug,title:B.bio.title,intro:B.bio.intro,auto:B.bio.auto,settings:B.bio.settings||{},items});
     if(TL.bioAgain||TL.bioDirty){TL.bio.preview=r.preview}else{TL.bio=r;TL.bioOrdered=false}if(first)toast("Published. It now updates itself.")}
@@ -4823,14 +4858,20 @@ document.addEventListener("click",ev=>{if(!TL.bio)return;
   const th=ev.target.closest("[data-bio-theme]");if(th){TL.bioDark=th.dataset.bioTheme==="1";renderTools();return}
   const fx=ev.target.closest("[data-bio-fix]");if(fx){const k=TL.bio.items.findIndex(i=>i.id===fx.dataset.bioFix);const inp=document.querySelector(`[data-bio-title="${k}"]`);if(inp){inp.scrollIntoView({block:"center"});inp.focus();inp.select()}return}
   const ut=ev.target.closest("[data-bio-untitle]");if(ut){bioEdit(ut.dataset.bioUntitle,i=>{i.retitled=false;if(i.page_title)i.title=i.page_title});return}
-  if(ev.target.closest("[data-bio-add]")){const t=$("#bioNewT").value.trim(),u=$("#bioNewU").value.trim(),s=$("#bioNewS").value;if(!t||!/^https:\/\/\S+\.\S+/.test(u)){toast("Give the button a title and a link starting with https://");return}
-    TL.bio.items.push({id:"l"+Date.now().toString(36),title:t,url:u,section:s,auto:false,shown:true,clicks:0,touched:true,retitled:true});bioSoon();renderTools();return}
+  if(ev.target.closest("[data-bio-add]")){bioAdd();return}
   if(ev.target.closest("[data-bio-save]")){bioSave();return}
   const c=ev.target.closest("[data-bio-copy]");if(c){try{navigator.clipboard.writeText(c.dataset.bioCopy);toast(`${c.dataset.bioWhat||"Link"} copied.`)}catch(e){toast(c.dataset.bioCopy)}}});
 document.addEventListener("change",ev=>{if(!TL.bio)return;const t=ev.target;
   if(t.matches("[data-bio-title]")){bioEdit(t.dataset.bioTitle,i=>{const v=t.value.trim();if(v&&v!==i.title){i.title=v;i.retitled=true;i.title_bad=null}})}
   else if(t.matches("[data-bio-ends]")){bioEdit(t.dataset.bioEnds,i=>{i.ends=t.value||null})}
   else if(t.matches("[data-bio-sec]")){bioEdit(t.dataset.bioSec,i=>{i.section=t.value})}
+  else if(t.matches("[data-bio-kind]")){bioEdit(t.dataset.bioKind,i=>{i.kind=t.value;if(t.value==="give"&&!i.ends)i.ends=bioMonthEnd();if(t.value==="news"&&(!i.section||i.section==="Get involved"))i.section="In the news"})}
+  else if(t.matches("[data-bio-blurb]")){bioEdit(t.dataset.bioBlurb,i=>{i.blurb=t.value.trim()||null})}
+  else if(t.matches("#bioNewU")){bioPeek(t.value.trim())}
+  else if(t.matches("#bioNewK")){const P=TL.bioPeek||(TL.bioPeek={});P.kind=t.value;if(t.value==="give"&&!P.ends)P.ends=bioMonthEnd();renderTools()}
+  else if(t.matches("#bioNewE")){(TL.bioPeek||(TL.bioPeek={})).ends=t.value||null}
+  else if(t.matches("#bioNewT")){(TL.bioPeek||(TL.bioPeek={})).typed=t.value.trim()}
+  else if(t.matches("#bioNewB")){(TL.bioPeek||(TL.bioPeek={})).blurb=t.value.trim()}
   else if(t.matches("[data-bio-cdd]")){bioEdit(t.dataset.bioCdd,i=>{i.cd_date=t.value||null})}
   else if(t.matches("[data-bio-cdl]")){bioEdit(t.dataset.bioCdl,i=>{i.cd_label=t.value.trim()||null})}
   else if(t.matches("[data-bio-parl]")){const p=(TL.bioParl||[])[Number(t.value)];if(p)bioEdit(t.dataset.bioParl,i=>{i.cd_date=String(p.when).slice(0,10);i.cd_label=i.cd_label||"Parliament decides"})}
@@ -4838,6 +4879,7 @@ document.addEventListener("change",ev=>{if(!TL.bio)return;const t=ev.target;
   else if(t.matches("[data-bio-opt]")){TL.bio.bio.settings={...(TL.bio.bio.settings||{}),[t.dataset.bioOpt]:t.checked};bioSoon();bioView()}
   else if(t.matches("[data-bio-line]")){TL.bio.bio.settings={...(TL.bio.bio.settings||{}),bio_line:t.value.trim().slice(0,160)||null};bioSoon();bioView()}
   else if(t.matches("[data-bio-set]")){const k=t.dataset.bioSet;TL.bio.bio[k]=k==="auto"?t.checked:k==="slug"?t.value.trim().toLowerCase():t.value;bioSoon();bioView()}});
+document.addEventListener("paste",ev=>{const t=ev.target;if(!TL.bio||!t||!t.matches||!t.matches("#bioNewU"))return;setTimeout(()=>{const v=t.value.trim();if(/^https:\/\/\S+\.\S+/.test(v)){t.blur();bioPeek(v)}},0)});
 let bioDrag=null;
 document.addEventListener("dragstart",ev=>{const r=ev.target.closest&&ev.target.closest("[data-bio-k]");if(!r||!TL.bio)return;bioDrag=Number(r.dataset.bioK);ev.dataTransfer.effectAllowed="move";try{ev.dataTransfer.setData("text/plain",String(bioDrag))}catch(e){}});
 document.addEventListener("dragover",ev=>{if(bioDrag==null)return;const r=ev.target.closest&&ev.target.closest("[data-bio-k]");if(r){ev.preventDefault();ev.dataTransfer.dropEffect="move"}});
