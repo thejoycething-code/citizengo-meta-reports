@@ -1893,7 +1893,10 @@ body.vsopen{overflow:hidden}
 #cpDlg.dock{inset:auto;position:fixed;border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:30;box-shadow:0 1px 3px rgba(16,24,40,.06)}
 #cpDlg.dock.full{inset:0;border-radius:0;z-index:60}
 #cpDlg.dock:not(.full) .cp-cols{grid-template-columns:58px minmax(0,1fr) minmax(260px,32%)}
-#cpDlg.dock:not(.full) .cp-cols:not(.accfold){grid-template-columns:200px minmax(0,1fr) minmax(240px,28%)}
+#cpDlg.dock:not(.full) .cp-cols,#cpDlg.dock:not(.full) .cp-cols:not(.accfold){grid-template-columns:minmax(0,1fr) minmax(260px,32%)}#cpDlg.dock:not(.full) .cp-acc{display:none}
+.cp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.cp-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 5px;font-size:12.5px;cursor:pointer;background:var(--surface);user-select:none}
+.cp-chip input{position:absolute;opacity:0;width:1px;height:1px}.cp-chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}.cp-chip:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.cp-av img,.cp-who .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 #cpDlg.dock:not(.full) .cp-top h2{font-size:18px}
 .cpdockph{min-height:calc(100vh - 140px)}
 /* Link in bio upgrades (12 Nov 2026) */
@@ -2313,7 +2316,7 @@ function revisedBox(d,st){if(!["pending","changes"].includes(st))return"";const 
 function tabWarn(d,p){const v=asPosts(textFor(d,p)).map(t=>withLink(t||"",d,p));let w="",why="";
   if(p==="x"){const over=v.map(xLen).filter(n=>n>280);if(over.length){w=`${Math.max(...over)}/280`;why="An X post is over 280 characters"}}
   else if(p==="instagram"){const t=v[0]||"";const tags=(t.match(/#\w+/g)||[]).length;if(tags>5){w=`#${tags}`;why=`${tags} hashtags; 5 at most`}else if([...t].length>2200){w=`${[...t].length}`;why="Over Instagram's 2,200 characters"}}
-  else{const t=v[0]||"";const n=[...t].length;if(!d.fbTextOnly&&/https?:\/\//.test(textFor(d,"facebook")||"")){w="link";why="The link belongs in the first comment (F2)"}else if(t&&(n<120||n>700)){w=`${n}`;why="Our best Facebook posts run 120–700 characters"}}
+  else{const t=v[0]||"";const n=[...t].length;if(!d.fbTextOnly&&/https?:\/\//.test(textFor(d,"facebook")||"")){w="link";why="The link belongs in the first comment (F2)"}else if(t&&n<120){w=`${n}`;why="Facebook posts under 120 characters do less well"}}
   return w?` <span class="tw" title="${esc(why)}">⚠ ${esc(w)}</span>`:""}
 /* 10: zoom and compare */
 function openZoom(d,optId){const z=$("#zoom");const cur=curCard(d);const o=optId?(d.cardOptions||[]).find(x=>x.id===optId):null;
@@ -2731,8 +2734,8 @@ function postBox(t,i,n,pf,d){
   <div class="pfoot"><span>${n>1?`Post ${i+1} of ${n}`:""}${canEdit?`<span class="iehint">Click the text to edit</span>`:""}</span><span class="${over?"over":""}">${len}${pf.limit?` / ${pf.limit}`:""} characters${over?" · too long":""}</span></div></div>`;
 }
 function allView(d){return `<div class="allgrid">${PLATFORMS.map(pf=>{const posts=asPosts(textFor(d,pf.key));return `<div class="allcol"><div class="allh"><b>${pf.label}</b>${tabWarn(d,pf.key)}<button class="btn small" data-act="copyP" data-p="${pf.key}">Copy</button></div>${posts.map((t,i)=>postBox(t,i,posts.length,pf,d)).join("")}${pf.key==="facebook"&&textFor(d,"facebookComment")?`<div class="src allc"><b>First comment:</b> ${esc(withLink(textFor(d,"facebookComment"),d,"facebook"))}</div>`:""}</div>`}).join("")}</div>`}
-function ieCountText(p,v,d){const t=withLink(v,d,p);if(p==="x"){const n=xLen(t);return `${n} / 280${n>280?" · too long":""}`}const n=[...t].length;if(p==="instagram"){const tags=(t.match(/#\w+/g)||[]).length;return `${n} / 2,200 · ${tags} hashtag${tags===1?"":"s"}${tags>5?" (5 max)":""}`}return `${n} · Facebook works best at 120–700`}
-const RULES={F1:"Video wherever we have footage",F2:"Facebook: link in the first comment",F3:"Link post for clicks (UK only)",F4:"Album or carousel for explainers",F5:"X: link in a reply",F6:"X: thread starter or image",L1:"Facebook 120–700 characters",L2:"Instagram 150–1,200 characters",L3:"X: use the full 280",C1:"Lead with a named person",C2:"Outside voices carry it",C3:"Fast, short reaction with video",C4:"Reuse a winner from another Page",C5:"Contrast shows the injustice",C6:"No standalone 'join us' or 'eve of' posts",C7:"Victory posts are for retention",C8:"Quotes get shared",C9:"Numbers as proof, not the hook",R1:"No engagement bait",R2:"Name the action in the ask",R3:"Counts only when big or near goal",R4:"Front-load a petition's first 24 hours",R5:"Show the cost, not fury",R6:"Plain words",R7:"Add our own angle when adapting",R8:"Instagram: 5 hashtags max",H1:"Recency: news from the last 7 days",H2:"Ask matches the campaign's status",H3:"Ask only where a petition exists",H4:"No repeats from our English accounts (6 weeks)",H5:"No predictions about opponents",H6:"Roundups as X threads",H7:"Monthly wins album",H8:"Impact first on social",H9:"Campaigning voice",H10:"Wins album celebrates supporters",H11:"Politicians shown in action",H12:"Petition judged on its page",E1:"Evergreen: biology statements",E2:"Evergreen: right to life",E3:"Evergreen: fetal development",E4:"Evergreen: truth in one sentence",E5:"Evergreen: faith in sport and public life",E6:"Evergreen: heroes for life",E7:"Evergreen: lost potential",E8:"Evergreen: babies saved",E9:"Evergreen: daily number",E10:"Evergreen: credible voices"};
+function ieCountText(p,v,d){const t=withLink(v,d,p);if(p==="x"){const n=xLen(t);return `${n} / 280${n>280?" · too long":""}`}const n=[...t].length;if(p==="instagram"){const tags=(t.match(/#\w+/g)||[]).length;return `${n} / 2,200 · ${tags} hashtag${tags===1?"":"s"}${tags>5?" (5 max)":""}`}return `${n}${n<120?" · under 120 does less well":""}`}
+const RULES={F1:"Video wherever we have footage",F2:"Facebook: link in the first comment",F3:"Link post for clicks (UK only)",F4:"Album or carousel for explainers",F5:"X: link in a reply",F6:"X: thread starter or image",L1:"Facebook at least 120 characters (long is fine)",L2:"Instagram 150–1,200 characters",L3:"X: use the full 280",C1:"Lead with a named person",C2:"Outside voices carry it",C3:"Fast, short reaction with video",C4:"Reuse a winner from another Page",C5:"Contrast shows the injustice",C6:"No standalone 'join us' or 'eve of' posts",C7:"Victory posts are for retention",C8:"Quotes get shared",C9:"Numbers as proof, not the hook",R1:"No engagement bait",R2:"Name the action in the ask",R3:"Counts only when big or near goal",R4:"Front-load a petition's first 24 hours",R5:"Show the cost, not fury",R6:"Plain words",R7:"Add our own angle when adapting",R8:"Instagram: 5 hashtags max",H1:"Recency: news from the last 7 days",H2:"Ask matches the campaign's status",H3:"Ask only where a petition exists",H4:"No repeats from our English accounts (6 weeks)",H5:"No predictions about opponents",H6:"Roundups as X threads",H7:"Monthly wins album",H8:"Impact first on social",H9:"Campaigning voice",H10:"Wins album celebrates supporters",H11:"Politicians shown in action",H12:"Petition judged on its page",E1:"Evergreen: biology statements",E2:"Evergreen: right to life",E3:"Evergreen: fetal development",E4:"Evergreen: truth in one sentence",E5:"Evergreen: faith in sport and public life",E6:"Evergreen: heroes for life",E7:"Evergreen: lost potential",E8:"Evergreen: babies saved",E9:"Evergreen: daily number",E10:"Evergreen: credible voices"};
 function rulesBox(d){
   const r=d.rules;if(!r)return"";
   const f=(r.follows||[]).map(k=>`<span class="rule ok" title="${esc(RULES[k]||"")}">${esc(k)} ${esc(RULES[k]||"")}</span>`).join("");
@@ -3943,7 +3946,7 @@ RULES
 - Return ONLY JSON: {"facebook":"...","instagram":"...","x":["post 1","post 2"]}. No commentary.
 - Keep every fact, name, number and date exactly; never add new ones. Quotes stay verbatim.
 - Keep "[ACTION LINK]" placeholders and "Link in the first comment 👇" / "Link in bio" lines where they are.
-- Facebook 120–700 characters. Instagram 150–1,200 characters, at most 5 hashtags. X: same number of posts as now, each 280 characters or fewer, petition link only in a reply.
+- Facebook at least 120 characters; long posts (700+) do well too, so don't cut a strong story short. Instagram 150–1,200 characters, at most 5 hashtags. X: same number of posts as now, each 280 characters or fewer, petition link only in a reply.
 - No engagement bait ("share if", "comment YES"). Campaigning voice, plain words, ${voice(d._team||S.team).spell}, no em dashes.
 
 CURRENT TEXT
@@ -4102,7 +4105,7 @@ function staleReasons(d){const st=d.status||"pending";if(!["pending","changes"].
 function lintDraft(d){const w=[],c=d.card||{},T=c.template;staleReasons(d).forEach(x=>w.push("Stale: "+x+". Refresh it, reschedule it or reject it."));const txt=k=>{const v=textFor(d,k);return Array.isArray(v)?v:[v||""]};
   txt("x").forEach((p,i)=>{if(xLen(withLink(p,d,"x"))>280)w.push(`X post ${i+1} is over 280 characters.`)});
   const fb=txt("facebook")[0]||"";if(/https?:\/\//.test(fb))w.push("Facebook: the link belongs in the first comment, not the post (F2).");
-  const fbl=[...fb].length;if(fb&&(fbl<120||fbl>700))w.push(`Facebook text is ${fbl} characters; our best posts run 120–700.`);
+  const fbl=[...fb].length;if(fb&&fbl<120)w.push(`Facebook text is ${fbl} characters; posts under 120 do less well.`);
   const all=[...txt("facebook"),...txt("instagram"),...txt("x")].join(" ");
   if(/share if|comment yes|like if|tag a friend|type amen/i.test(all))w.push("Engagement bait (“share if…”, “comment YES”): Facebook demotes it (R1).");
   const tags=(txt("instagram")[0].match(/#\w+/g)||[]).length;if(tags>5)w.push(`Instagram has ${tags} hashtags; 5 at most.`);
@@ -4367,7 +4370,7 @@ EVIDENCE-BACKED HOUSE RULES (from CitizenGO's own data across 23 Pages)
 - Let outside voices (MPs from other parties, public figures, people affected) carry the message.
 - Quotes in quote marks get shared; numbers work as proof inside the story, not as the whole hook.
 - Never write a standalone "join us tomorrow" or "on the eve of the vote" post.
-- Facebook: 120-700 characters, never a link in the post itself; end with "Link in the first comment 👇" (the link goes in a separate first comment). Instagram: 150-1,200. X: use the full 280; the petition link goes in a reply post, never the first post.
+- Facebook: at least 120 characters (long posts do well too), never a link in the post itself; end with "Link in the first comment 👇" (the link goes in a separate first comment). Instagram: 150-1,200. X: use the full 280; the petition link goes in a reply post, never the first post.
 - Emoji openers, ALL-CAPS hooks, questions and hashtags make no measurable difference. Instagram: 5 hashtags at most.
 - Never use engagement bait: no "share if you agree", "comment YES", "like if", "tag a friend". Facebook demotes it.
 - Show the human cost; don't sound furious. No contempt or mockery. Plain, short words.
@@ -7203,7 +7206,7 @@ async function ownWrite(d,notes){if(!S.sample||S.ownBusy)return;S.ownBusy=d.id;r
 RULES
 - Return ONLY JSON: {"facebook":"...","instagram":"...","x":["..."],"facebookComment":"...","headline":"...","altText":"..."}. No commentary.
 - Use only the facts, names, numbers and dates in the notes; never invent any. Quotes stay verbatim.
-- Facebook 120–700 characters, a strong first line, no link in the post${d.action?.url||d.own?.link?': the link goes in facebookComment, written as "[ACTION LINK]" for a petition':""}.
+- Facebook at least 120 characters (long posts do well too), a strong first line, no link in the post${d.action?.url||d.own?.link?': the link goes in facebookComment, written as "[ACTION LINK]" for a petition':""}.
 - Instagram 150–1,200 characters, at most 5 hashtags, ends with "Link in bio" if there is a link.
 - X: one post of 280 characters or fewer.
 - headline: up to 8 words for the graphic. altText: one sentence describing the graphic.
@@ -7407,8 +7410,14 @@ function cpStart(){const mine=S.drafts.filter(x=>x.own&&(x.own.by===cpMeId()||x.
   <p class="src">Tip: press <kbd>⌘</kbd> <kbd>Enter</kbd> in the words to schedule at the time in the bar.</p></div>`}
 /* Folded profiles show the ticked ones; with none ticked the list stays open so you can tick one. */
 function cpAccFolded(d){return !!CP.accFold&&!!(((d||{}).posting||{}).destinations||[]).length}
+/* Real profile pictures (Chris, 1 Dec): each Facebook Page's public picture from Meta (no token, nothing to set up).
+   Instagram and X use their team's Facebook Page picture, the same logo, with the network badge. */
+function accPic(k){const t=(S.teams||[]).find(x=>x.id===S.team);const accs=(t&&t.accounts)||[];const a=accs.find(x=>x.key===k);
+  const fb=a&&a.platform==="facebook"&&a.page_id?a:accs.find(x=>x.platform==="facebook"&&x.page_id&&String(x.key).split("-")[0]===String(k).split("-")[0])||accs.find(x=>x.platform==="facebook"&&x.page_id);
+  return fb?`https://graph.facebook.com/${encodeURIComponent(fb.page_id)}/picture?type=square&width=96&height=96`:""}
+function accImg(k){const u=accPic(k);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith('GO')">`:"GO"}
 function cpAccounts(d){const ds=(d.posting||{}).destinations||[];const all=teamDests();const q=CP.q.toLowerCase();const accs=all.filter(([k,l])=>!q||l.toLowerCase().includes(q));
-  const tick=([k])=>HO()||platOfKey(k)!=="x";const meta=accs.filter(tick),xs=accs.filter(a=>!tick(a));const ic=k=>{const p=platOfKey(k);return `<span class="cp-av" aria-hidden="true">GO<i class="nb ${p}">${p==="facebook"?"f":p==="instagram"?"◎":"𝕏"}</i></span>`};
+  const tick=([k])=>HO()||platOfKey(k)!=="x";const meta=accs.filter(tick),xs=accs.filter(a=>!tick(a));const ic=k=>{const p=platOfKey(k);return `<span class="cp-av" aria-hidden="true">${accImg(k)}<i class="nb ${p}">${p==="facebook"?"f":p==="instagram"?"◎":"𝕏"}</i></span>`};
   if(cpAccFolded(d))return `<button class="btn small cp-ic cp-afold" data-cp="accfold" title="Show social profiles" aria-label="Show social profiles">${sideSvg("globe",16)}</button>${meta.filter(([k])=>ds.includes(k)).map(([k,l])=>`<span title="${esc(l)}">${ic(k)}</span>`).join("")}`;
   const tabs=`<div class="cp-ahd"><b>Social profiles</b><button class="btn small cp-ic" data-cp="accfold" title="Fold this column" aria-label="Fold this column">|←</button></div>`;
   const allOn=meta.length&&meta.every(([k])=>ds.includes(k));
@@ -7477,9 +7486,12 @@ function cpVal(d){const tab=CP.capTab;return tab==="x"?cpXText(d):tab==="instagr
 function cpEngLine(d){if(!CP.eng)return"";const src=d.source||{};const rs=(()=>{try{return rulesBox(d)}catch(e){return""}})();
   return `<div class="cp-eng">⚙ <b>From the engine</b>${d.type?` · ${esc(d.type)}`:""}${d.issue?` · ${esc(d.issue)}`:""}${src.url?` · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.label||"Source")} ↗</a>`:src.label?` · ${esc(src.label)}`:""}${d.rationale||rs||(d.modelledOn||[]).length?` <button class="btn small" data-cp="why" aria-expanded="${!!CP.why}">Why this post</button>`:""}</div>
   ${CP.why?`<div class="cp-why">${d.rationale?`<p>${esc(d.rationale)}</p>`:""}${rs}${(d.modelledOn||[]).map(m=>`<div class="model"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a><span class="m">${esc(m.metric||"")}</span></div>`).join("")}</div>`:""}`}
+/* Docked Edit post (Chris, 1 Dec: the column was cramped): profiles are a row of chips above the words. */
+function cpChips(d){if(!CP.dock||CP.full)return"";const ds=(d.posting||{}).destinations||[];const pick=teamDests().filter(([k])=>HO()||platOfKey(k)!=="x");
+  return `<div class="cp-chips" role="group" aria-label="Post to">${pick.map(([k,l])=>{const p=platOfKey(k);return `<label class="cp-chip${ds.includes(k)?" on":""}"><input type="checkbox" data-cp-dest="${esc(k)}"${ds.includes(k)?" checked":""}><span class="cp-av sm" aria-hidden="true">${accImg(k)}<i class="nb ${p}">${p==="facebook"?"f":p==="instagram"?"◎":"𝕏"}</i></span>${esc(l)}</label>`}).join("")}</div>`}
 function cpWords(d){const fb=cpTxt(d,"facebook"),ig=cpTxt(d,"instagram");const tab=CP.capTab;const val=cpVal(d);const diff=fb!==ig&&fb&&ig;const showX=CP.eng||cpHas(d,"x")||!!cpXText(d).trim();
   const tags=(CP.kit||[]).filter(x=>x.kind==="tags"),snips=(CP.kit||[]).filter(x=>x.kind==="snippet");const link=d.action?.url||d.own?.link||"";
-  return `<div class="cp-box">${cpEngLine(d)}<label class="cp-f grow">Working title <small>for the Review board and calendar; not posted</small><input id="cpTitle" value="${esc(d.title||"")}" maxlength="120" placeholder="${esc(cpTitle(d)==="Untitled post"?"e.g. Thank you: 10,000 in a week":cpTitle(d))}"></label>
+  return `<div class="cp-box">${cpChips(d)}${cpEngLine(d)}<label class="cp-f grow">Working title <small>for the Review board and calendar; not posted</small><input id="cpTitle" value="${esc(d.title||"")}" maxlength="120" placeholder="${esc(cpTitle(d)==="Untitled post"?"e.g. Thank you: 10,000 in a week":cpTitle(d))}"></label>
   <div class="row cp-captabs"><button class="pill${tab==="same"?" on":""}" data-cp-cap="same">Same text everywhere</button>${cpHas(d,"facebook")?`<button class="pill${tab==="facebook"?" on":""}" data-cp-cap="facebook">Facebook</button>`:""}${cpHas(d,"instagram")&&d.cpType!=="text"?`<button class="pill${tab==="instagram"?" on":""}" data-cp-cap="instagram">Instagram</button>`:""}${showX?`<button class="pill${tab==="x"?" on":""}" data-cp-cap="x">X</button>`:""}<span class="sp"></span>${S.sample?`<button class="ai" data-cp="ai" aria-expanded="${CP.ai}">${sideSvg("sparkle",14)}Write with Claude</button>`:""}</div>
   ${tab==="same"&&diff?`<p class="src">Facebook and Instagram have different words. Typing here sets both to the same text.</p>`:""}
   ${tab==="x"?`<p class="src">${HO()?"Goes into the Asana task for UK X, and someone posts it by hand.":"X isn't posted from the desk: copy it and post it by hand."} A line with --- starts the next post in the thread. <button class="btn small" data-cp="copyx">Copy</button></p>`:""}
@@ -7616,16 +7628,16 @@ function cpPreview(d){const fb=cpHas(d,"facebook"),ig=cpHas(d,"instagram")&&d.cp
     const img=d.cpType==="text"||(tab==="facebook"&&d.fbTextOnly)?"":d.cpType==="reel"?`<div class="cp-pimg"><canvas class="cp-pc" data-cp-slide="0" data-cp-plat="${tab}" width="10" height="10"></canvas><span class="cp-play">▶</span></div>`:`<div class="cp-pimg"><canvas class="cp-pc" data-cp-slide="${car?Math.min(CP.slide,n-1):0}" data-cp-plat="${tab}" width="10" height="10"></canvas>${car?`<span class="cp-dots">${Array.from({length:n},(_,i)=>`<button data-cp-pick="${i}" class="${i===CP.slide?"on":""}" aria-label="Slide ${i+1}"></button>`).join("")}</span>`:""}</div>`;
     const txt=short(tab==="facebook"?withLink(cpTxt(d,"facebook"),d,"facebook"):cpTxt(d,"instagram"));const cm=short(tab==="facebook"?withLink(cpTxt(d,"facebookComment"),d,"facebook"):cpTxt(d,"instagramComment"));
     const own=CP.capTab===tab;
-    return `<div class="cp-pvn"><div class="cp-pvl"><span class="cp-av sm" aria-hidden="true">GO<i class="nb ${tab}">${tab==="facebook"?"f":"◎"}</i></span>${tab==="facebook"?"Facebook":"Instagram"}</div>
-     <div class="cp-pvrow"><div class="cp-post ${tab}"><div class="cp-who"><span class="av">GO</span><div><b>${esc(nm)}</b><small>${esc(when)} · 🌐</small></div></div>
+    return `<div class="cp-pvn"><div class="cp-pvl"><span class="cp-av sm" aria-hidden="true">${accImg(acc)}<i class="nb ${tab}">${tab==="facebook"?"f":"◎"}</i></span>${tab==="facebook"?"Facebook":"Instagram"}</div>
+     <div class="cp-pvrow"><div class="cp-post ${tab}"><div class="cp-who"><span class="av">${accImg(acc)}</span><div><b>${esc(nm)}</b><small>${esc(when)} · 🌐</small></div></div>
      ${tab==="facebook"?`<div class="cp-ptx">${esc(txt)||'<span class="src">Your words show here</span>'}</div>${img}`:`${img}<div class="cp-ptx"><b>${esc(nm)}</b> ${esc(txt)||'<span class="src">Your caption shows here</span>'}</div>`}
      ${cm?`<div class="cp-pcm">💬 ${esc(cm)}</div>`:""}<div class="cp-react" aria-hidden="true"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div></div>
      <button type="button" class="btn small cp-ic cp-pen${own?" on":""}" data-cp-cap="${tab}" title="${own?"Editing the "+(tab==="facebook"?"Facebook":"Instagram")+" words":"Customise the "+(tab==="facebook"?"Facebook":"Instagram")+" words"}" aria-label="Customise ${tab==="facebook"?"Facebook":"Instagram"}">${CPI.pen}</button></div></div>`};
   const xone=()=>{const acc=ds.find(k=>platOfKey(k)==="x");const ac=tm&&(tm.accounts||[]).find(x=>x.key===acc);const h=ac&&ac.handle?String(ac.handle).replace(/^@?/,"@"):"";const fbn=tm&&((tm.accounts||[]).find(x=>x.platform==="facebook")||{}).name;const nm=(ac&&ac.name&&ac.name.replace(/^@/,"")!==h.slice(1)?ac.name:fbn)||String(names[acc]||teamLabel()).replace(/ X$/,"");
     const ps=asPosts(d.platforms?.x).map(t=>short(withLink(String(t||""),d,"x")));const own=CP.capTab==="x";
     const img=d.cpType==="text"?"":`<div class="cp-pimg"><canvas class="cp-pc" data-cp-slide="0" data-cp-plat="facebook" width="10" height="10"></canvas>${d.cpType==="reel"?'<span class="cp-play">▶</span>':""}</div>`;
-    return `<div class="cp-pvn"><div class="cp-pvl"><span class="cp-av sm" aria-hidden="true">GO<i class="nb x">𝕏</i></span>X</div>
-     <div class="cp-pvrow"><div class="cp-post x">${ps.map((t,i)=>`<div class="cp-who"><span class="av">GO</span><div><b>${esc(nm)}</b><small>${esc(h)}${h?" · ":""}${esc(when)}</small></div></div><div class="cp-ptx">${esc(t)||'<span class="src">Your X words show here</span>'}</div>${i===0?img:""}`).join('<div class="cp-xth" aria-hidden="true"></div>')}
+    return `<div class="cp-pvn"><div class="cp-pvl"><span class="cp-av sm" aria-hidden="true">${accImg(acc)}<i class="nb x">𝕏</i></span>X</div>
+     <div class="cp-pvrow"><div class="cp-post x">${ps.map((t,i)=>`<div class="cp-who"><span class="av">${accImg(acc)}</span><div><b>${esc(nm)}</b><small>${esc(h)}${h?" · ":""}${esc(when)}</small></div></div><div class="cp-ptx">${esc(t)||'<span class="src">Your X words show here</span>'}</div>${i===0?img:""}`).join('<div class="cp-xth" aria-hidden="true"></div>')}
      <div class="cp-react" aria-hidden="true"><span>💬</span><span>⟲</span><span>♡</span><span>↗</span></div></div>
      <button type="button" class="btn small cp-ic cp-pen${own?" on":""}" data-cp-cap="x" title="${own?"Editing the X words":"Customise the X words"}" aria-label="Customise X">${CPI.pen}</button></div></div>`};
   return `<h3 class="cp-pvh">Social media preview</h3>${fb?one("facebook"):""}${ig?one("instagram"):""}${xx?xone():""}`}
@@ -7675,7 +7687,7 @@ async function cpVersions(){const d=CP.d;const notes=(cpEl("#cpNotes")?.value||"
 RULES
 - Return ONLY JSON: {"versions":[{"label":"Short","facebook":"...","instagram":"...","facebookComment":"...","headline":"..."}, ...3 items]}. No commentary.
 - Use only the facts, names, numbers and dates given; never invent any. Quotes stay verbatim.
-- Facebook 120–700 characters, a strong first line, no link in the post${link?`; the link goes in facebookComment, written as "[ACTION LINK]"${d.action?" for the petition":""}`:""}.
+- Facebook at least 120 characters (long posts do well too), a strong first line, no link in the post${link?`; the link goes in facebookComment, written as "[ACTION LINK]"${d.action?" for the petition":""}`:""}.
 - Instagram 150–1,200 characters, at most 5 hashtags${link?', ends with "Link in bio"':""}.
 - headline: up to 8 words for the graphic.
 - No engagement bait ("share if", "comment YES"). Campaigning voice, plain words, ${voice(d._team||S.team).spell}, no em dashes.
