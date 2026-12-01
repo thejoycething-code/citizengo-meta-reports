@@ -8,6 +8,8 @@ const { sign, verify, claimsFor, originOf } = require('../../../lib/oauth');
 const { corsFor } = require('../../../lib/origin');
 const guard = require('../../../lib/guard');
 const google = require('../../../lib/google');
+const D = require('../../../lib/desk');
+const { identityStillValid, deskNameFor } = require('../../../lib/identity');
 
 const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -46,6 +48,8 @@ module.exports = async function handler(req, res) {
   };
 
   // The parked request must verify before anything Google sent is looked at.
+  const desk = verify(q.state, 'gdesk');
+  if (desk) { await deskSignIn(req, res, q, desk, html); return; }
   const parked = verify(q.state, 'gstate');
   if (!parked) { html(400, 'This sign-in link has expired', 'Go back to Claude and connect again.'); return; }
   if (q.error) { html(400, 'Google did not complete the sign-in', `Google reported: ${q.error}. Go back to Claude and try again.`); return; }
@@ -94,3 +98,65 @@ module.exports = async function handler(req, res) {
   res.writeHead(302, { Location: dest.toString() });
   res.end();
 };
+
+// Signing in to the desk web app with Google (Dec 2026). The verified work
+// email is let in when it is linked to a desk name, when an admin invited it
+// (by email, or with the invite link it came through), or when
+// GOOGLE_DESK_NAMES pairs it (linked on first use); otherwise not.
+async function deskSignIn(req, res, q, parked, html) {
+  const retry = 'Go back to the desk and choose Continue with Google again.';
+  if (q.error) { html(400, 'Google did not complete the sign-in', `Google reported: ${q.error}. ${retry}`); return; }
+  if (!q.code) { html(400, 'Missing sign-in code', retry); return; }
+  const source = guard.clientIp(req);
+  if (await guard.failureLimited(source)) {
+    res.setHeader('Retry-After', '600');
+    html(429, 'Too many attempts', 'Wait a few minutes and try again.'); return;
+  }
+  let email;
+  try {
+    const idToken = await google.exchangeCode({ origin: originOf(req), code: q.code });
+    email = (await google.verifyIdToken(idToken, { nonce: parked.nonce })).email;
+    if (!(await identityStillValid(email))) throw Object.assign(new Error('revoked'), { code: 'GOOGLE_REFUSED', reason: 'revoked' });
+  } catch (e) {
+    await guard.recordFailure(source, 'google');
+    console.warn(JSON.stringify({ at: new Date().toISOString(), event: 'google_refused', mode: 'desk', reason: e.reason || e.code || e.message,
+      detail: e.code === 'GOOGLE_EXCHANGE' ? e.message : undefined }));
+    const domainProblem = e.code === 'GOOGLE_REFUSED' && /domain|Workspace/.test(e.reason || '');
+    html(403, 'Sign-in refused', domainProblem
+      ? `Only ${google.allowedDomains().join(', ')} Google accounts can use the desk. Sign in with your work account.`
+      : `The sign-in could not be verified. ${retry}`);
+    return;
+  }
+
+  let who;
+  try {
+    who = await D.whoForGoogle(email);
+    if (parked.invite) {
+      const inv = await D.useInvite(parked.invite, { googleEmail: email });
+      if (inv) { who = inv.who; await D.linkGoogle(who, email); }
+      else if (!who) { html(400, 'Invite not valid', 'This invite has been used, has expired, or was made for another work email. Ask a team admin for a new one.'); return; }
+    }
+    if (!who) {
+      const invited = await D.useEmailInvites(email);
+      const paired = deskNameFor(email);
+      const name = invited || (paired !== email ? paired : null);
+      if (name) { who = name; await D.linkGoogle(who, email); }
+    } else {
+      // Already on the desk: invites made for this email since still add their teams.
+      await D.useEmailInvites(email);
+    }
+  } catch (e) {
+    console.error(`desk google sign-in: ${e.message}`);
+    html(500, 'Could not sign you in', 'Try again in a minute. If it repeats, tell Chris.'); return;
+  }
+  if (!who) {
+    console.log(JSON.stringify({ at: new Date().toISOString(), event: 'desk_signin_refused', via: 'google', email }));
+    html(403, 'Not on the desk yet', `${email} isn't on the Content Engine desk yet. Ask a team admin to invite this email (Settings › Team and access), then sign in again.`);
+    return;
+  }
+  console.log(JSON.stringify({ at: new Date().toISOString(), event: 'desk_signin', via: 'google', who }));
+  const s = await D.createSession({ who, userAgent: req.headers['user-agent'] });
+  res.setHeader('Set-Cookie', s.cookie);
+  res.writeHead(302, { Location: '/desk/' });
+  res.end();
+}

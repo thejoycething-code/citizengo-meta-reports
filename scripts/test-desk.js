@@ -69,6 +69,26 @@ const reqWith = (cookie, headers = {}) => ({ headers: { cookie, ...headers } });
   await D.linkFacebook('tobias', 'fb1', 'Ignacio');
   eq('one Facebook account belongs to one desk name', db.engine_people.map((p) => [p.who, p.fb_user_id]), [['chris', null], ['tobias', 'fb1']]);
 
+  // Google sign-in (Dec 2026).
+  await D.linkGoogle('chris', 'CJoyce@Example.org');
+  eq('a linked Google account finds its desk name (case-insensitive); others none',
+    [await D.whoForGoogle('cjoyce@example.org'), await D.whoForGoogle('x@example.org')], ['chris', null]);
+  await D.linkGoogle('tobias', 'cjoyce@example.org');
+  eq('one Google account belongs to one desk name', db.engine_people.filter((p) => p.google_email).map((p) => [p.who, p.google_email]), [['tobias', 'cjoyce@example.org']]);
+  const einv = await D.createInvite({ who: 'ana', team_id: 'mx', role: 'admin', by: 'chris', email: 'Ana@example.org' });
+  eq('an email invite lasts 30 days and stores the email in lower case',
+    [Math.round((Date.parse(einv.expires_at) - Date.now()) / 864e5), db.engine_desk_invites.slice(-1)[0].email], [30, 'ana@example.org']);
+  await D.createInvite({ who: 'ana', team_id: 'uk', role: 'editor', by: 'chris', email: 'ana@example.org' });
+  eq('another email cannot use an email invite\'s link', await D.useInvite(einv.code, { googleEmail: 'eve@example.org' }), null);
+  eq('signing in with the invited email uses every open invite for it, no link needed',
+    [await D.useEmailInvites('ana@example.org'), db.engine_members.filter((m) => m.who === 'ana').map((m) => [m.team_id, m.role]), db.engine_desk_invites.filter((i) => i.email).every((i) => i.used_at && i.used_google_email === 'ana@example.org')],
+    ['ana', [['mx', 'admin'], ['uk', 'editor']], true]);
+  eq('and only once', await D.useEmailInvites('ana@example.org'), null);
+  const linv = await D.createInvite({ who: 'lea', team_id: 'uk', by: 'chris' });
+  eq('a link invite works with a Google account too', (await D.useInvite(linv.code, { googleEmail: 'lea@example.org' })).who, 'lea');
+  const oldE = await D.createInvite({ who: 'old', team_id: 'uk', by: 'chris', email: 'old@example.org' }, Date.now() - 31 * 864e5);
+  eq('an email invite older than 30 days is refused', [oldE && await D.useEmailInvites('old@example.org')], [null]);
+
   eq('only the desk page may POST (origin + header)', [
     D.sameOrigin({ headers: { origin: 'https://x.vercel.app', host: 'x.vercel.app', 'x-desk': '1' } }),
     D.sameOrigin({ headers: { origin: 'https://evil.example', host: 'x.vercel.app', 'x-desk': '1' } }),

@@ -4,22 +4,26 @@
 <link rel="icon" type="image/svg+xml" href="/desk/favicon.svg">
 <title>Content Engine sign-in</title>
 <style>
-:root{--bg:#f3f5f9;--surface:#fff;--fg:#1b2130;--muted:#5b6578;--line:#d6dce7;--fb:#1877f2;color-scheme:light}
+:root{--bg:#f3f5f9;--surface:#fff;--fg:#1b2130;--muted:#5b6578;--line:#d6dce7;--fb:#1877f2;--g:#1a73e8;color-scheme:light}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:15px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px;box-sizing:border-box}
 main{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 26px;max-width:400px;width:100%;display:flex;flex-direction:column;gap:14px}
 h1{margin:0;font-size:24px}p{margin:0;color:var(--muted);font-size:14px}
 a.fb{display:flex;gap:10px;align-items:center;justify-content:center;background:var(--fb);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 16px}
 a.fb:hover{filter:brightness(1.08)}.inv{color:var(--fg)}
+a.g{display:flex;gap:10px;align-items:center;justify-content:center;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 16px}
+a.g:hover{filter:brightness(1.08)}a.g svg{background:#fff;border-radius:50%;padding:2px}
+a.alt{color:var(--muted);font-size:13px;text-align:center}
 </style></head><body>
 <main>
   <h1>Content Engine</h1>
   <p class="inv" id="inv" hidden>You've been invited to the CitizenGO Content Engine desk.</p>
-  <a class="fb" id="go" href="/api/fb/login"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>Continue with Facebook</a>
-  <p>Signs you in and connects the CitizenGO Pages you post for, in one go. Nothing is posted without someone approving it. You stay signed in on this browser for 30 days.</p>
-  <p>Not on the desk yet? Ask a team admin for an invite link.</p>
+  <a class="g" id="gogl" href="/api/oauth/google/start?desk=1"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</a>
+  <p>Use your citizengo.net work account. You stay signed in on this browser for 30 days. Nothing is posted without someone approving it.</p>
+  <p>Not on the desk yet? Ask a team admin to invite your work email.</p>
+  <a class="alt" id="go" href="/api/fb/login">Sign in with Facebook instead</a>
 </main>
 <script>
 const inv=new URLSearchParams(location.search).get("invite");
-if(inv){document.getElementById("go").href="/api/fb/login?invite="+encodeURIComponent(inv);document.getElementById("inv").hidden=false}
+if(inv){document.getElementById("go").href="/api/fb/login?invite="+encodeURIComponent(inv);document.getElementById("gogl").href="/api/oauth/google/start?desk=1&invite="+encodeURIComponent(inv);document.getElementById("inv").hidden=false}
 </script>
 </body></html>

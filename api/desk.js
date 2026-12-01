@@ -6,7 +6,7 @@
 //   POST /api/desk?op=call   {tool, input}     one engine tool -> {payload}
 //   GET  /api/desk?op=docs&collection=…&team=… the desk's shared documents
 //   POST /api/desk?op=docs   {collection, id?, data, merge?}
-//   POST /api/desk?op=invite {who, team_id, role}   team admins: a sign-in link
+//   POST /api/desk?op=invite {who, team_id, role}   team admins: a sign-in link (who = desk name or work email)
 //   GET  /api/desk?op=img&u=…                 one of our Instagram/Facebook pictures (for saving the grid)
 //   POST /api/desk?op=fromlink {url}          a picture from a Canva, Drive or public link, kept in desk-assets
 //   POST /api/desk?op=logout
@@ -18,6 +18,8 @@ const D = require('../lib/desk');
 const { supabaseStore } = require('../lib/store');
 const { callTool } = require('../mcp/tools');
 const E = require('../lib/engine');
+const google = require('../lib/google');
+const { deskNameFor } = require('../lib/identity');
 
 // What the desk may call: the tools the artifact declared, nothing else.
 const DESK_TOOLS = new Set(['engine_me', 'engine_posts', 'engine_save', 'engine_status', 'engine_calendar', 'engine_requests', 'engine_request',
@@ -87,7 +89,7 @@ module.exports = async (req, res) => {
   let session;
   try { session = await D.readSession(req); } catch (e) { return send(res, 503, { error: 'The desk database is not reachable.' }); }
   if (op === 'logout' && req.method === 'POST') { const out = await D.endSession(req); return send(res, 200, { ok: true }, out.cookie); }
-  if (!session) return send(res, 401, { error: 'Sign in with Facebook first.', code: 'SIGNED_OUT' });
+  if (!session) return send(res, 401, { error: 'Sign in first.', code: 'SIGNED_OUT' });
   const who = session.who;
 
   try {
@@ -177,11 +179,23 @@ module.exports = async (req, res) => {
       const members = await D.pg('GET', `engine_members?select=team_id,role&who=eq.${encodeURIComponent(who)}`);
       const admin = E.isMaintainer(who) || members.some((m) => m.team_id === team && m.role === 'admin');
       if (!admin) return send(res, 403, { error: "Only the team's admins can invite people." });
-      const name = String(body.who || '').trim().toLowerCase();
-      if (!/^[a-z0-9][a-z0-9._-]{1,40}$/.test(name)) return send(res, 400, { error: 'Give the desk name: letters, numbers, dots or dashes (e.g. tobias).' });
-      const inv = await D.createInvite({ who: name, team_id: team, role: body.role, by: who });
+      // A work email (Dec 2026): that Google account gets in by signing in, no
+      // link needed. Its desk name is the part before the @, or the name it
+      // already has on the desk. A plain desk name still makes a link.
+      const given = String(body.who || '').trim().toLowerCase();
+      let name = given; let email = null;
+      if (given.includes('@')) {
+        if (!/^[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,100}$/.test(given) || !google.allowedDomains().includes(given.split('@')[1])) {
+          return send(res, 400, { error: `Give a ${google.allowedDomains().join(' or ')} work email, or a desk name.` });
+        }
+        email = given;
+        name = (await D.whoForGoogle(email)) || deskNameFor(email);
+        if (name === email) name = email.split('@')[0].replace(/[^a-z0-9._-]/g, '').slice(0, 40);
+      }
+      if (!/^[a-z0-9][a-z0-9._-]{1,40}$/.test(name)) return send(res, 400, { error: 'Give a work email (e.g. tobias@citizengo.net) or a desk name: letters, numbers, dots or dashes.' });
+      const inv = await D.createInvite({ who: name, team_id: team, role: body.role, by: who, email });
       const host = req.headers['x-forwarded-host'] || req.headers.host;
-      return send(res, 200, { ok: true, link: `https://${host}/desk/login?invite=${inv.code}`, expires_at: inv.expires_at });
+      return send(res, 200, { ok: true, who: name, email, link: `https://${host}/desk/login?invite=${inv.code}`, desk: `https://${host}/desk/`, expires_at: inv.expires_at });
     }
     return send(res, 404, { error: 'Unknown request.' });
   } catch (e) {

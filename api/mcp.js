@@ -110,11 +110,27 @@ async function tokenIdentity(supplied, expect) {
     // the refresh token happens to expire.
     // A Google email paired with a desk name acts as that name, so Content
     // Engine teams and rights carry over (GOOGLE_DESK_NAMES, lib/identity.js).
-    return (await identityStillValid(claims.who)) ? deskNameFor(claims.who) : null;
+    // An email linked to a desk name by signing in to the desk with Google
+    // (engine_people.google_email, Dec 2026) acts as that name too.
+    return (await identityStillValid(claims.who)) ? linkedDeskName(deskNameFor(claims.who)) : null;
   } catch (e) {
     // OAUTH_SIGNING_SECRET unset - OAuth simply unavailable, static still works.
     return null;
   }
+}
+
+// Google email -> the desk name it signed in to the desk as, cached for five
+// minutes per warm instance. Any database trouble keeps the email: reporting
+// tools still work, and Content Engine tools say "sign in" as before.
+const linkedNames = new Map();
+async function linkedDeskName(who) {
+  if (!who || !String(who).includes('@')) return who;
+  const hit = linkedNames.get(who);
+  if (hit && Date.now() - hit.at < 5 * 60e3) return hit.name;
+  let name = who;
+  try { name = (await require('../lib/desk').whoForGoogle(who)) || who; } catch (e) { /* keep the email */ }
+  linkedNames.set(who, { name, at: Date.now() });
+  return name;
 }
 
 function getStore() {
