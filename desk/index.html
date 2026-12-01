@@ -1163,6 +1163,7 @@ body.cpopen{overflow:hidden}
 .cp-bar .btn:disabled{opacity:.5;cursor:not-allowed}
 .cp-when{font-weight:600;font-size:12.5px;border:1px solid var(--line);border-radius:10px;padding:4px 8px}
 .cp-campf input{width:100%}
+.cp-redo svg{transform:scaleX(-1)}
 .cp-again{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
 .cp-start{max-width:860px;margin:0 auto;padding:24px 20px;display:flex;flex-direction:column;gap:14px;overflow:auto;width:100%}
 .cp-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -7297,7 +7298,17 @@ function cpPatch(){const d=CP.d,o=CP.saved||{};const p={};
   for(const k of CP_KEYS){const a=d[k],b=o[k];if(JSON.stringify(a)===JSON.stringify(b))continue;
     if(a&&typeof a==="object"&&!Array.isArray(a)&&b&&typeof b==="object"&&!Array.isArray(b)){const v={...a};for(const kk of Object.keys(b))if(!(kk in a))v[kk]=null;p[k]=v}else p[k]=a===undefined?null:a}
   return p}
-function cpSaveSoon(){clearTimeout(CP.saveT);CP.state=CP.id||cpHasContent(CP.d)?"Unsaved changes":"Not saved yet";cpState();CP.saveT=setTimeout(()=>cpFlush().catch(e=>failToast(e,"Couldn't save it")),1200)}
+/* Undo / Redo (Chris, 1 Dec): every change to the post is a step; typing within 1.5 seconds counts as one step. */
+const CP_UNDO_KEYS=["title","platforms","card","cards","cpType","fbTextOnly","altText","altTexts","action","posting"];
+function cpSnap(){const d=CP.d||{};return JSON.stringify([CP_UNDO_KEYS.map(k=>d[k]===undefined?null:d[k]),CP.at?CP.at.getTime():null])}
+function cpUndoInit(){if(CP.snapFor===CP.d)return;CP.snapFor=CP.d;CP.undo=[];CP.redo=[];CP.last=cpSnap();CP.lastT=0}
+function cpUndoRecord(){if(!CP.d||CP.restoring)return;cpUndoInit();const now=cpSnap();if(now===CP.last)return;const t=Date.now();
+  if(!(CP.typing&&t-CP.lastT<1500&&CP.undo.length)){CP.undo.push(CP.last);if(CP.undo.length>60)CP.undo.shift()}
+  CP.redo=[];CP.last=now;CP.lastT=t;CP.typing=false;const u=cpEl('[data-cp="undo"]');if(u)u.disabled=false;const r=cpEl('[data-cp="redo"]');if(r)r.disabled=true}
+function cpUndoGo(dir){cpUndoInit();const from=dir<0?CP.undo:CP.redo,to=dir<0?CP.redo:CP.undo;if(!from.length)return;to.push(cpSnap());const snap=from.pop();
+  const [vals,at]=JSON.parse(snap);const d=CP.d;CP_UNDO_KEYS.forEach((k,i)=>{if(vals[i]===null)delete d[k];else d[k]=vals[i]});CP.at=at?new Date(at):CP.at;CP.last=snap;CP.lastT=0;
+  CP.restoring=true;try{cpSaveSoon()}finally{CP.restoring=false}cpRenderKeep()}
+function cpSaveSoon(){cpUndoRecord();clearTimeout(CP.saveT);CP.state=CP.id||cpHasContent(CP.d)?"Unsaved changes":"Not saved yet";cpState();CP.saveT=setTimeout(()=>cpFlush().catch(e=>failToast(e,"Couldn't save it")),1200)}
 function cpState(){const el=cpEl("#cpSaved");if(el)el.textContent=CP.state||(CP.id?"Saved":"Not saved yet")}
 function cpFlush(force){clearTimeout(CP.saveT);CP.save=CP.save.catch(()=>{}).then(()=>cpFlushNow(force));return CP.save}
 async function cpFlushNow(force){const d=CP.d;if(!d)return;
@@ -7333,7 +7344,7 @@ async function cpDockOpen(d){if(CP.open&&CP.dock&&CP.id===d.id){cpDockPos();retu
   await openCP(d.id);if(!CP.open||CP.id!==d.id)return;CP.dock=true;CP.full=false;CP.accFoldWas=CP.accFold;CP.accFold=true;
   $("#cpDlg").classList.add("dock");document.body.classList.remove("cpopen");document.body.classList.add("cpdocked");cpRender();cpDockPos()}
 function cpDockPos(){const g=$("#cpDlg");if(!g||!CP.dock)return;if(CP.full){["top","left","width","height"].forEach(k=>g.style[k]="");return}
-  const r=$("#detail")?.getBoundingClientRect();if(!r||!r.width){return}const top=Math.max(r.top,8),bottom=Math.min(window.innerHeight-8,Math.max(r.bottom,window.innerHeight-8));
+  const r=$("#detail")?.getBoundingClientRect();if(!r||!r.width){return}const hd=$("header.top")?.getBoundingClientRect();const top=Math.max(r.top,hd&&hd.height?hd.bottom+8:8),bottom=Math.min(window.innerHeight-8,Math.max(r.bottom,window.innerHeight-8));
   Object.assign(g.style,{top:top+"px",left:r.left+"px",width:r.width+"px",height:(bottom-top)+"px"})}
 function cpUndock(){const g=$("#cpDlg");CP.dock=false;CP.full=false;if(CP.accFoldWas!==undefined){CP.accFold=CP.accFoldWas;CP.accFoldWas=undefined}if(g){g.classList.remove("dock","full");["top","left","width","height"].forEach(k=>g.style[k]="")}document.body.classList.remove("cpdocked")}
 function cpDockSync(){if(!CP.open||!CP.dock)return;const d=S.drafts.find(x=>x.id===S.openId);
@@ -7365,13 +7376,13 @@ function cpSync(){if(!CP.open||CP.start||!CP.id||!CP.saved)return;const x=S.draf
   for(const k of Object.keys(x)){if(k.startsWith("_")||CP_KEYS.includes(k)||["id","status","edited"].includes(k))continue;if(J(d[k])!==J(x[k])){d[k]=cpCopy(x[k]);ch=true}}
   if(CP.st!==(x.status||"pending")){CP.st=x.status||"pending";ch=true}
   if(ch&&document.activeElement?.id!=="cpText"&&!/Saving/.test(CP.state||""))cpRenderKeep()}
-function cpRender(){const box=$("#cpBox");if(!box)return;const head=cpHead();
+function cpRender(){const box=$("#cpBox");if(!box)return;cpUndoInit();const head=cpHead();
   if(CP.start){box.innerHTML=head+cpStart();return}
   const d=CP.d;
   box.innerHTML=head+`<nav class="cp-tabs" role="tablist">${[["write","Write"],["media","Media"],["options","Options"],["preview","Preview"]].map(([k,l])=>`<button role="tab" data-cp-pane="${k}" aria-selected="${CP.pane===k}">${l}</button>`).join("")}</nav>
-  <div class="cp-cols${CP.accFold?" accfold":""}" data-pane="${CP.pane}">
+  <div class="cp-cols${cpAccFolded(CP.d)?" accfold":""}" data-pane="${CP.pane}">
     <aside class="cp-acc" data-p="write">${cpAccounts(d)}</aside>
-    <section class="cp-mid">${CP.showHist?cpHistBox(d):""}<div data-p="write">${cpWords(d)}</div><div data-p="media">${cpMedia(d)}</div><div data-p="options">${cpOptions(d)}${CP.eng?cpEngExtras(d):""}${cpWhen(d)}${cpTeam(d)}</div></section>
+    <section class="cp-mid">${CP.showHist?cpHistBox(d):""}<div data-p="write">${cpWords(d)}</div><div data-p="media">${cpMedia(d)}</div><div data-p="options">${cpOptions(d)}${CP.eng?cpEngExtras(d):""}${cpWhen(d)}</div></section>
     <aside class="cp-prev" data-p="preview">${cpPreview(d)}</aside>
   </div>${cpBar(d)}`;
   const dr=()=>{cpDraw();cpDrawMore()};dr();setTimeout(dr,400);setTimeout(dr,1500);cpDayLoad();cpHlSync()}
@@ -7390,9 +7401,11 @@ function cpStart(){const mine=S.drafts.filter(x=>x.own&&(x.own.by===cpMeId()||x.
   ${tab==="dup"?`<div class="cp-list"><input type="search" id="cpDupQ" placeholder="Search past posts" value="${esc(CP.dupQ)}" autocomplete="off">${past.map(x=>`<button class="cp-li" data-cp-dup="${esc(x.id)}"><b>${esc(x.title)}</b><small>${esc(x.status==="posted"?"Posted":"Scheduled")} ${esc(when(x))} · ${esc(cpTxt(x,"facebook").slice(0,90))}</small></button>`).join("")||'<span class="src">Nothing matches.</span>'}</div>`:""}
   ${tab==="mine"?`<div class="cp-list">${mine.map(x=>`<button class="cp-li" data-cp-open="${esc(x.id)}"><b>${esc(x.title)}</b><small>Started ${esc(fmtWhen(x.own.at))}${x.status==="changes"?" · needs changes":""}${x.ask?.to?` · waiting for ${esc(nameOf(x.ask.to))}`:""}</small></button>`).join("")}</div>`:""}
   <p class="src">Tip: press <kbd>⌘</kbd> <kbd>Enter</kbd> in the words to schedule at the time in the bar.</p></div>`}
+/* Folded profiles show the ticked ones; with none ticked the list stays open so you can tick one. */
+function cpAccFolded(d){return !!CP.accFold&&!!(((d||{}).posting||{}).destinations||[]).length}
 function cpAccounts(d){const ds=(d.posting||{}).destinations||[];const all=teamDests();const q=CP.q.toLowerCase();const accs=all.filter(([k,l])=>!q||l.toLowerCase().includes(q));
   const tick=([k])=>HO()||platOfKey(k)!=="x";const meta=accs.filter(tick),xs=accs.filter(a=>!tick(a));const ic=k=>{const p=platOfKey(k);return `<span class="cp-av" aria-hidden="true">GO<i class="nb ${p}">${p==="facebook"?"f":p==="instagram"?"◎":"𝕏"}</i></span>`};
-  if(CP.accFold)return `<button class="btn small cp-ic cp-afold" data-cp="accfold" title="Show social profiles" aria-label="Show social profiles">→|</button>${meta.filter(([k])=>ds.includes(k)).map(([k,l])=>`<span title="${esc(l)}">${ic(k)}</span>`).join("")}`;
+  if(cpAccFolded(d))return `<button class="btn small cp-ic cp-afold" data-cp="accfold" title="Show social profiles" aria-label="Show social profiles">${sideSvg("globe",16)}</button>${meta.filter(([k])=>ds.includes(k)).map(([k,l])=>`<span title="${esc(l)}">${ic(k)}</span>`).join("")}`;
   const tabs=`<div class="cp-ahd"><b>Social profiles</b><button class="btn small cp-ic" data-cp="accfold" title="Fold this column" aria-label="Fold this column">|←</button></div>`;
   const allOn=meta.length&&meta.every(([k])=>ds.includes(k));
   return tabs+`<input type="search" id="cpAccQ" placeholder="Search accounts" value="${esc(CP.q)}" autocomplete="off">
@@ -7624,8 +7637,9 @@ function cpDrawMore(){const box=$("#cpBox");if(!box||!CP.open||!CP.d)return;cons
 function cpBar(d){const c=cpChecks(d);const bad=c.filter(x=>x.lvl==="b");const ask=!!CP.check;const t=CP.at||new Date();
   const when=t.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" "+hhmm(t);
   const fin=CP.id&&["hold","scheduled"].includes(CP.st);
-  const left=CP.id?`<span class="cp-bl">${fin?`<button class="btn small cp-ic bad" data-cp="bin" title="Move to the Bin" aria-label="Move to the Bin">${CPI.trash}</button>`:`<button class="btn small cp-ic bad" data-cp="discard" title="Discard" aria-label="Discard">${CPI.trash}</button>`}<button class="btn small cp-ic" data-cp="dup" title="Duplicate" aria-label="Duplicate">${CPI.copy}</button>${fin?`<button class="btn small cp-ic" data-cp="back" title="Move it back to For review" aria-label="Back to For review">${CPI.back}</button>`:""}</span>`:"";
-  return `<footer class="cp-bar">${left}
+  const left=CP.id?`<span class="cp-bl">${fin?`<button class="btn small cp-ic bad" data-cp="bin" title="Move to the Bin" aria-label="Move to the Bin">${CPI.trash}</button>`:`<button class="btn small cp-ic bad" data-cp="discard" title="Discard" aria-label="Discard">${CPI.trash}</button>`}${fin?`<button class="btn small" data-cp="back" title="Move it back to For review">← For review</button>`:""}</span>`:"";
+  const ur=`<span class="cp-bl"><button class="btn small cp-ic" data-cp="undo" title="Undo (your last change to this post)" aria-label="Undo"${(CP.undo||[]).length?"":" disabled"}>${CPI.back}</button><button class="btn small cp-ic cp-redo" data-cp="redo" title="Redo" aria-label="Redo"${(CP.redo||[]).length?"":" disabled"}>${CPI.back}</button></span>`;
+  return `<footer class="cp-bar">${left}${ur}
    <span class="sp"></span><button type="button" class="btn cp-when" data-cp="whenGo" title="Date and time">${CPI.cal}<span>${esc(when)}</span></button>
    <button class="btn" data-cp="draft">Save draft</button>
    ${ask?`<button class="btn primary" data-cp="ask"${bad.filter(x=>!/^(You can't publish|Tick the)/.test(x.t)).length?" disabled":""}>Send for checking</button>`:`<button class="btn" data-cp="now"${bad.filter(x=>x.t!=="The time has passed").length?" disabled":""}>Post now</button><button class="btn primary" data-cp="schedule"${bad.length?" disabled":""} title="${esc(bad.map(x=>x.t).join("; "))}">${cpNextId()?`${schedBtn()}<span class="cp-nx"> · next</span> ›`:schedBtn()}</button>`}</footer>`}
@@ -7701,7 +7715,7 @@ function cpLink(url){const d=CP.d;if(url&&!/^https?:\/\/[^\s.]+\.\S+$/i.test(url
   d.platforms=pl;if(act)d.action=act;else delete d.action;d.own={...(d.own||{})};if(url&&!act)d.own.link=url;else delete d.own.link;if(!act){delete d.posting.comment_dm;delete d.posting.link_in_bio}
   CP.linkOpen=false;cpSaveSoon();cpRenderKeep();toast(url?act?"Petition linked: tracked links on each network":"Link added":"Link removed")}
 function cpIns(txt){const ta=cpEl("#cpText");if(!ta)return;const a=ta.selectionStart??ta.value.length,b=ta.selectionEnd??a;ta.value=ta.value.slice(0,a)+txt+ta.value.slice(b);ta.selectionStart=ta.selectionEnd=a+txt.length;ta.focus();CP.pop=null;cpTextIn(ta.value);const m=$("#cpBox .cp-menu");if(m)m.closest(".cp-pop").querySelector(".cp-menu").remove()}
-function cpTextIn(v){const d=CP.d;const pl={...(d.platforms||{})};if(CP.capTab==="x"){const parts=v.split(/\n[ \t]*-{3,}[ \t]*\n/).map(t=>t.trim());pl.x=parts.length>1?parts:v}else if(CP.capTab==="same"){const ox=cpXText(d).trim();if(cpHas(d,"x")&&(!ox||ox===String(cpVal(d)).trim()))pl.x=v;if(cpHas(d,"facebook")||!cpHas(d,"instagram"))pl.facebook=v;if(cpHas(d,"instagram")&&d.cpType!=="text")pl.instagram=v}else pl[CP.capTab]=v;d.platforms=pl;cpSaveSoon();cpLive()}
+function cpTextIn(v){const d=CP.d;const pl={...(d.platforms||{})};if(CP.capTab==="x"){const parts=v.split(/\n[ \t]*-{3,}[ \t]*\n/).map(t=>t.trim());pl.x=parts.length>1?parts:v}else if(CP.capTab==="same"){const ox=cpXText(d).trim();if(cpHas(d,"x")&&(!ox||ox===String(cpVal(d)).trim()))pl.x=v;if(cpHas(d,"facebook")||!cpHas(d,"instagram"))pl.facebook=v;if(cpHas(d,"instagram")&&d.cpType!=="text")pl.instagram=v}else pl[CP.capTab]=v;d.platforms=pl;CP.typing=true;cpSaveSoon();cpLive()}
 async function cpKit(kind){const d=CP.d;let text="";if(kind==="tags"){const m=(cpTxt(d,"instagram")||cpTxt(d,"facebook")).match(/#[\p{L}\p{N}_]+/gu);if(!m){toast("Add some hashtags to the post first");return}text=[...new Set(m)].join(" ")}
   else{const ta=cpEl("#cpText");text=ta?ta.value.slice(ta.selectionStart,ta.selectionEnd).trim():"";if(!text){toast("Select the words to save first");return}}
   const name=prompt(kind==="tags"?"Name this hashtag set":"Name this snippet",kind==="tags"?(d.issue||"My set"):text.slice(0,30));if(!name)return;
@@ -7794,6 +7808,7 @@ document.addEventListener("click",async ev=>{const box=ev.target.closest("#cpBox
   if(a==="copyx"){const t=cpXText(d);try{await navigator.clipboard.writeText(withLink(t,d,"x"));toast("Copied the X post")}catch(e){const ta=cpEl("#cpText");if(ta){ta.focus();ta.select()}toast("Selected. Press Cmd+C to copy")}return}
   if(a==="bin"){if(!confirm(`Move “${cpTitle(d)}” to the Bin?`))return;cpMove("rejected");return}
   if(a==="back"){cpMove("pending");return}
+  if(a==="undo"||a==="redo"){cpUndoGo(a==="undo"?-1:1);return}
   if(a==="dup"){await cpFlush().catch(()=>{});cpDuplicate({...d,id:CP.id});return}
   if(a==="again"){const at=new Date((CP.at||new Date()).getTime()+3*3600e3);await cpFlush().catch(()=>{});cpDuplicate({...d,id:CP.id});CP.at=at;cpRender();toast(`Copied for ${at.toLocaleString("en-GB",{weekday:"short"})} ${hhmm(at)}: change the time if you like, then ${schedBtn()}`);return}
   if(a==="discard"){if(!confirm(`Discard “${cpTitle(d)}”? It moves to Rejected.`))return;try{await cpFlush();await S.db.doc("drafts/"+CP.id).update({status:"rejected",review:{note:"Own post, discarded",reasons:[]}});CP.open=false;$("#cpDlg").hidden=true;document.body.classList.remove("cpopen");S.openId=null;renderAll();toast("Discarded")}catch(e){failToast(e,"Couldn't discard it")}return}
