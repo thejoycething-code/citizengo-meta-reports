@@ -325,6 +325,45 @@ const quiet = () => {};
   await P.publishFacebook({ pageId: '105', token: 'PAGE-TOKEN', text: 'Pray with us. https://cgo.ac/x', comment: '', urls: ['https://db.example/a.jpg'], fetchImpl: fp.fetchImpl });
   eq('photo post: unchanged, no link param', [fp.calls[0].path, 'link' in fp.calls[0].params], ['105/photos', false]);
 
+  // Stale drafts (Chris, 1 Dec): untouched 36 hours, time passed -> the Bin.
+  {
+    const N = Date.parse('2026-12-01T12:00:00Z');
+    const old = '2026-11-29T12:00:00Z', fresh = '2026-12-01T00:00:00Z';
+    const mk = (id, status, doc, extra = {}) => ({ id, team_id: 'uk', status, version: 1, doc, created_at: old, updated_at: old, updated_by: 'chris', ...extra });
+    const cases = [
+      ['old engine draft, time passed', mk('a', 'review', { posting: { suggestedAt: '2026-11-30T14:00:00Z' } }), true],
+      ['old, no time at all', mk('b', 'changes', {}), true],
+      ['old in Finishing with an In Progress task', mk('c', 'hold', { review: { at: old }, posting: { at: '2026-11-30T10:00:00Z', asanaTaskGid: '1', asanaStage: 'progress' } }), true],
+      ['made 12 hours ago', mk('d', 'review', {}, { created_at: fresh, updated_at: fresh }), false],
+      ['old but a person saved it 12 hours ago', mk('e', 'review', {}, { updated_at: fresh }), false],
+      ['the publisher saving it does not count', mk('f', 'hold', {}, { updated_at: fresh, updated_by: 'publisher' }), true],
+      ['approved into Finishing 12 hours ago', mk('g', 'hold', { review: { at: fresh } }), false],
+      ['planned for later', mk('h', 'review', { posting: { suggestedAt: '2026-12-02T14:00:00Z' } }), false],
+      ['a per-account time later', mk('i', 'hold', { posting: { at: '2026-11-30T10:00:00Z', times: { 'uk-ig': '2026-12-01T18:00:00Z' } } }), false],
+      ['own post', mk('j', 'review', { own: { by: 'chris' } }), false],
+      ['launch pack', mk('k', 'review', { launch: true }), false],
+      ['evergreen', mk('l', 'review', { source: { evergreen_id: 4 } }), false],
+      ['handed off', mk('m', 'hold', { posting: { handoff: { at: old } } }), false],
+      ['In Asana', mk('n', 'scheduled', {}), false],
+      ['already in the Bin', mk('o', 'rejected', {}), false],
+      ['no dates: never guess', mk('p', 'review', {}, { created_at: null, updated_at: null }), false],
+    ];
+    for (const [name, post, want] of cases) eq(`stale: ${name}`, P.staleDraft(post, N), want);
+
+    const s9 = engine();
+    s9.db.posts = cases.map(([, post]) => clone(post));
+    const t9 = await run({ store: s9, privateKey: keys.privateKey, live: false, now: N, log: quiet });
+    eq('stale dry run: counts, changes nothing', [t9.would, s9.db.posts.filter((p) => p.status === 'rejected').length], [4, 1]);
+    const t10 = await run({ store: s9, privateKey: keys.privateKey, live: true, now: N, log: quiet });
+    const binned = s9.db.posts.filter((p) => p.doc.cleared).map((p) => p.id);
+    eq('stale live: the four go to the Bin, nothing else', [t10.stale, binned], [4, ['a', 'b', 'c', 'f']]);
+    const a = s9.db.posts.find((p) => p.id === 'a');
+    eq('stale live: Not used, by the publisher, where it came from', [a.status, a.doc.review.reasons, a.doc.review.by, a.doc.cleared.from, a.doc.posting.suggestedAt], ['rejected', ['Not used'], 'publisher', 'review', '2026-11-30T14:00:00Z']);
+    eq('stale live: logged', s9.db.events.filter((e) => e.action === 'stale').length, 4);
+    const t11 = await run({ store: s9, privateKey: keys.privateKey, live: true, now: N, log: quiet });
+    eq('stale live: second run does nothing more', t11.stale || 0, 0);
+  }
+
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
