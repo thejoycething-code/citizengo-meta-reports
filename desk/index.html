@@ -1158,7 +1158,13 @@ body.cpopen{overflow:hidden}
 .cp-ptx{padding:0 12px 8px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.cp-post.instagram .cp-ptx{padding-top:8px}
 .cp-pimg{position:relative}.cp-pc{width:100%;height:auto;display:block;background:#111}
 .cp-play{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none}
-.cp-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px}.cp-dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.55);padding:0;cursor:pointer}.cp-dots button.on{background:#fff}
+.rvcar,.swcar{position:relative}
+.carbtn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1f2a37;font-size:26px;font-weight:600;line-height:1;padding:0 0 4px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:2}
+.carbtn.prev{left:8px}.carbtn.next{right:8px}.carbtn:hover{background:#fff}.carbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.carcount{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cardots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2;pointer-events:none}
+.cardots button{pointer-events:auto;width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0;cursor:pointer}.cardots button.on{background:#1f2a37;box-shadow:0 0 0 2px #fff}
+
 .cp-pcm{border-top:1px solid var(--line);padding:8px 12px;font-size:12.5px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 .cp-bar{display:flex;align-items:center;gap:8px;padding:8px 16px;border-top:1px solid var(--line);background:var(--surface);flex:none;flex-wrap:wrap}
 .cp-bar .btn{margin:0;flex:none;display:inline-flex}.cp-bar .btn.primary{flex:none;padding:8px 16px}
@@ -2115,7 +2121,8 @@ function phoneW(){return matchMedia("(max-width:600px)").matches}
 function swDeckOn(){return S.status==="pending"&&!!S.db&&phoneW()&&!S.swList}
 function renderSwDeck(list){if(S.swI==null||S.swI>=list.length)S.swI=Math.max(0,Math.min(S.swI||0,list.length-1));const d=list[S.swI];
   const vid=isVidIdea(d);const t=whenOf(d);const txt=String((textFor(d,"facebook")||textFor(d,"instagram")||textFor(d,"x")||d.summary||"")).trim();
-  const pic=vid?`<div class="swpic swvid" aria-hidden="true">▶<span>Video idea</span></div>`:`<img class="swpic" alt="" src="${cardURL(d)}">`;
+  const sc=curCard(d);const sn=!vid&&sc.template==="carousel"?(sc.slides||[]).length:1;if(S.swSlideId!==d.id){S.swSlideId=d.id;S.swSlide=0}
+  const pic=vid?`<div class="swpic swvid" aria-hidden="true">▶<span>Video idea</span></div>`:sn>1?`<div class="swcar">${swSlideImg(d)}${carNav(sn,S.swSlide,"sw")}</div>`:`<img class="swpic" alt="" src="${cardURL(d)}">`;
   const no=S.swNo===d.id;
   $("#queue").innerHTML=`<div class="swdeck"><div class="swtop"><b>For review</b><span class="src">${S.swI+1} of ${list.length}</span><button class="btn small" data-sw="list">List</button></div>
   <article class="swcard" id="swCard" data-sw-id="${esc(d.id)}"><span class="swstamp ok">Approve</span><span class="swstamp no">No</span>${pic}
@@ -2126,6 +2133,10 @@ function renderSwDeck(list){if(S.swI==null||S.swI>=list.length)S.swI=Math.max(0,
   :`<div class="swbtns"><button class="btn bad" data-sw="no">← No</button><button class="btn primary" data-sw="ok">Approve →</button></div>
   <div class="swnav"><button class="btn small ghost" data-sw="prev"${S.swI?"":" disabled"}>‹ Previous</button><button class="btn small ghost" data-sw="next"${S.swI<list.length-1?"":" disabled"}>Skip ›</button></div>`}</div>`;
   swBind()}
+/* Carousels on the phone deck: arrows and dots show each slide (swiping the card still approves or says no). */
+function swSlideImg(d){const k=S.slide;S.slide=S.swSlide||0;try{return `<img class="swpic" alt="Slide ${S.slide+1}" src="${cardURL(d)}">`}finally{S.slide=k}}
+function swSlideGo(i){const d=S.drafts.find(x=>x.id===S.swSlideId);const box=$(".swcar");if(!d||!box)return;const c=curCard(d);const n=(c.slides||[]).length;if(n<2)return;S.swSlide=((i%n)+n)%n;
+  box.innerHTML=swSlideImg(d)+carNav(n,S.swSlide,"sw")}
 function swBind(){const c=$("#swCard");if(!c)return;let x0=null,dx=0;
   c.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.classList.add("drag")});
   c.addEventListener("pointermove",e=>{if(x0==null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/22}deg)`;c.classList.toggle("toOk",dx>60);c.classList.toggle("toNo",dx<-60)});
@@ -2146,6 +2157,7 @@ function swAct(a){const list=filtered();const d=list[S.swI||0];if(!d)return;
   if(a==="deck"){S.swList=false;renderQueue();return}
   if(a==="open"){S.swList=true;S.openId=d.id;resetDraftUi();renderAll();setTimeout(()=>$("#detail")?.scrollIntoView({behavior:"smooth"}),50)}}
 document.addEventListener("click",ev=>{const r=ev.target.closest("[data-sw-r]");if(r){const k=r.dataset.swR;S.swR.has(k)?S.swR.delete(k):S.swR.add(k);r.setAttribute("aria-pressed",S.swR.has(k));return}
+  const sl=ev.target.closest("[data-sw-slide]");if(sl){swSlideGo(+sl.dataset.swSlide);return}
   const b=ev.target.closest("[data-sw]");if(b)swAct(b.dataset.sw)});
 function renderQueue(){pageMode();document.body.classList.toggle("swmode",swDeckOn());
   if(S.status==="evergreen"){renderEgQueue();return}
@@ -2509,6 +2521,9 @@ function rvPreview(d,pic,sp,top){const vid=isVidIdea(d);const ps=rvPlats(d);cons
   const txt=short(asPosts(textFor(d,tab)).map(x=>withLink(x,d,tab)).filter(Boolean).join("\n\n— next post in the thread —\n\n"));
   const cmK=tab==="facebook"?"facebookComment":tab==="instagram"?"instagramComment":null;const cm=cmK&&textFor(d,cmK)?short(withLink(asPosts(textFor(d,cmK)).join("\n"),d,tab)):"";
   const xl=tab==="x"?asPosts(textFor(d,"x")).map(x=>xLen(withLink(x,d,"x"))):[];
+  /* Carousels (Chris, 1 Dec): every slide can be seen in the preview, with arrows, dots and a swipe. */
+  const rc=cardFor(d,S.platform);const rn=rc.template==="carousel"?(rc.slides||[]).length:1;if(rn>1&&S.slide>=rn)S.slide=0;
+  if(rn>1&&/<canvas id="card"/.test(pic))pic=`<div class="rvcar" data-n="${rn}">${pic}${carNav(rn,S.slide,"slide")}</div>`;
   const tabs=vid?"":`<div class="rvtabs" role="group" aria-label="Network">${ps.map(p=>`<button class="tab" data-platform="${p}" aria-pressed="${p===tab}">${{facebook:"Facebook",instagram:"Instagram",x:"X"}[p]}</button>`).join("")}<span class="src">${esc(when)}</span></div>`;
   const post=vid?`<div class="rvvid">${pic}</div>`:`<div class="cp-post rvpost ${tab}"><div class="cp-who"><span class="av">GO</span><div><b>${esc(tab==="x"?"@"+String(nm).replace(/^@/,""):nm)}</b><small>${esc(when)}${tab==="x"&&xl.length?` · ${xl.map(n=>n+"/280").join(", ")}`:""}</small></div></div>
      ${tab==="instagram"?`<div class="rvpic">${pic}</div><div class="cp-ptx">${esc(txt)||'<span class="src">No words for Instagram yet</span>'}</div>`:`<div class="cp-ptx">${esc(txt)||`<span class="src">No words for ${tab==="x"?"X":"Facebook"} yet</span>`}</div><div class="rvpic">${pic}</div>`}
@@ -2525,6 +2540,14 @@ function rvPreview(d,pic,sp,top){const vid=isVidIdea(d);const ps=rvPlats(d);cons
    </ul></section>`;
   const extra=`${d.source&&!(d.videoIdea&&d.videoIdea.source&&vid)?viSource(d.source):""}${vid||d.videoIdea?vidIdeaBox(d):""}${(d.modelledOn||[]).map(m=>`<div class="model"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a><span class="m">${esc(m.metric)}</span></div>`).join("")}`;
   return `${tabs}<div class="rvgrid${vid?" vid":""}"><div class="rvstage">${post}</div><aside class="rvside">${top||""}${checks}${extra}</aside></div>`}
+/* Slide arrows and dots over a carousel picture. key: data-act="slide" (preview) or data-cp-pick (Compose). */
+function carNav(n,i,key){const at=k=>key==="slide"?`data-act="slideGo" data-slide="${k}"`:key==="sw"?`data-sw-slide="${k}"`:`data-cp-pick="${k}"`;
+  return `<button type="button" class="carbtn prev" ${at((i+n-1)%n)} aria-label="Previous slide">‹</button><button type="button" class="carbtn next" ${at((i+1)%n)} aria-label="Next slide">›</button>
+  <span class="carcount" aria-live="polite">Slide ${i+1} of ${n}</span><span class="cardots">${Array.from({length:n},(_,k)=>`<button type="button" ${at(k)} class="${k===i?"on":""}" aria-label="Slide ${k+1}"${k===i?' aria-current="true"':""}></button>`).join("")}</span>`}
+/* Move a carousel preview to slide i: redraw just the picture where we can, so the page doesn't jump. */
+function slideTo(d,i){const c=cardFor(d,S.platform);const n=c.template==="carousel"?(c.slides||[]).length:1;if(n<2)return;S.slide=((i%n)+n)%n;
+  const box=document.querySelector(".rvcar");if(!box){renderDetail();return}
+  const k=S.slide;box.querySelectorAll(".carbtn,.carcount,.cardots").forEach(x=>x.remove());box.insertAdjacentHTML("beforeend",carNav(n,k,"slide"));try{drawCard(d)}catch(e){}}
 function reasonBar(isRej){return `<div class="row"><b style="font-size:13.5px">${isRej?"Why reject it?":"What needs to change?"}</b><span class="src">${isRej?`It goes to the Bin, and the morning run learns from the reasons.`:""}</span></div>
     <div class="reasons">${REJECT_REASONS.map(r=>`<button class="reason" data-reason="${esc(r)}" aria-pressed="${S.picked.has(r)}">${esc(r)}</button>`).join("")}</div>
     <div class="row"><input type="text" id="decNote" placeholder="${isRej?"Anything else? (optional)":"Describe the change"}"><button class="btn ${isRej?"bad":"warn"}" data-act="${isRej?"confirmReject":"confirmChanges"}">${isRej?"Reject":"Send back for changes"}</button><button class="btn" data-act="cancelMode">Cancel</button></div>`}
@@ -3218,8 +3241,12 @@ function navBar(d){const list=filtered();const i=list.findIndex(x=>x.id===d.id);
 function stepDraft(dir){const list=filtered();if(list.length<2)return;const i=list.findIndex(x=>x.id===S.openId);const n=list[(i+dir+list.length)%list.length];
   S.openId=n.id;resetDraftUi();S.gedit=false;renderQueue();renderDetail();
   document.querySelector(`.qitem[data-id="${CSS.escape(n.id)}"]`)?.scrollIntoView({block:"nearest"})}
+/* Swipe a carousel preview to see the next or previous slide (review preview and Compose). */
+(function(){let t0=null;document.addEventListener("touchstart",e=>{const box=e.target.closest&&e.target.closest(".rvcar,.cp-pimg");if(!box||e.target.closest("button"))return;const p=e.touches[0];t0={x:p.clientX,y:p.clientY,box}},{passive:true});
+  document.addEventListener("touchend",e=>{if(!t0)return;const p=e.changedTouches[0],dx=p.clientX-t0.x,dy=p.clientY-t0.y,box=t0.box;t0=null;if(Math.abs(dx)<40||Math.abs(dy)>Math.abs(dx))return;
+    const b=box.querySelector(dx<0?".carbtn.next":".carbtn.prev");if(b){box.dataset.swiped="1";setTimeout(()=>{delete box.dataset.swiped},400);b.click()}},{passive:true})})();
 /* M: swipe left/right between drafts on a phone */
-(function(){let t0=null;document.addEventListener("touchstart",e=>{if(!e.target.closest("#detail")||e.target.closest("canvas,input,textarea,select,.opts,.stories"))return;const p=e.touches[0];t0={x:p.clientX,y:p.clientY,t:Date.now()}},{passive:true});
+(function(){let t0=null;document.addEventListener("touchstart",e=>{if(!e.target.closest("#detail")||e.target.closest("canvas,input,textarea,select,.opts,.stories,.rvcar,.cp-pimg"))return;const p=e.touches[0];t0={x:p.clientX,y:p.clientY,t:Date.now()}},{passive:true});
   document.addEventListener("touchend",e=>{if(!t0)return;const p=e.changedTouches[0],dx=p.clientX-t0.x,dy=p.clientY-t0.y,dt=Date.now()-t0.t;t0=null;if(S.editing||S.padj||S.gedit||S.mode)return;
     if(Math.abs(dx)>80&&Math.abs(dy)<45&&dt<600&&matchMedia("(max-width:640px)").matches){stepDraft(dx<0?1:-1);window.scrollTo({top:0,behavior:"smooth"})}},{passive:true})})();
 document.addEventListener("keydown",ev=>{if(ev.defaultPrevented||ev.altKey||ev.ctrlKey||ev.metaKey)return;if(ev.key!=="ArrowLeft"&&ev.key!=="ArrowRight")return;
@@ -4278,6 +4305,7 @@ async function setStatus(d,status,extra={},msgOver=null){
 document.addEventListener("click",async ev=>{
   const ie=ev.target.closest(".ptext.ie");if(ie&&!ev.target.closest("a")&&S.db){if(PLATFORMS.some(x=>x.key===ie.dataset.ie))S.platform=ie.dataset.ie;S.inline={p:ie.dataset.ie,i:+ie.dataset.ii};S.inlineVal=null;S.editing=null;renderDetail();const ta=$("#ieText");if(ta){ta.focus();ta.style.height=ta.scrollHeight+4+"px"}return}
   if(!ev.target.closest(".apsplit,.apmenu")&&S.apMenu){S.apMenu=false;const m=$(".apmenu");if(m)m.remove()}
+  if(ev.target.id==="card"&&ev.target.closest(".rvcar")?.dataset.swiped)return;
   if(ev.target.id==="card"&&!S.padj){const d0=S.drafts.find(x=>x.id===S.openId);if(d0)openZoom(d0);return}
   if(ev.target.id==="zoom"){closeZoom();return}
   const b=ev.target.closest("button");if(!b)return;
@@ -4292,7 +4320,8 @@ document.addEventListener("click",async ev=>{
   const fc=b.closest("[data-fcol]");if(fc&&S.platform!==fc.dataset.fcol){S.platform=fc.dataset.fcol}
   const act=b.dataset.act;
   if(act==="finishCP"){openCP(d.id);return}
-  if(act==="prev"||act==="next"){const n=d.card.slides.length;S.slide=(S.slide+(act==="next"?1:n-1))%n;renderDetail();return}
+  if(act==="prev"||act==="next"){const c=cardFor(d,S.platform);const n=(c.slides||d.card?.slides||[]).length||1;S.slide=(S.slide+(act==="next"?1:n-1))%n;renderDetail();return}
+  if(act==="slideGo"){slideTo(d,+b.dataset.slide);return}
   if(act==="copy"){const t=asPosts(textFor(d,S.platform)).map(x=>withLink(x,d,S.platform)).join("\n\n");try{await navigator.clipboard.writeText(t);toast("Copied")}catch(e){const sel=window.getSelection(),r=document.createRange();const el=$(".ptext");if(el){r.selectNodeContents(el);sel.removeAllRanges();sel.addRange(r)}toast("Text selected. Press Cmd+C to copy")}return}
   if(act==="draftprev"||act==="draftnext"){stepDraft(act==="draftnext"?1:-1);return}
   if(act==="dlall"){b.disabled=true;const was=b.textContent;b.textContent="Preparing…";
@@ -7633,7 +7662,7 @@ function cpPreview(d){const fb=cpHas(d,"facebook"),ig=cpHas(d,"instagram")&&d.cp
   const when=CP.at?CP.at.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"Now";const car=d.card?.template==="carousel";const n=cpSlides(d).length;
   const short=v=>String(v).replace(/(https?:\/\/[^\s?]+)\?\S+/g,"$1");
   const tm=(S.teams||[]).find(x=>x.id===S.team);const one=tab=>{const acc=ds.find(k=>platOfKey(k)===tab);const ac=tm&&(tm.accounts||[]).find(x=>x.key===acc);const nm=(ac&&(tab==="instagram"?(ac.handle||ac.name):ac.name))||String(names[acc]||teamLabel()).replace(/ (Facebook|Instagram)$/,"");
-    const img=d.cpType==="text"||(tab==="facebook"&&d.fbTextOnly)?"":d.cpType==="reel"?`<div class="cp-pimg"><canvas class="cp-pc" data-cp-slide="0" data-cp-plat="${tab}" width="10" height="10"></canvas><span class="cp-play">▶</span></div>`:`<div class="cp-pimg"><canvas class="cp-pc" data-cp-slide="${car?Math.min(CP.slide,n-1):0}" data-cp-plat="${tab}" width="10" height="10"></canvas>${car?`<span class="cp-dots">${Array.from({length:n},(_,i)=>`<button data-cp-pick="${i}" class="${i===CP.slide?"on":""}" aria-label="Slide ${i+1}"></button>`).join("")}</span>`:""}</div>`;
+    const img=d.cpType==="text"||(tab==="facebook"&&d.fbTextOnly)?"":d.cpType==="reel"?`<div class="cp-pimg"><canvas class="cp-pc" data-cp-slide="0" data-cp-plat="${tab}" width="10" height="10"></canvas><span class="cp-play">▶</span></div>`:`<div class="cp-pimg"><canvas class="cp-pc" data-cp-slide="${car?Math.min(CP.slide,n-1):0}" data-cp-plat="${tab}" width="10" height="10"></canvas>${car&&n>1?carNav(n,Math.min(CP.slide,n-1),"cp"):""}</div>`;
     const txt=short(tab==="facebook"?withLink(cpTxt(d,"facebook"),d,"facebook"):cpTxt(d,"instagram"));const cm=short(tab==="facebook"?withLink(cpTxt(d,"facebookComment"),d,"facebook"):cpTxt(d,"instagramComment"));
     const own=CP.capTab===tab;
     return `<div class="cp-pvn"><div class="cp-pvl"><span class="cp-av sm" aria-hidden="true">${accImg(acc)}<i class="nb ${tab}">${tab==="facebook"?"f":"◎"}</i></span>${tab==="facebook"?"Facebook":"Instagram"}</div>
@@ -7643,7 +7672,7 @@ function cpPreview(d){const fb=cpHas(d,"facebook"),ig=cpHas(d,"instagram")&&d.cp
      <button type="button" class="btn small cp-ic cp-pen${own?" on":""}" data-cp-cap="${tab}" title="${own?"Editing the "+(tab==="facebook"?"Facebook":"Instagram")+" words":"Customise the "+(tab==="facebook"?"Facebook":"Instagram")+" words"}" aria-label="Customise ${tab==="facebook"?"Facebook":"Instagram"}">${CPI.pen}</button></div></div>`};
   const xone=()=>{const acc=ds.find(k=>platOfKey(k)==="x");const ac=tm&&(tm.accounts||[]).find(x=>x.key===acc);const h=ac&&ac.handle?String(ac.handle).replace(/^@?/,"@"):"";const fbn=tm&&((tm.accounts||[]).find(x=>x.platform==="facebook")||{}).name;const nm=(ac&&ac.name&&ac.name.replace(/^@/,"")!==h.slice(1)?ac.name:fbn)||String(names[acc]||teamLabel()).replace(/ X$/,"");
     const ps=asPosts(d.platforms?.x).map(t=>short(withLink(String(t||""),d,"x")));const own=CP.capTab==="x";
-    const img=d.cpType==="text"?"":`<div class="cp-pimg"><canvas class="cp-pc" data-cp-slide="0" data-cp-plat="facebook" width="10" height="10"></canvas>${d.cpType==="reel"?'<span class="cp-play">▶</span>':""}</div>`;
+    const xc=car&&d.cpType!=="reel"&&n>1;const img=d.cpType==="text"?"":`<div class="cp-pimg"><canvas class="cp-pc" data-cp-slide="${xc?Math.min(CP.slide,n-1):0}" data-cp-plat="facebook" width="10" height="10"></canvas>${d.cpType==="reel"?'<span class="cp-play">▶</span>':""}${xc?carNav(n,Math.min(CP.slide,n-1),"cp"):""}</div>`;
     return `<div class="cp-pvn"><div class="cp-pvl"><span class="cp-av sm" aria-hidden="true">${accImg(acc)}<i class="nb x">𝕏</i></span>X</div>
      <div class="cp-pvrow"><div class="cp-post x">${ps.map((t,i)=>`<div class="cp-who"><span class="av">${accImg(acc)}</span><div><b>${esc(nm)}</b><small>${esc(h)}${h?" · ":""}${esc(when)}</small></div></div><div class="cp-ptx">${esc(t)||'<span class="src">Your X words show here</span>'}</div>${i===0?img:""}`).join('<div class="cp-xth" aria-hidden="true"></div>')}
      <div class="cp-react" aria-hidden="true"><span>💬</span><span>⟲</span><span>♡</span><span>↗</span></div></div>
