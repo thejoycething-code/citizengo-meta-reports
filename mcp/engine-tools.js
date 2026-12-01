@@ -234,7 +234,10 @@ const newId = (team) => `${team}-${new Date().toISOString().slice(0, 10).replace
 
 async function engineCreate(store, args, { who }) {
   const ctx = await context(store, who);
-  const team = String(args.team || '');
+  let team = String(args.team || '');
+  // Scotland has its own board (Chris, 1 Dec 2026). The daily run still makes
+  // Scotland drafts as team uk with doc.account "scotland": they go there.
+  if (team === 'uk' && args.doc && args.doc.account === 'scotland' && teamById(ctx, 'scotland')) team = 'scotland';
   if (!teamById(ctx, team)) throw err('No such team.', 'ENGINE_NOT_FOUND');
   if (!E.canEditTeam(ctx, team)) throw err('You can only add posts to your own teams.', 'ENGINE_NOT_MEMBER');
   const doc = VI.applyToDoc(args.doc && typeof args.doc === 'object' ? args.doc : {}, teamById(ctx, team));

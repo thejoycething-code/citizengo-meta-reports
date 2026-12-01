@@ -135,6 +135,18 @@ const callErr = async (store, name, args, who) => { try { await tool(name)(store
   const edit = await call(store, 'engine_save', { id: 'de-1', version: 2, patch: { firstComment: 'Jetzt unterschreiben' } }, 'greg');
   eq('scheduled post stays editable', [edit.ok, edit.post.status, edit.post.version], [true, 'scheduled', 3]);
 
+  {
+    const db = store.db;
+    db.teams.push({ id: 'scotland', name: 'Scotland', accounts: [{ key: 'sc-fb', platform: 'facebook' }, { key: 'sc-ig', platform: 'instagram' }] });
+    db.members.push({ team_id: 'scotland', who: 'chris', role: 'admin' });
+    const r = await call(store, 'engine_create', { team: 'uk', doc: { title: 'Holyrood', account: 'scotland' }, id: 'sc-move' }, 'chris');
+    eq('Scotland drafts made for uk go to the Scotland board', r.post.team_id, 'scotland');
+    const u = await call(store, 'engine_create', { team: 'uk', doc: { title: 'Westminster', account: 'uk' }, id: 'uk-stay' }, 'chris');
+    eq('UK drafts stay on the UK board', u.post.team_id, 'uk');
+    for (const id of ['sc-move', 'uk-stay']) db.posts.splice(db.posts.findIndex((p) => p.id === id), 1);
+    db.events = db.events.filter((e) => !['sc-move', 'uk-stay'].includes(e.post_id));
+    db.teams.pop(); db.members.pop();
+  }
   await call(store, 'engine_create', { team: 'uk', doc: { title: 'Lords', posting: { destinations: ['uk-fb', 'sc-fb'], at: '2026-11-02T14:00:00Z' } }, id: 'uk-1' }, 'chris');
   st = await call(store, 'engine_status', { id: 'uk-1', version: 1, action: 'approve' }, 'chris');
   eq('approve refused without a right for every Meta account', [st.ok, /sc-fb/.test(st.error)], [false, true]);
