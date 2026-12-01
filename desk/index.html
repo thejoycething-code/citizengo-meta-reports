@@ -810,6 +810,7 @@ mark.new{background:var(--ok-soft);color:var(--fg);border-radius:6px}
 .pswitch{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
 .pswitch.on{border-color:var(--bad);background:var(--bad-soft)}
 .pswitch b{font-size:14px}.pswitch small{color:var(--muted)}
+.ib-wip{border:1px solid var(--warn);background:var(--warn-soft);color:var(--ink,inherit);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px;line-height:1.45}.ib-wip b{color:var(--warn)}
 .ci.held{opacity:.62}.ci .hb{color:var(--bad);font-family:var(--mono);font-size:11px;margin-left:4px}
 .pdlg label{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .pdlg input[type=text]{width:100%;font:inherit;font-size:14px;padding:8px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
@@ -5532,10 +5533,11 @@ function ibTeam(){const T=IB.team;if(!T)return '<p class="src">Loading…</p>';c
 function renderInbox(){renderSide();ibPresence();const el=$("#ibView");const c=IB.counts;const n=c?c.open:0;const al=IB.alerts||[];$("#ibCount").innerHTML=(n?` ${n}`:"")+(al.length?' <b style="color:var(--bad)" title="Pile-on alert">!</b>':"");if(!el||el.hidden)return;
   const ibRefresh=updRefresh(IB.loadedAt,'data-ib="refresh"',IB.loading);
   const banner=al.map(a=>`<div class="pswitch on"><b>‖ Pile-on on ${esc(accLabel(a.account_key))}${a.is_ad?" (ad)":""}: ${a.comments_hour} comments in the last hour, ${a.hostile_hour} hostile</b><span>“${esc((a.post_text||"").slice(0,120))}” · usually about ${esc(String(a.baseline))} an hour · ${esc(ibWhen(a.at))}</span><div class="ibacts"><button class="btn small primary" data-ib-pile="${esc(a.thread_id)}">See its comments</button>${a.post_url?`<a class="btn small" href="${esc(a.post_url)}" target="_blank" rel="noopener">Open the post ↗</a>`:""}<button class="btn small" data-ib-seen="${a.id}">Seen, dismiss for the team</button></div><small>Hiding the worst keeps them visible to the writer and their friends, so it dies down quietly. Add repeated words to the auto-hide list under Moderation.</small></div>`).join("");
-  const head=banner+`<div><h2>Inbox</h2><p class="lede">Comments and messages on ${esc(((S.teams||[]).find(t=>t.id===S.team)||{}).name||"your team")}'s Facebook and Instagram, read every few minutes. Replies, hides and deletes go out with your own Facebook connection.</p></div>`;{const hu=$("#hdUpd");if(hu)hu.innerHTML=ibRefresh}
+  const wip=`<div class="ib-wip" role="status"><b>⚠ The Inbox doesn\'t work yet.</b> It won\'t work until we verify a business with Meta and the desk becomes an official Meta app. Until then, treat what you see here as a preview.</div>`;
+  const head=wip+banner+`<div><h2>Inbox</h2><p class="lede">Comments and messages on ${esc(((S.teams||[]).find(t=>t.id===S.team)||{}).name||"your team")}'s Facebook and Instagram, read every few minutes. Replies, hides and deletes go out with your own Facebook connection.</p></div>`;{const hu=$("#hdUpd");if(hu)hu.innerHTML=ibRefresh}
   if(IB.err){el.innerHTML=head+`<p class="offline">Couldn't load the inbox (${esc(whyFailed(IB.err))}).</p>`;return}
   if(IB.tab==="history"){if(IB.modTab==="flagged"){IB.modTab="review";IB.modF="hidden"}el.innerHTML=head+modHtml();return}
-  if(IB.focus&&IB.tab==="inbox"){el.innerHTML=ibFocusHtml();return}
+  if(IB.focus&&IB.tab==="inbox"){el.innerHTML=wip+ibFocusHtml();return}
   if(IB.tab==="autos"){el.innerHTML=head+(ibAutos()||'<p class="src">Loading…</p>');return}
   if(IB.tab==="posts"){el.innerHTML=head+ibPosts();return}
   if(IB.tab==="team"){el.innerHTML=head+ibTeam();return}
