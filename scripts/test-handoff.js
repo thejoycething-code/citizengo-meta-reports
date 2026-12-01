@@ -90,7 +90,8 @@ async function asanaTests() {
   let completed = false;
   const fields = (proj) => [{ custom_field: { gid: `ps-${proj}`, name: 'Post Status', resource_subtype: 'enum', enum_options: [{ gid: `ready-${proj}`, name: 'Ready to Post' }, { gid: `progress-${proj}`, name: 'In Progress' }, { gid: `done-${proj}`, name: 'Scheduled // Posted' }, { gid: `cx-${proj}`, name: 'Cancelled' }] } },
     { custom_field: { gid: `ct-${proj}`, name: 'Content Type', resource_subtype: 'enum', enum_options: [{ gid: `img-${proj}`, name: 'Image' }] } },
-    { custom_field: { gid: `pl-${proj}`, name: 'Post link', resource_subtype: 'text' } }];
+    { custom_field: { gid: `pf-${proj}`, name: 'Platform', resource_subtype: 'multi_enum', enum_options: [{ gid: `fb-${proj}`, name: 'Facebook' }, { gid: `ig-${proj}`, name: 'Instagram' }, { gid: `x-${proj}`, name: 'X' }] } },
+    { custom_field: { gid: `pl-${proj}`, name: 'Facebook post link', resource_subtype: 'text' } }];
   const asanaFetch = async (url, opts = {}) => {
     const u = new URL(url); const m = opts.method || 'GET';
     const body = opts.body && typeof opts.body === 'string' ? JSON.parse(opts.body).data : (opts.body ? '[form]' : null);
@@ -100,13 +101,16 @@ async function asanaTests() {
     if ((mm = u.pathname.match(/projects\/(\d+)\/custom_field_settings/))) return ok(fields(mm[1]));
     if (u.pathname.match(/projects\/\d+\/sections/)) return ok([{ gid: 'sec-ts', name: 'To Schedule' }]);
     if (m === 'POST' && u.pathname.endsWith('/tasks')) return ok({ gid: 'T1', permalink_url: 'https://app.asana.com/0/0/T1' });
-    if (m === 'GET' && u.pathname.endsWith('/tasks/T1')) return ok(u.searchParams.get('opt_fields').includes('memberships') ? { memberships: [{ project: { gid: A.CALENDARS['uk-fb'].project } }, { project: { gid: A.CALENDARS['sc-fb'].project } }, { project: { gid: A.CALENDARS['uk-ig'].project } }, { project: { gid: A.CALENDARS['uk-x'].project } }] } : { completed, completed_at: completed ? '2026-11-09T12:05:00Z' : null, custom_fields: completed ? [{ name: 'Post link', text_value: 'https://www.facebook.com/105/posts/9' }, { name: 'Post link', text_value: 'https://x.com/CitizenGO_GB/status/1' }, { name: 'Post link', text_value: null }] : [] });
+    if (m === 'GET' && u.pathname.endsWith('/tasks/T1')) return ok(u.searchParams.get('opt_fields').includes('memberships') ? { memberships: [{ project: { gid: A.CALENDARS['uk-fb'].project } }, { project: { gid: A.CALENDARS['sc-fb'].project } }, { project: { gid: A.CALENDARS['uk-ig'].project } }, { project: { gid: A.CALENDARS['uk-x'].project } }] } : { completed, completed_at: completed ? '2026-11-09T12:05:00Z' : null, custom_fields: completed ? [{ name: 'Facebook post link', text_value: 'https://www.facebook.com/105/posts/9' }, { name: 'Post link', text_value: 'https://x.com/CitizenGO_GB/status/1' }, { name: 'Post link', text_value: null }] : [] });
     return ok({});
   };
   const opts = { store, privateKey: 'x', live: true, now: Date.parse('2026-11-09T10:00:00Z'), log: () => {}, asanaToken: 'tok', asanaFetch };
 
   const t = A.taskFor(db.posts[0]);
-  eq('task: image emoji and title', t.name, '🖼️ Red Week begins');
+  eq('task: platforms, UK time and title', t.name, 'FB+IG+X · Mon 12:00 · Red Week begins');
+  eq('task: one project per country (UK, Scotland)', A.projectsOf(t.calendars).map((c) => c.key), ['uk-fb', 'sc-fb']);
+  eq('task: Ireland-only posts go to Caroline, Scotland-only to Scotland', [A.assigneeFor([{ key: 'ie-fb' }, { key: 'ie-x' }]), A.assigneeFor([{ key: 'sc-ig' }]), A.assigneeFor([{ key: 'uk-fb' }, { key: 'ie-fb' }])], ['1198560546183805', '1213515026033145', A.ASSIGNEE]);
+  eq('task: every account has a calendar', ['uk-fb', 'uk-ig', 'uk-x', 'sc-fb', 'sc-ig', 'ie-fb', 'ie-x'].every((k) => A.CALENDARS[k] && A.CALENDARS[k].project), true);
   eq('task: due at the post time', t.due_at, '2026-11-09T12:00:00.000Z');
   eq('task: four calendars', t.calendars.map((c) => c.key), ['uk-fb', 'sc-fb', 'uk-ig', 'uk-x']);
   eq('task: says UK + Scotland is one post with a collaborator', /Citizen GO Scotland as collaborator/.test(t.html_notes), true);
@@ -125,7 +129,8 @@ async function asanaTests() {
   await run(opts);
   let p = db.posts[0];
   eq('create: one task, recorded on the post', [p.doc.posting.asanaTaskGid, p.doc.posting.asanaUrl], ['T1', 'https://app.asana.com/0/0/T1']);
-  eq('create: added to the other three calendars', calls.filter((c) => /addProject/.test(c.path)).length, 4);
+  eq('create: added once to UK and once to Scotland', calls.filter((c) => /addProject/.test(c.path)).map((c) => c.body.project), [A.CALENDARS['uk-fb'].project, A.CALENDARS['sc-fb'].project]);
+  eq('create: Platform set to all three', (calls.find((c) => c.m === 'PUT' && c.body && c.body.custom_fields) || { body: { custom_fields: {} } }).body.custom_fields[`pf-${A.CALENDARS['uk-fb'].project}`], ['fb', 'ig', 'x'].map((x) => `${x}-${A.CALENDARS['uk-fb'].project}`));
   eq('create: Ready to Post on every calendar', ['uk-fb', 'sc-fb', 'uk-ig', 'uk-x'].every((k) => (calls.find((c) => c.m === 'PUT' && c.body && c.body.custom_fields) || { body: { custom_fields: {} } }).body.custom_fields[`ps-${A.CALENDARS[k].project}`] === `ready-${A.CALENDARS[k].project}`), true);
   eq('create: both images attached', calls.filter((c) => c.path.endsWith('/attachments')).length, 2);
   eq('create: still Handed off', p.status, 'scheduled');
