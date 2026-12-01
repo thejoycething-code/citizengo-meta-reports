@@ -3702,7 +3702,9 @@ const GRAPHIC_CHIPS=["Punchier headline","Shorter headline","Highlight a stronge
 const DESTS=[["uk-fb","UK Facebook"],["uk-ig","UK Instagram"],["uk-x","UK X"],["sc-fb","Scotland Facebook"],["sc-ig","Scotland Instagram"]];
 // The open team's accounts (engine_me), or the UK list before it loads.
 function teamDests(){const t=(S.teams||[]).find(x=>x.id===S.team);const a=t&&t.accounts;if(!a||!a.length)return DESTS;
-  const plat={facebook:"Facebook",instagram:"Instagram",x:"X"};return a.map(x=>[x.key,DESTS.find(d=>d[0]===x.key)?.[1]||`${x.name||accLabel(x.key)}${plat[x.platform]&&!String(x.name||"").includes(plat[x.platform])?" "+plat[x.platform]:""}`])}
+  const plat={facebook:"Facebook",instagram:"Instagram",x:"X"};const out=a.map(x=>[x.key,DESTS.find(d=>d[0]===x.key)?.[1]||`${x.name||accLabel(x.key)}${plat[x.platform]&&!String(x.name||"").includes(plat[x.platform])?" "+plat[x.platform]:""}`]);
+  /* Scotland has its own board (1 Dec 2026); a UK post can still go out on Facebook with Scotland as collaborator. */
+  if(t.id==="uk"&&!out.some(d=>d[0]==="sc-fb"))out.push(["sc-fb","Scotland Facebook (collaborator)"]);return out}
 // Facebook and Instagram need your own publishing right; X is posted by hand.
 /* Hand-off mode (8 Nov 2026): the engine publishes nothing itself while the Meta app is in Development mode.
    Approving hands the post to a person through its Asana task; they post it in Business Suite or on X. */
@@ -3873,7 +3875,8 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-set]");i
   S.settings[k]=v;if(k==="tz")lsSet("desk.calTzMine",v==="mine");if(k==="theme"){lsSet("desk.theme",v||"auto");applyTheme(v||"auto")}
   renderMine();const n=$("#stSaved");if(n)n.textContent="Saving…";saveSettings()});
 document.addEventListener("click",ev=>{if(ev.target.closest("#sideMe")){navGo("settings");setTimeout(()=>$("#stMine")?.scrollIntoView({block:"start"}),50)}});
-function defaultDests(d){return d.account==="scotland"?["sc-fb","sc-ig"]:["uk-fb","uk-ig","uk-x"]}
+function defaultDests(d){const t=(S.teams||[]).find(x=>x.id===((d&&d.team_id)||S.team));const keys=((t&&t.accounts)||[]).map(a=>a.key);
+  if((d&&d.account)==="scotland"||(t&&t.id==="scotland"))return ["sc-fb","sc-ig"];return keys.length?keys:["uk-fb","uk-ig","uk-x"]}
 function nextSlot(){const t=new Date();t.setHours(18,0,0,0);if(new Date()>t)t.setDate(t.getDate()+1);while([0,6].includes(t.getDay()))t.setDate(t.getDate()+1);return t}
 function toLocalInput(iso){const t=iso?new Date(iso):nextSlot();const p=n=>String(n).padStart(2,"0");return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}T${p(t.getHours())}:${p(t.getMinutes())}`}
 function chipRow(list,act){return `<div class="pchips">${list.map(c=>`<button class="pchip" data-act="${act}" data-note="${esc(c)}">${esc(c)}</button>`).join("")}</div>`}
