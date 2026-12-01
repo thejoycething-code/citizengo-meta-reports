@@ -1893,7 +1893,7 @@ body.vsopen{overflow:hidden}
 #cpDlg.dock{inset:auto;position:fixed;border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:30;box-shadow:0 1px 3px rgba(16,24,40,.06)}
 #cpDlg.dock.full{inset:0;border-radius:0;z-index:60}
 #cpDlg.dock:not(.full) .cp-cols{grid-template-columns:58px minmax(0,1fr) minmax(260px,32%)}
-#cpDlg.dock:not(.full) .cp-cols,#cpDlg.dock:not(.full) .cp-cols:not(.accfold){grid-template-columns:minmax(0,1fr) minmax(260px,32%)}#cpDlg.dock:not(.full) .cp-acc{display:none}
+#cpDlg.dock:not(.full) .cp-cols:not(.accfold){grid-template-columns:200px minmax(0,1fr) minmax(240px,28%)}
 .cp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.cp-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 5px;font-size:12.5px;cursor:pointer;background:var(--surface);user-select:none}
 .cp-chip input{position:absolute;opacity:0;width:1px;height:1px}.cp-chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}.cp-chip:focus-within{outline:2px solid var(--accent);outline-offset:1px}
 .cp-av img,.cp-who .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
@@ -7486,8 +7486,8 @@ function cpVal(d){const tab=CP.capTab;return tab==="x"?cpXText(d):tab==="instagr
 function cpEngLine(d){if(!CP.eng)return"";const src=d.source||{};const rs=(()=>{try{return rulesBox(d)}catch(e){return""}})();
   return `<div class="cp-eng">⚙ <b>From the engine</b>${d.type?` · ${esc(d.type)}`:""}${d.issue?` · ${esc(d.issue)}`:""}${src.url?` · <a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.label||"Source")} ↗</a>`:src.label?` · ${esc(src.label)}`:""}${d.rationale||rs||(d.modelledOn||[]).length?` <button class="btn small" data-cp="why" aria-expanded="${!!CP.why}">Why this post</button>`:""}</div>
   ${CP.why?`<div class="cp-why">${d.rationale?`<p>${esc(d.rationale)}</p>`:""}${rs}${(d.modelledOn||[]).map(m=>`<div class="model"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a><span class="m">${esc(m.metric||"")}</span></div>`).join("")}</div>`:""}`}
-/* Docked Edit post (Chris, 1 Dec: the column was cramped): profiles are a row of chips above the words. */
-function cpChips(d){if(!CP.dock||CP.full)return"";const ds=(d.posting||{}).destinations||[];const pick=teamDests().filter(([k])=>HO()||platOfKey(k)!=="x");
+/* Chips above the words were tried on 1 Dec and dropped for the side column; kept off. */
+function cpChips(d){return "";/* Chris, 1 Dec: back to the side column (option D) */const ds=(d.posting||{}).destinations||[];const pick=teamDests().filter(([k])=>HO()||platOfKey(k)!=="x");
   return `<div class="cp-chips" role="group" aria-label="Post to">${pick.map(([k,l])=>{const p=platOfKey(k);return `<label class="cp-chip${ds.includes(k)?" on":""}"><input type="checkbox" data-cp-dest="${esc(k)}"${ds.includes(k)?" checked":""}><span class="cp-av sm" aria-hidden="true">${accImg(k)}<i class="nb ${p}">${p==="facebook"?"f":p==="instagram"?"◎":"𝕏"}</i></span>${esc(l)}</label>`}).join("")}</div>`}
 function cpWords(d){const fb=cpTxt(d,"facebook"),ig=cpTxt(d,"instagram");const tab=CP.capTab;const val=cpVal(d);const diff=fb!==ig&&fb&&ig;const showX=CP.eng||cpHas(d,"x")||!!cpXText(d).trim();
   const tags=(CP.kit||[]).filter(x=>x.kind==="tags"),snips=(CP.kit||[]).filter(x=>x.kind==="snippet");const link=d.action?.url||d.own?.link||"";
