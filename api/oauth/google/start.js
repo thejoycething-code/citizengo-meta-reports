@@ -1,6 +1,8 @@
 'use strict';
 // Google sign-in, step one: park the assistant's authorization request in a
 // signed, short-lived state token and send the browser to Google.
+// With ?desk=1 (and optionally &invite=<code>) it signs in to the desk web
+// app instead, through the same Google client and callback.
 //
 // Reached by a plain link from the consent page - a link, not a form, so the
 // Content-Security-Policy form-action rule that bit the token form on 3 Sep
@@ -22,6 +24,19 @@ module.exports = async function handler(req, res) {
   if (!google.configured()) { res.status(404).send('Google sign-in is not enabled on this server'); return; }
 
   const q = req.query || {};
+
+  // Signing in to the desk web app (Dec 2026): no assistant involved, so no
+  // PKCE or redirect_uri. The callback tells the two apart by the state's typ
+  // and sends the browser back to /desk/ with a desk session.
+  if (q.desk) {
+    const nonce = crypto.randomBytes(16).toString('hex');
+    const invite = String(q.invite || '').slice(0, 100) || null;
+    const state = sign({ typ: 'gdesk', nonce, invite }, 600);
+    res.writeHead(302, { Location: google.authUrl({ origin: originOf(req), state, nonce }) });
+    res.end();
+    return;
+  }
+
   // The same gates as the consent page: a code is only ever delivered to an
   // assistant we know, only with PKCE, only for this resource.
   if (!redirectUriAllowed(q.redirect_uri)) { res.status(400).send('invalid redirect_uri'); return; }

@@ -490,3 +490,11 @@ alter table public.engine_bio add column if not exists logo_at timestamptz;
 -- ENGINE_COLLECTIONS), so saves to newer collections were refused. Keep the two in step.
 alter table public.engine_desk_docs drop constraint if exists engine_desk_docs_collection_check;
 alter table public.engine_desk_docs add constraint engine_desk_docs_collection_check check (collection = any (array['savedReplies','listenShares','listenWatches','listenVoices','toolLinks','analyticsGroups','analyticsViews','feedback','videoRequests','results','composeKit','calNotes','kits','houseRules','personTags','reports','previewLinks']::text[]));
+-- Desk sign-in with Google [1 Dec 2026, Chris: "Google sign in with Meta
+-- coming later"]: a citizengo.net Google account linked to a desk name, and
+-- invites made for a work email (no link needed; used by signing in).
+alter table public.engine_people add column if not exists google_email text;
+create unique index if not exists engine_people_google_email_key on public.engine_people (google_email) where google_email is not null;
+alter table public.engine_desk_invites add column if not exists email text;
+alter table public.engine_desk_invites add column if not exists used_google_email text;
+create index if not exists engine_desk_invites_email_idx on public.engine_desk_invites (email) where email is not null and used_at is null;

@@ -298,6 +298,95 @@ async function main() {
     check('team tokens are unaffected by any of it', !!stillStatic.result);
   }
 
+  console.log('\n8b. Desk sign-in with Google (mock Google + a tiny PostgREST)');
+  {
+    const tables = { engine_people: [{ who: 'chris', fb_user_id: 'fb1' }], engine_desk_invites: [], engine_members: [], engine_desk_sessions: [] };
+    const match = (rows, sp) => rows.filter((r) => [...sp].every(([k, v]) => {
+      if (['select', 'order', 'limit', 'on_conflict'].includes(k)) return true;
+      if (v.startsWith('eq.')) return String(r[k]) === v.slice(3);
+      if (v.startsWith('neq.')) return String(r[k]) !== v.slice(4);
+      if (v === 'is.null') return r[k] == null;
+      return true;
+    }));
+    const pgmock = http.createServer(async (req, res) => {
+      const u = new URL(req.url, 'http://x'); const t = u.pathname.split('/').pop(); const rows = tables[t] || [];
+      let raw = ''; for await (const ch of req) raw += ch; const body = raw ? JSON.parse(raw) : null;
+      let out = [];
+      if (req.method === 'GET') out = match(rows, u.searchParams);
+      else if (req.method === 'POST') for (const b of [].concat(body)) {
+        const keys = (u.searchParams.get('on_conflict') || '').split(',').filter(Boolean);
+        const i = keys.length ? rows.findIndex((r) => keys.every((k) => r[k] === b[k])) : -1;
+        if (i >= 0) { if (!/ignore/.test(req.headers.prefer || '')) rows[i] = { ...rows[i], ...b }; } else rows.push({ ...b });
+        out.push(b);
+      } else if (req.method === 'PATCH') { out = match(rows, u.searchParams); out.forEach((r) => Object.assign(r, body)); }
+      res.setHeader('Content-Type', 'application/json');
+      res.end(/minimal/.test(req.headers.prefer || '') ? '' : JSON.stringify(out));
+    });
+    await new Promise((r) => pgmock.listen(5816, r));
+    process.env.SUPABASE_URL = 'http://localhost:5816';
+    process.env.SUPABASE_SERVICE_KEY = 'test-key';
+    const D = require('../lib/desk');
+    let n = 0;
+    const deskStart = async (extra = '') => {
+      const r = await fetch(`${ORIGIN}/api/oauth/google/start?desk=1${extra}`, { redirect: 'manual' });
+      const loc = new URL(r.headers.get('location'));
+      expectedNonce = loc.searchParams.get('nonce');
+      return { r, loc, state: loc.searchParams.get('state') };
+    };
+    const deskCb = (code, state) => fetch(`${ORIGIN}/api/oauth/google/callback?code=${code}&state=${encodeURIComponent(state)}`,
+      { redirect: 'manual', headers: { 'x-vercel-forwarded-for': `198.18.7.${++n}` } });
+
+    const st = await deskStart();
+    check('desk start needs no PKCE and goes to Google through the same callback',
+      st.r.status === 302 && st.loc.origin === GORIGIN && st.loc.searchParams.get('redirect_uri') === `${ORIGIN}/api/oauth/google/callback`, `HTTP ${st.r.status}`);
+    const nobody = await deskCb('ok', st.state);
+    const nobodyText = await nobody.text();
+    check('a work account nobody invited is told to ask for an invite, and gets no session',
+      nobody.status === 403 && /Not on the desk yet/.test(nobodyText) && !nobody.headers.get('set-cookie') && tables.engine_desk_sessions.length === 0, `HTTP ${nobody.status}`);
+    for (const [code, why] of [['gmail', 'a gmail.com account'], ['alias', 'a consumer account with a work alias'], ['badnonce', 'a nonce mismatch']]) {
+      const s2 = await deskStart();
+      const r = await deskCb(code, s2.state);
+      check(`desk sign-in refuses ${why}`, r.status === 403, `HTTP ${r.status}`);
+    }
+    check('an assistant state is not accepted as a desk state, nor the reverse',
+      !require('../lib/oauth').verify(st.state, 'gstate'));
+
+    await D.createInvite({ who: 'alice', team_id: 'uk', role: 'editor', by: 'chris', email: 'alice@example.org' });
+    const s3 = await deskStart();
+    const ok = await deskCb('ok', s3.state);
+    check('once invited by email, signing in with Google opens the desk with a session',
+      ok.status === 302 && ok.headers.get('location') === '/desk/' && /cgo_desk=/.test(ok.headers.get('set-cookie') || ''), `HTTP ${ok.status}`);
+    check('and links the email, joins the team and uses the invite',
+      tables.engine_people.some((p) => p.who === 'alice' && p.google_email === 'alice@example.org')
+      && tables.engine_members.some((m) => m.who === 'alice' && m.team_id === 'uk')
+      && tables.engine_desk_sessions.some((x) => x.who === 'alice'));
+    const s4 = await deskStart();
+    const again = await deskCb('ok', s4.state);
+    check('next time the linked account signs straight in', again.status === 302 && tables.engine_desk_sessions.filter((x) => x.who === 'alice').length === 2);
+
+    tables.engine_people = [{ who: 'chris', fb_user_id: 'fb1' }];
+    const linkInv = await D.createInvite({ who: 'alicia', team_id: 'mx', by: 'chris' });
+    const s5 = await deskStart(`&invite=${linkInv.code}`);
+    const viaLink = await deskCb('ok', s5.state);
+    check('an invite link works through Google sign-in too',
+      viaLink.status === 302 && tables.engine_people.some((p) => p.who === 'alicia' && p.google_email === 'alice@example.org'));
+    const s6 = await deskStart(`&invite=${linkInv.code}`);
+    tables.engine_people = [];
+    const reused = await deskCb('ok', s6.state);
+    check('a used invite link is refused', reused.status === 400, `HTTP ${reused.status}`);
+
+    process.env.GOOGLE_DESK_NAMES = 'alice@example.org=chris';
+    const s7 = await deskStart();
+    const paired = await deskCb('ok', s7.state);
+    check('a GOOGLE_DESK_NAMES pairing signs in as that name and is linked from then on',
+      paired.status === 302 && tables.engine_people.some((p) => p.who === 'chris' && p.google_email === 'alice@example.org'));
+    delete process.env.GOOGLE_DESK_NAMES;
+    check('the connector acts as the linked desk name too', (await D.whoForGoogle('alice@example.org')) === 'chris');
+
+    delete process.env.SUPABASE_URL; delete process.env.SUPABASE_SERVICE_KEY;
+    pgmock.close();
+  }
+
   console.log('\n9. Client ID Metadata Documents (against a mock document host)');
   {
     const cimd = require('../lib/cimd.js');
