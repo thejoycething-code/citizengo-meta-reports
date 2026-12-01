@@ -1,0 +1,67 @@
+#!/usr/bin/env node
+'use strict';
+// collector/clip-queue.js: the Mini's free cutting of the desk's video requests.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const Q = require('../collector/clip-queue');
+
+let pass = 0, fail = 0;
+function eq(name, got, want) {
+  const ok = JSON.stringify(got) === JSON.stringify(want);
+  ok ? pass++ : fail++;
+  console.log(`  ${ok ? 'ok  ' : 'FAIL'}  ${name}`);
+  if (!ok) console.log(`          expected ${JSON.stringify(want)}\n          got      ${JSON.stringify(got)}`);
+}
+
+const UK = 'https://parliamentlive.tv/Event/Index/1b2c3d4e-0000-4000-8000-1234567890ab';
+const IE = 'https://www.oireachtas.ie/en/oireachtas-tv/video-on-demand/dail/2026-11-26/';
+
+(async () => {
+  // newest first, as docsList returns them
+  const docs = [
+    { id: 'clip-uk-2', team: 'uk', data: { kind: 'clip', team: 'uk', url: IE, start: '12:03:00', end: '12:04:00', title: 'Dáil', versions: ['reel', 'x'], status: 'requested' } },
+    { id: 'd9-vf0', team: null, data: { draftId: 'd9', url: UK, start: '1:02:10', end: '1:03:00', speaker: 'Danny Kruger', status: 'requested' } },
+    { id: 'd8-vf0', team: null, data: { draftId: 'd8', url: 'https://youtube.com/watch?v=x', start: '0:10', end: '0:40', status: 'requested' } },
+    { id: 'd7-vf0', team: null, data: { draftId: 'd7', url: UK, start: null, end: null, status: 'requested' } },
+    { id: 'd6-vf0', team: null, data: { draftId: 'd6', url: UK, start: '1:00', end: '2:00', status: 'ready' } },
+  ];
+  const got = await Q.list({ docs: async () => docs, post: async (id) => ({ id, team_id: 'uk' }) });
+  eq('list: only Parliament TV and Oireachtas TV requests with a span, oldest first', got.map((r) => [r.id, r.kind, r.team]), [['d9-vf0', 'post', 'uk'], ['clip-uk-2', 'clip', 'uk']]);
+  eq('list: the span and speaker', [got[0].start, got[0].end, got[0].speaker], ['1:02:10', '1:03:00', 'Danny Kruger']);
+
+  const puts = [];
+  await Q.mark('d9-vf0', 'failed', 'Parliament TV gave no start time', { put: async (...a) => puts.push(a) });
+  eq('mark: merges the status and the reason the desk shows', [puts[0][0], puts[0][1], puts[0][2].status, puts[0][2].reason, puts[0][4]], ['videoRequests', 'd9-vf0', 'failed', 'Parliament TV gave no start time', { merge: true }]);
+  let bad = null; try { await Q.mark('x', 'ready', '', { put: async () => {} }); } catch (e) { bad = e.message; }
+  eq('mark: only cutting, failed or requested (attach sets ready)', !!bad, true);
+
+  const doc = Q.attachedDoc({ text: 'hi', video: { words: [] }, videoDismissed: { by: 'x' } }, { prefix: 'uk/d9/video-a', parts: 1, size: 10, name: 'd9-vf0.mp4' }, { preview: 'uk/d9/p.mp4', label: "Danny Kruger's speech", cut: '1:02:10–1:03:00' });
+  eq('attach: the post gets publishVideo and a ready video, and No video is lifted',
+    [doc.text, doc.publishVideo.prefix, doc.video.status, doc.video.preview, doc.video.label, 'videoDismissed' in doc], ['hi', 'uk/d9/video-a', 'ready', 'uk/d9/p.mp4', "Danny Kruger's speech", false]);
+
+  // attach end to end with a fake store
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cq-'));
+  const file = path.join(tmp, 'a.mp4'); fs.writeFileSync(file, Buffer.alloc(3 * 1024 * 1024, 1));
+  const media = {}; let updated = null; const events = []; const rputs = [];
+  const store = {
+    enginePost: async (id) => ({ id, team_id: 'uk', status: 'review', version: 4, doc: { text: 'x' } }),
+    engineMediaUpload: async (p, b) => { media[p] = b.length; },
+    engineUpdatePost: async (id, v, f) => { updated = { id, v, f }; return { id }; },
+    engineEvent: async (e) => events.push(e),
+  };
+  const r = await Q.attach('d9-vf0', file, null, { store, docs: async () => docs, put: async (...a) => rputs.push(a) });
+  eq('attach: the file goes up in 2.5 MB pieces in the post folder', [r.parts, Object.keys(media).length, Object.keys(media).every((k) => k.startsWith('uk/d9/video-'))], [2, 2, true]);
+  eq('attach: the post is saved at its version and the request is ready', [updated.v, updated.f.doc.publishVideo.size, rputs[0][2].status], [4, 3 * 1024 * 1024, 'ready']);
+
+  const sug = Q.suggestionDoc({ id: 'live-2026-12-01-lords-c3', team: 'uk', url: UK + '?in=14:05:10', start: '14:05:10', end: '14:06:40', who: 'Baroness Finlay', dated: '2026-12-01' });
+  eq('suggest: a key-debate clip becomes a suggested request', [sug.id, sug.data.kind, sug.data.status], ['key-live-2026-12-01-lords-c3', 'suggestion', 'suggested']);
+  eq('suggest: a link that is not Parliament footage is refused', Q.suggestionDoc({ id: 'abcd', team: 'uk', url: 'https://youtube.com/x', start: '1', end: '2' }), null);
+  const sputs = [];
+  const n = await Q.suggest([{ id: 'live-a', team: 'uk', url: UK, start: '1:00', end: '2:00' }, { id: 'live-b', team: 'uk', url: UK, start: '3:00', end: '4:00' }],
+    { docs: async () => [{ id: 'key-live-a' }], put: async (...a) => sputs.push(a) });
+  eq('suggest: never twice', [n, sputs.map((x) => x[1])], [1, ['key-live-b']]);
+
+  console.log(`\n${pass} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})();
