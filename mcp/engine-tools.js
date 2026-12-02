@@ -1130,7 +1130,7 @@ async function engineSources(store, args, ctx0) {
   else if (CO.CFG.teams[teamId] && teamById(ctx, teamId)) { const t = teamById(ctx, teamId); country = CO.briefFor(t, { posts: await pagePosts(t) }); }
   return json({
     ok: true, team: teamId, since_days: days, parliament: parliament.slice(0, 40), parliament_error: parliamentError, key_clips: keyClips, campaigns, kits, listening, ...more,
-    ...(countries ? { countries } : {}), ...(country ? { country } : {}),
+    ...(countries ? { countries, country_groups: CO.groupsOf(countries) } : {}), ...(country ? { country } : {}),
     video_limit: { base: VI.DAY_BASE, max: VI.DAY_MAX },
     rules: [
       ...(countries && countries.length ? [CO.RULE] : []),

@@ -35,4 +35,10 @@ eq('rule: one draft from the Parliamentary Monitor when given', /Parliamentary M
 const nh = CO.newsFor('hr', on);
 eq('news: Croatia uses Bing News in Croatian, Croatian outlets only', [/bing\.com\/news\/search/.test(nh.search), /setmkt=hr-HR/.test(nh.search), /\.hr/.test(nh.how), /never work around/.test(nh.open)], [true, true, true, true]);
 eq('news: stories are opened on the outlet, never the Google link', [/never the Google link/.test(CO.newsFor('de', { ...CO.CFG, news_approved: true }).open), /news\.open/.test(CO.RULE)], [true, true]);
+{
+  const ids = Array.from({ length: 22 }, (_, i) => ({ team: 't' + i }));
+  const g = CO.groupsOf(ids);
+  eq('every country in a group, about 6 each, none twice', [g.length, g.flat().length, new Set(g.flat()).size, Math.max(...g.map((x) => x.length))], [4, 22, 22, 6]);
+  eq('rule: every country every run, subagents when possible', [/EVERY team in countries, every run/.test(CO.RULE), /country_groups/.test(CO.RULE), /run out of time/.test(CO.RULE)], [true, true, false]);
+}
 console.log(`countries: ${n} passed`);
