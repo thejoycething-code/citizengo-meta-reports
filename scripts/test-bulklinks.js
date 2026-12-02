@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
-// Bulk tracked links (2 Dec 2026): pages, codes, history rows, finding other
-// countries, Copilot's offer, and the engine_bulk_links tool against a fake
-// database and a fake Copilot.
+// Tracked links (reworked 2 Dec 2026): Copilot's Generate social URL options,
+// global series (every country's petition or donation page), the grid, and the
+// engine_bulk_links tool against a fake database and a fake Copilot.
 const B = require('../lib/bulklinks');
 
 let pass = 0, fail = 0;
@@ -13,100 +13,102 @@ function eq(name, got, want) {
   if (!ok) console.log(`          expected ${JSON.stringify(want)}\n          got      ${JSON.stringify(got)}`);
 }
 const NOW = Date.parse('2026-12-02T18:00:00Z');
-const USA = 'https://donate.citizengo.org/en-us/md/?fundraising_id=682&campaign=EN_US-2026_11_26-YE2026_SM_Victories_Carousel-FMA-MD_NA-GL-OT-682-FB1&utm_source=fb';
-const HR = 'https://donate.citizengo.org/hr-hr/md/?fundraising_id=688';
-const AT = 'https://citizengo.org/de-at/fr/20038?campaign=x';
+
+console.log('outlets (where the link goes)');
+eq('social organic', B.outletArgs({ channel: 'social', platformCode: 'fb', flow: 2 }), { args: { channel: 'social', trafficType: 'organic', platformCode: 'fb', seriesFlow: 'FB2' }, key: 'fb', flow: 'FB2' });
+eq('social paid TikTok', B.outletArgs({ channel: 'social', platformCode: 'tk', trafficType: 'paid' }).args, { channel: 'social', trafficType: 'paid', platformCode: 'tk', seriesFlow: 'TK1' });
+eq('unknown network refused', !!B.outletArgs({ channel: 'social', platformCode: 'xx' }).error, true);
+eq('offline', B.outletArgs({ channel: 'offline', flow: 3 }).args, { channel: 'offline', seriesFlow: 'OF3' });
+eq('partner', B.outletArgs({ channel: 'partner', partnerCode: 'cconcern' }).args, { channel: 'partner', partnerCode: 'cconcern', seriesFlow: 'PN1' });
+eq('partner code that is a network refused', !!B.outletArgs({ channel: 'partner', partnerCode: 'fb' }).error, true);
+eq('partner code with digits refused', !!B.outletArgs({ channel: 'partner', partnerCode: 'abc1' }).error, true);
+eq('source email: no flow', B.outletArgs({ way: 'source', utmSource: 'em', utmMedium: 'email' }).args, { utmSource: 'em', utmMedium: 'email' });
+eq('source WhatsApp messaging: no flow', B.outletArgs({ way: 'source', utmSource: 'wa', utmMedium: 'messaging' }).args, { utmSource: 'wa', utmMedium: 'messaging' });
+eq('source direct mail: DM and term', B.outletArgs({ way: 'source', utmSource: 'direct_mail', utmMedium: 'print', utmTerm: 'xmas_card', flow: 2 }).args, { utmSource: 'direct_mail', utmMedium: 'print', seriesFlow: 'DM2', utmTerm: 'xmas_card' });
+eq('source paid fb keeps term', B.outletArgs({ way: 'source', utmSource: 'fb', utmMedium: 'paid', utmTerm: 'lookalike' }).args, { utmSource: 'fb', utmMedium: 'paid', seriesFlow: 'FB1', utmTerm: 'lookalike' });
+eq('term dropped where it does not count', B.outletArgs({ way: 'source', utmSource: 'lnk', utmMedium: 'shared', utmTerm: 'x' }).args, { utmSource: 'lnk', utmMedium: 'shared', seriesFlow: 'P1' });
+eq('wrong medium refused', !!B.outletArgs({ way: 'source', utmSource: 'ggl', utmMedium: 'social' }).error, true);
+eq('partner entity referral: PN', B.outletArgs({ way: 'source', utmSource: 'cconcern', utmMedium: 'referral' }).args.seriesFlow, 'PN1');
+eq('media entity print: P', B.outletArgs({ way: 'source', utmSource: 'thetimes', utmMedium: 'print' }).args.seriesFlow, 'P1');
+eq('general form only for gifts', [B.outletArgs({ way: 'source', utmSource: 'em', utmMedium: 'shared', generalForm: true }, { family: 'MD' }).args.generalForm, B.outletArgs({ way: 'source', utmSource: 'em', utmMedium: 'shared', generalForm: true }, { family: 'AA' }).args.generalForm], [true, undefined]);
+
+console.log('one link (every Copilot option)');
+const one = B.linkArgs({ ctaFamilyCode: 'MD', fundraisingId: '718', listCode: 'en_gb', topicCode: 'ot', scopeCode: 'gl', campaignTitle: '  YE2026 SM  Victories  ', channel: 'social', platformCode: 'ig', flow: 1 });
+eq('monthly gift link args', one.args, { channel: 'social', trafficType: 'organic', platformCode: 'ig', seriesFlow: 'IG1', assetType: 'fundraising', ctaFamilyCode: 'MD', listCode: 'EN_GB', topicCode: 'OT', scopeCode: 'GL', campaignTitle: 'YE2026 SM Victories', fundraisingId: '718' });
+eq('petition link: id as a number', B.linkArgs({ ctaFamilyCode: 'AA', petitionId: '20024', listCode: 'VLS_BE', topicCode: 'FR', scopeCode: 'GL', campaignTitle: 'Chat', channel: 'offline' }).args.petitionId, 20024);
+eq('missing id', B.linkArgs({ ctaFamilyCode: 'AA', listCode: 'EN_GB', topicCode: 'FR', scopeCode: 'GL', campaignTitle: 'x' }).error, 'Give the petition ID.');
+eq('missing list', !!B.linkArgs({ ctaFamilyCode: 'AA', petitionId: 1, topicCode: 'FR', scopeCode: 'GL', campaignTitle: 'x' }).error, true);
 
 console.log('pages');
-eq('give page', B.parseDest(USA), { kind: 'give', id: '682', locale: 'en-us', topic: 'OT', ask: 'monthly', url: 'https://donate.citizengo.org/en-us/md/?fundraising_id=682' });
-eq('one-off give page', B.parseDest('https://donate.citizengo.org/en-row/?fundraising_id=607').ask, 'oneoff');
-eq('petition', B.parseDest(AT), { kind: 'petition', id: '20038', locale: 'de-at', topic: 'FR', ask: 'sign', url: 'https://citizengo.org/de-at/fr/20038' });
-eq('no scheme', B.parseDest('citizengo.org/pl-pl/fm/17684-x').id, '17684');
+eq('monthly page', B.parseDest('https://donate.citizengo.org/en-us/md/?fundraising_id=682&utm_source=fb'), { family: 'MD', id: '682' });
+eq('one-off page', B.parseDest('donate.citizengo.org/en-row/?fundraising_id=607'), { family: 'OTD', id: '607' });
+eq('petition', B.parseDest('https://www.citizengo.org/vls-be/fr/20024-blijf'), { family: 'AA', id: '20024', topic: 'FR' });
+eq('petition, short locale', B.parseDest('https://citizengo.org/pl/fm/18114-x').id, '18114');
 eq('other site', B.parseDest('https://example.org/en-gb/fr/1'), null);
-eq('give page with no id', B.parseDest('https://donate.citizengo.org/en-us/md/'), null);
 
-console.log('plan');
-const rows = [
-  { label: 'USA', url: USA, accounts: [{ name: 'CitizenGO USA', platform: 'facebook' }, { name: '@CitizenGO_USA', platform: 'x' }] },
-  { label: 'Hrvatska', url: HR, accounts: [{ name: 'CitizenGO Hrvatska', platform: 'facebook' }] },
-  { label: 'Off', url: HR, off: true },
-  { label: 'Bad', url: 'https://example.org/x' },
+console.log('global series: petitions');
+const pet = (id, list, title, scope = 'GL', at = '2026-11-19', topic = 'FR') => ({ petitionId: id, title, createdAt: at, list: { code: list, displayName: list }, scope: { code: scope }, topic: { code: topic } });
+const seed = pet(20024, 'VLS_BE', 'EU Chat Control', 'GL', '2026-11-18');
+const found = [pet(20041, 'HU_HU', 'EU Chat Control', 'GL', '2026-11-20', 'OT'), pet(20040, 'DE_DE', 'EU Chat Control'), pet(18633, 'DE_DE', 'Chat Control Third Attempt', 'LO'),
+  pet(17839, 'DE_DE', 'EU Chat Control', 'LO'), pet(20024, 'VLS_BE', 'EU Chat Control'), pet(19999, 'DE_DE', 'EU Chat Control', 'GL', '2026-10-01')];
+eq('same title and scope, one per list, newest', B.petitionFamily(seed, found).map((c) => [c.list, c.id, c.topic]), [['DE_DE', '20040', 'FR'], ['HU_HU', '20041', 'OT'], ['VLS_BE', '20024', 'FR']]);
+
+console.log('global series: donation pages');
+const camp = (name, extra = {}) => ({ marketoName: name, campaignTitle: 'FR MD Year-End 2026', createdAt: name.split('-')[1], isTest: false, status: 'created', ...extra });
+const camps = [
+  camp('EN_GB-2026_12_01-FR_MD_YearEnd_2026-CJO-MD_CLS-GL-OT-718-L1-MQR9B-567169'),
+  camp('EN_US-2026_11_25-FR_MD_YearEnd_2026-ADE-MD_CLS-GL-OT-682-L1-XG6ZX-561088'),
+  camp('PT_BR-2026_11_26-FR_MD_YearEnd_2026-GTE-MD_CLS-GL-OT-692-L1-ERW78-562040', { isTest: true, status: 'superseded' }),
+  camp('PT_BR-2026_11_20-FR_MD_YearEnd_2026-GTE-MD_CLS-GL-OT-690-L1-ERW77-562000'),
+  camp('EN_GB-2026_12_01-FR_OTD_YearEnd_2026-CJO-OTD_CLS-GL-OT-719-L1-MQR9C-567170'),
+  camp('HU_HU-2026_12_01-OTHER-BTE-MD_CLS-GL-OT-720-L1-QRW2K-567407'),
 ];
-const p = B.plan({ series: 'YE2026_SM', post: 'Thank you video', settings: { ask: 'monthly', scope: 'GL', networks: ['facebook', 'x'] }, rows, owner: 'FMA', now: NOW });
-eq('codes match Filip\'s pattern', p.links.filter((l) => l.code).map((l) => l.code), [
-  'EN_US-2026_12_02-YE2026_SM_Thank_You_Video-FMA-MD_NA-GL-OT-682-FB1',
-  'EN_US-2026_12_02-YE2026_SM_Thank_You_Video-FMA-MD_NA-GL-OT-682-TW1',
-  'HR_HR-2026_12_02-YE2026_SM_Thank_You_Video-FMA-MD_NA-GL-OT-688-FB1']);
-eq('no X link for a row with only a Facebook account', p.links.filter((l) => l.label === 'Hrvatska').map((l) => l.platform), ['facebook']);
-eq('bad page reported, off row skipped', p.links.filter((l) => l.error).map((l) => l.label), ['Bad']);
-eq('give args', (({ assetType, fundraisingId, ctaFamilyCode, listCode, platformCode, seriesFlow }) => ({ assetType, fundraisingId, ctaFamilyCode, listCode, platformCode, seriesFlow }))(p.links[1].args),
-  { assetType: 'fundraising', fundraisingId: '682', ctaFamilyCode: 'MD', listCode: 'EN_US', platformCode: 'tw', seriesFlow: 'TW1' });
-const pp = B.plan({ series: 'Chat', post: 'Control', settings: { ask: 'monthly', networks: ['facebook'] }, rows: [{ url: AT }], now: NOW });
-eq('a petition stays a signature ask', [pp.links[0].args.assetType, pp.links[0].args.petitionId, pp.links[0].args.ctaFamilyCode, pp.links[0].args.topicCode], ['petition', 20038, 'AA', 'FR']);
-const pg = B.plan({ series: 'X', post: 'Y', settings: { networks: ['facebook'] }, rows: [{ url: HR }], give: { assetType: 'donation_form', idField: 'formId' }, now: NOW });
-eq('give args from Copilot\'s own names', [pg.links[0].args.assetType, pg.links[0].args.formId], ['donation_form', '688']);
-eq('a plain list of pages gets every network', B.plan({ series: 'S', post: 'P', settings: { networks: ['facebook', 'x', 'instagram'] }, rows: [{ url: HR }] }).links.length, 3);
-eq('settings cleaned', B.cleanSettings({ ask: 'nope', scope: 'zz', networks: ['tiktok'], number: 9 }), { ask: 'sign', scope: 'GL', networks: ['facebook'], number: 5, topic: null });
+eq('campaign name read', B.parseCampaignName(camps[0].marketoName), { list: 'EN_GB', date: '2026_12_01', title: 'FR_MD_YearEnd_2026', owner: 'CJO', family: 'MD', type: 'CLS', scope: 'GL', topic: 'OT', id: '718', flow: 'L1' });
+const fam = B.donationFamily('718', 'MD', camps);
+eq('every country\'s monthly page, live sends before tests', fam.countries.map((c) => [c.list, c.id]), [['EN_GB', '718'], ['EN_US', '682'], ['PT_BR', '690']]);
+eq('family title and label', [fam.title, fam.label, fam.scope], ['FR_MD_YearEnd_2026', 'FR MD Year-End 2026', 'GL']);
+eq('wrong family finds nothing', B.donationFamily('718', 'OTD', camps).countries, []);
 
-console.log('make');
+console.log('plan and grid');
+const countries = [{ list: 'EN_GB', id: '718', topic: 'OT', scope: 'GL' }, { list: 'EN_US', id: '682', topic: 'OT', scope: 'GL' }, { list: 'XX_XX' }];
+const p = B.plan({ family: 'MD', post: 'Victories Carousel', countries, outlets: [{ channel: 'social', platformCode: 'fb' }, { channel: 'social', platformCode: 'tw' }, { channel: 'social', platformCode: 'fb' }] });
+eq('countries x outlets, duplicates dropped, no-page rows skipped', p.links.map((l) => `${l.list}:${l.flow}`), ['EN_GB:FB1', 'EN_GB:TW1', 'EN_US:FB1', 'EN_US:TW1']);
+eq('Copilot args', p.links[0].args, { channel: 'social', trafficType: 'organic', platformCode: 'fb', seriesFlow: 'FB1', assetType: 'fundraising', ctaFamilyCode: 'MD', listCode: 'EN_GB', topicCode: 'OT', scopeCode: 'GL', campaignTitle: 'Victories Carousel', fundraisingId: '718' });
+eq('no post name', !!B.plan({ family: 'MD', post: ' ', countries, outlets: [{ platformCode: 'fb' }] }).error, true);
+const merged = B.mergeLinks([{ list: 'EN_GB', outlet: 'fb', flow: 'FB1', short: 'a' }, { list: 'EN_US', outlet: 'fb', flow: 'FB1', error: 'x' }], [{ list: 'EN_GB', outlet: 'fb', flow: 'FB1', error: 'later fail' }, { list: 'EN_US', outlet: 'fb', flow: 'FB1', short: 'b' }]);
+eq('merge keeps old links, fills gaps', merged.map((l) => l.short || l.error), ['a', 'b']);
+const g = B.grid({ countries: countries.slice(0, 2), lists: [{ code: 'EN_GB' }, { code: 'EN_US' }, { code: 'PL_PL', displayName: 'Polish' }, { code: 'OLD', isActive: false }],
+  batches: [{ id: 'b1', post: 'Victories', settings: { outlets: [{ key: 'fb', flow: 'FB1' }, { key: 'tw', flow: 'TW1' }] }, links: [{ list: 'EN_GB', outlet: 'fb', flow: 'FB1', short: 's1' }, { list: 'EN_GB', outlet: 'tw', flow: 'TW1', short: 's2' }, { list: 'EN_US', outlet: 'fb', flow: 'FB1', short: 's3' }, { list: 'EN_US', outlet: 'tw', flow: 'TW1', error: 'boom' }] }] });
+eq('grid: missing links per country', g.rows.map((r) => [r.list, r.cells[0].links.length, r.cells[0].missing, r.cells[0].errors]), [['EN_GB', 2, [], []], ['EN_US', 1, ['TW1'], ['TW1: boom']]]);
+eq('grid: post totals', g.posts.map((x) => [x.post, x.made, x.gaps]), [['Victories', 3, 1]]);
+eq('grid: countries with no page', g.no_page, [{ list: 'PL_PL', name: 'Polish' }]);
+
 (async () => {
+  console.log('make (fake Copilot)');
   const calls = [];
-  const made = await B.make(p, { token: 't', call: async (store, name, args, o) => {
-    calls.push([name, o.token]);
-    if (args.listCode === 'HR_HR') throw new Error('Copilot generate_social_url: form not found');
-    return { shortUrl: `https://cgo.ac/${args.platformCode}${args.listCode}`, campaignName: `${args.listCode}-X-FMA`, reused: args.platformCode === 'tw' };
-  } });
-  eq('every planned link asked for, with the person\'s token', calls.length === 3 && calls.every((c) => c[0] === 'generate_social_url' && c[1] === 't'), true);
-  eq('short links back', made.filter((l) => l.short).map((l) => l.short), ['https://cgo.ac/fbEN_US', 'https://cgo.ac/twEN_US']);
-  eq('one failure kept on its own', made.filter((l) => l.error).map((l) => [l.label, l.error]), [['Hrvatska', 'form not found'], ['Bad', 'Not a citizengo.org petition or donate.citizengo.org give page.']]);
-  eq('args not returned', made.some((l) => l.args), false);
-
-  console.log('history');
-  const teams = [{ id: 'us', accounts: [{ key: 'us-fb', name: 'CitizenGO USA', platform: 'facebook' }, { key: 'us-x', name: '@CitizenGO_USA', handle: 'CitizenGO_USA', platform: 'x' }] }];
-  const hist = [
-    { platform: 'facebook', account_label: 'CitizenGO USA', posted_at: '2026-12-01', full_url: USA, campaign_code: 'en_us-2026_11_26-ye2026_sm_victories_carousel-fma-md_na-gl-ot-682-fb1', owner: 'fma' },
-    { platform: 'x', account_label: '@CitizenGO_USA', posted_at: '2026-12-01', full_url: USA.replace('FB1', 'TW1'), campaign_code: 'en_us-2026_11_26-ye2026_sm_victories_carousel-fma-md_na-gl-ot-682-tw1', owner: 'fma' },
-    { platform: 'facebook', account_label: 'CitizenGO Hrvatska', posted_at: '2026-12-01', full_url: HR, campaign_code: 'hr_hr-2026_11_26-ye2026_sm_victories_carousel-fma-md_na-gl-ot-688-fb1', owner: 'fma' },
-    { platform: 'facebook', account_label: 'CitizenGO USA', posted_at: '2026-11-01', full_url: 'https://donate.citizengo.org/en-us/md/?fundraising_id=999', campaign_code: 'en_us-2026_11_01-other_thing-fma-md_na-gl-ot-999-fb1', owner: 'fma' },
-  ];
-  const hr = B.rowsFromHistory(hist.slice(0, 3), B.accountIndex(teams));
-  eq('one row per page', hr.map((r) => r.label), ['en-us', 'hr-hr']);
-  eq('accounts matched to desk accounts', hr[0].accounts.map((a) => [a.key, a.platform]), [['us-fb', 'facebook'], ['us-x', 'x']]);
-  eq('unknown accounts kept by name', hr[1].accounts.map((a) => [a.key, a.name]), [[null, 'CitizenGO Hrvatska']]);
-  eq('history pattern', B.historyPattern('YE2026_SM'), '%-ye2026_sm%');
-  eq('posts in a series', B.postsFromHistory(hist, 'YE2026_SM').map((x) => [x.post, x.links, x.owners]), [['Victories Carousel', 3, ['FMA']]]);
-  eq('other countries of a page', B.siblingsFromHistory(hist, B.parseDest(USA)).map((x) => x.url), [HR]);
-  eq('no siblings for a page never used', B.siblingsFromHistory(hist, B.parseDest('https://donate.citizengo.org/fr-fr/md/?fundraising_id=5')), []);
-
-  console.log('Copilot\'s offer');
-  const caps = B.capabilitiesFrom({ tools: [
-    { name: 'generate_social_url', inputSchema: { properties: { assetType: { enum: ['petition', 'fundraising_form'] }, fundraisingId: { type: 'number' }, petitionId: {} } } },
-    { name: 'get_petition_translations', description: 'Other language versions of a petition', inputSchema: { properties: { petitionId: {} } } },
-    { name: 'create_campaign', description: 'translations too' } ] });
-  eq('give args read from the tool list', caps.give, { assetType: 'fundraising_form', idField: 'fundraisingId', idType: 'number' });
-  eq('a read-only lookup found, never a write tool', caps.lookup, { name: 'get_petition_translations', input: ['petitionId'] });
-  eq('nothing offered', B.capabilitiesFrom({ tools: [{ name: 'generate_social_url', inputSchema: { properties: { assetType: { enum: ['petition'] } } } }] }).give, null);
+  const fake = async (store, name, args) => { calls.push(args.listCode + args.seriesFlow); if (args.listCode === 'EN_US' && args.seriesFlow === 'TW1') throw new Error('Copilot generate_social_url: nope'); return { shortUrl: 'https://cgo.ac/' + args.listCode + args.seriesFlow, fullUrl: 'https://x', campaignName: `${args.listCode}-2026_12_02-Victories_Carousel-FMA-MD_CLS-GL-OT-1-${args.seriesFlow}`, reused: false, linkId: 9 }; };
+  const made = await B.make(p, { call: fake, token: 't' });
+  eq('made, one error kept', made.map((l) => l.short || l.error), ['https://cgo.ac/EN_GBFB1', 'https://cgo.ac/EN_GBTW1', 'https://cgo.ac/EN_USFB1', 'nope']);
+  eq('source way answer {link, qr}', (await B.make({ links: [{ args: {} }] }, { call: async () => ({ link: { shortUrl: 'L', fullUrl: 'F' }, qr: { shortUrl: 'Q' }, campaignName: 'C' }) }))[0], { short: 'L', long: 'F', code: 'C', reused: false, linkId: null, qr: 'Q' });
 
   console.log('engine_bulk_links');
   const D = require('../lib/desk');
-  const db = { engine_copilot_people: [], engine_link_batches: [], engine_people: [{ who: 'filip', initials: 'FMA' }], link_posts: hist };
+  const db = { engine_copilot_people: [], engine_link_batches: [], engine_people: [{ who: 'filip', initials: 'FMA' }] };
+  let tick = 0;
   D.pg = async (method, path, body) => {
     const [table, qs] = path.split('?');
     const params = new URLSearchParams(qs || '');
     const rows = db[table] || (db[table] = []);
-    const eqOf = (k) => { const v = params.get(k); return v && v.startsWith('eq.') ? v.slice(3) : null; };
-    if (method === 'GET') {
-      let out = rows.slice();
-      for (const [k, v] of params) { if (v.startsWith('eq.')) out = out.filter((r) => String(r[k]) === v.slice(3)); if (v.startsWith('ilike.')) { const re = new RegExp('^' + v.slice(6).replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/[%*]/g, '.*') + '$', 'i'); out = out.filter((r) => re.test(String(r[k] || ''))); } }
-      return out;
-    }
-    if (method === 'POST') { const key = table === 'engine_copilot_people' ? 'who' : 'id'; const i = rows.findIndex((r) => r[key] === body[key]); if (i >= 0) Object.assign(rows[i], body); else rows.push({ ...body, created_at: new Date(NOW).toISOString() }); return null; }
-    if (method === 'PATCH') { for (const r of rows) if (r.who === eqOf('who') && (!params.get('refresh_token') || r.refresh_token === eqOf('refresh_token'))) Object.assign(r, body); return null; }
+    const match = (r) => [...params].every(([k, v]) => !v.startsWith('eq.') || String(r[k]) === v.slice(3));
+    if (method === 'GET') { let out = rows.filter(match); if (/order=created_at\.desc/.test(qs)) out = out.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))); return out; }
+    if (method === 'POST') { const key = table === 'engine_copilot_people' ? 'who' : 'id'; const i = rows.findIndex((r) => r[key] === body[key]); if (i >= 0) Object.assign(rows[i], body); else rows.push({ ...body, created_at: new Date(NOW + (tick++) * 1000).toISOString() }); return null; }
+    if (method === 'PATCH') { for (const r of rows) if (match(r)) Object.assign(r, body); return null; }
     return null;
   };
   const C = require('../lib/copilot');
   const realFetch = global.fetch;
-  const copilotCalls = [];
+  const auths = [];
+  const lists = [{ code: 'EN_GB', displayName: 'English-United Kingdom' }, { code: 'EN_US', displayName: 'English-United States' }, { code: 'PL_PL', displayName: 'Polish' }];
   global.fetch = async (url, opts = {}) => {
     const u = String(url);
     const res = (obj) => ({ ok: true, status: 200, headers: { get: () => 'application/json' }, json: async () => obj, text: async () => JSON.stringify(obj) });
@@ -114,37 +116,55 @@ console.log('make');
     if (u === C.TOKEN_URL) return res({ access_token: 'tok-filip', refresh_token: 'r1', expires_in: 3600 });
     if (u === C.MCP) {
       const b = JSON.parse(opts.body);
-      copilotCalls.push([b.method, opts.headers.Authorization]);
-      if (b.method === 'tools/list') return res({ jsonrpc: '2.0', id: 1, result: { tools: [{ name: 'generate_social_url', inputSchema: { properties: { assetType: { enum: ['petition', 'fundraising'] }, fundraisingId: {} } } }] } });
-      const a = b.params.arguments;
-      return res({ jsonrpc: '2.0', id: 1, result: { structuredContent: { shortUrl: `https://cgo.ac/s${a.listCode}${a.platformCode}`, fullUrl: 'https://x', campaignName: `${a.listCode}-2026_12_02-YE2026_SM_Thank_You_Video-FMA-MD_NA-GL-OT-1-FB1` } } });
+      auths.push(opts.headers.Authorization);
+      const a = b.params.arguments || {};
+      const sc = (x) => res({ jsonrpc: '2.0', id: 1, result: { structuredContent: x } });
+      if (b.params.name === 'get_reference_data') {
+        if (a.type === 'lists') return sc(lists);
+        if (a.type === 'petitions' && a.petitionId) return sc([pet(20024, 'EN_GB', 'EU Chat Control')]);
+        if (a.type === 'petitions') return sc([pet(20030, 'EN_US', 'EU Chat Control'), pet(1, 'PL_PL', 'Other')]);
+        return sc([]);
+      }
+      if (b.params.name === 'list_campaigns') return sc({ data: camps, total: camps.length, totalPages: 1 });
+      if (b.params.name === 'generate_social_url') return sc({ shortUrl: `https://cgo.ac/${a.listCode}${a.seriesFlow || a.utmSource}`, fullUrl: 'https://x', campaignName: `${a.listCode}-2026_12_02-T-FMA-MD_CLS-GL-OT-1-FB1` });
+      return sc({});
     }
     throw new Error('unexpected fetch ' + u);
   };
   const T = require('../lib/bulklinks-tool');
   const ctx = { maintainer: false, myTeams: { pl: 'editor' } };
-  const st = await T.handle({}, { action: 'status' }, { who: 'filip', ctx, teams });
+  const as = (args) => T.handle({}, args, { who: 'filip', ctx, teams: [] });
+  const st = await as({ action: 'status' });
   eq('signed out: a sign-in address with our callback', [st.copilot.connected, /redirect_uri=https%3A%2F%2Fmeta-organic-reporting\.vercel\.app%2Fapi%2Fdesk%3Fop%3Dcopilot_cb/.test(st.copilot.sign_in_url)], [false, true]);
-  const refused = await T.handle({}, { action: 'make', series: 'YE2026_SM', post: 'P', rows: [{ url: USA }] }, { who: 'filip', ctx, teams });
-  eq('make refused until signed in', [refused.ok, refused.code, !!refused.sign_in_url], [false, 'COPILOT_SIGNED_OUT', true]);
+  const refused = await as({ action: 'family', family: 'AA', id: '20024' });
+  eq('Copilot calls refused until signed in', [refused.ok, refused.code, !!refused.sign_in_url], [false, 'COPILOT_SIGNED_OUT', true]);
   const state = new URL(refused.sign_in_url).searchParams.get('state');
   eq('an older sign-in address stops working', (await T.finishSignIn({ state: new URL(st.copilot.sign_in_url).searchParams.get('state'), code: 'c' })).ok, false);
-  eq('bad state refused', (await T.finishSignIn({ state: 'x', code: 'c' })).ok, false);
   eq('callback signs Filip in', await T.finishSignIn({ state, code: 'c' }), { ok: true, who: 'filip' });
   eq('state used once', (await T.finishSignIn({ state, code: 'c' })).ok, false);
-  const ser = await T.handle({}, { action: 'series', series: 'YE2026_SM' }, { who: 'filip', ctx, teams });
-  eq('series from our posts', [ser.from, ser.rows.length, ser.settings.ask, ser.settings.networks, ser.posts.map((x) => x.post)], ['posts', 2, 'monthly', ['facebook', 'x'], ['Victories Carousel']]);
-  const out = await T.handle({}, { action: 'make', series: 'YE2026_SM', post: 'Thank you video', settings: ser.settings, rows: ser.rows, via: 'desk' }, { who: 'filip', ctx, teams });
-  eq('made with Filip\'s token', [out.made, out.failed, copilotCalls.every((c) => c[1] === 'Bearer tok-filip')], [3, 0, true]);
-  eq('batch saved with who made it', db.engine_link_batches.map((b) => [b.series, b.post, b.made_by, b.made_via, b.owner, b.links.length]), [['YE2026_SM', 'Thank you video', 'filip', 'desk', 'FMA', 3]]);
+
+  const ln = await as({ action: 'link', via: 'desk', form: { ctaFamilyCode: 'AA', petitionId: '20024', listCode: 'EN_GB', topicCode: 'FR', scopeCode: 'GL', campaignTitle: 'Chat', channel: 'social', platformCode: 'fb' } });
+  eq('one link made and saved', [ln.ok, ln.link.short, db.engine_link_batches.length, db.engine_link_batches[0].settings.kind, db.engine_link_batches[0].made_via], [true, 'https://cgo.ac/EN_GBFB1', 1, 'one', 'desk']);
   eq('owner learnt from the code', db.engine_copilot_people[0].owner, 'FMA');
-  const ser2 = await T.handle({}, { action: 'series', series: 'ye2026_sm' }, { who: 'filip', ctx, teams });
-  eq('series now from its last batch', [ser2.from, ser2.posts.map((x) => x.post)], ['batch', ['Thank you video', 'Victories Carousel']]);
-  const bl = await T.handle({}, { action: 'batches' }, { who: 'filip', ctx, teams });
-  eq('batches list', bl.batches.map((b) => [b.post, b.made, b.made_by]), [['Thank you video', 3, 'filip']]);
-  const f = await T.handle({}, { action: 'find', url: USA }, { who: 'filip', ctx, teams });
-  eq('find the other countries', [f.page.locale, f.others.map((o) => o.label)], ['en-us', ['hr-hr']]);
-  eq('outsiders refused', (await T.handle({}, { action: 'batches' }, { who: 'x', ctx: { maintainer: false, myTeams: {} }, teams })).ok, false);
+  eq('with Filip\'s own token', auths.every((a) => a === 'Bearer tok-filip'), true);
+
+  const pf = await as({ action: 'family', family: 'AA', id: '20024' });
+  eq('petition series: countries and missing', [pf.key, pf.countries.map((c) => [c.list, c.id, c.name]), pf.no_page.map((x) => x.list)], ['AA:EU Chat Control:GL', [['EN_GB', '20024', 'English-United Kingdom'], ['EN_US', '20030', 'English-United States']], ['PL_PL']]);
+  const mf = await as({ action: 'family', family: 'MD', id: '718' });
+  eq('donation series from email campaigns', [mf.key, mf.label, mf.countries.map((c) => c.list)], ['MD:FR_MD_YearEnd_2026:GL', 'FR MD Year-End 2026', ['EN_GB', 'EN_US', 'PT_BR']]);
+  eq('wrong family explained', (await as({ action: 'family', family: 'OTD', id: '718' })).error, 'Donation page 718 is used for MD emails, not OTD. Switch to MD.');
+  const mk = await as({ action: 'make', via: 'desk', family: 'MD', key: mf.key, label: mf.label, seed: '718', countries: mf.countries, post: 'Victories Carousel', outlets: [{ platformCode: 'fb' }, { platformCode: 'tw' }], lists: ['EN_GB'] });
+  eq('make for some countries first', [mk.ok, mk.made, mk.links.map((l) => l.list + l.flow)], [true, 2, ['EN_GBFB1', 'EN_GBTW1']]);
+  const mk2 = await as({ action: 'make', via: 'desk', family: 'MD', key: mf.key, countries: mf.countries, post: 'victories carousel', outlets: [{ platformCode: 'fb' }, { platformCode: 'tw' }], lists: ['EN_US'] });
+  eq('the rest join the same post', [mk2.batch, db.engine_link_batches.filter((b) => b.series === mf.key).length, db.engine_link_batches.find((b) => b.id === mk.batch).links.length], [mk.batch, 1, 4]);
+  const gr = await as({ action: 'grid', family: 'MD', id: '718', added: [{ list: 'PL_PL', id: '711' }] });
+  eq('grid: PT_BR still missing, Poland added by hand', [gr.posts.map((x) => [x.post, x.made, x.gaps]), gr.rows.map((r) => [r.list, r.cells[0].missing.join()]), gr.no_page.map((x) => x.list)],
+    [[['Victories Carousel', 4, 2]], [['EN_GB', ''], ['EN_US', ''], ['PL_PL', 'FB1,TW1'], ['PT_BR', 'FB1,TW1']], []]);
+  const hi = await as({ action: 'history' });
+  eq('history, newest first, with who made it', hi.items.map((x) => [x.kind, x.post, x.made, x.made_by]), [['global', 'Victories Carousel', 4, 'filip'], ['one', 'Chat', 1, 'filip']]);
+  const sl = await as({ action: 'series_list' });
+  eq('series list', sl.series.map((s) => [s.key, s.label, s.posts]), [['MD:FR_MD_YearEnd_2026:GL', 'FR MD Year-End 2026', 1]]);
+  eq('outsiders refused', (await T.handle({}, { action: 'history' }, { who: 'x', ctx: { maintainer: false, myTeams: {} }, teams: [] })).ok, false);
   global.fetch = realFetch;
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
