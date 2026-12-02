@@ -32,4 +32,5 @@ eq('config: every team on the desk except UK, Scotland and test has a language',
 eq('rule: tells the run to draft natively per team and report skips', [/natively in its language/.test(CO.RULE), /skipped/.test(CO.RULE), /news is null, do not read any other news/.test(CO.RULE)], [true, true, true]);
 eq('parliament: Italy reads its own monitor then the EU; Africa has none', [b.parliament && b.parliament.monitor, CO.parlFor('africa'), /get_edition/.test(CO.parlFor('de').how)], [['it', 'eu'], null, true]);
 eq('rule: one draft from the Parliamentary Monitor when given', /Parliamentary Monitor/.test(CO.RULE), true);
+eq('news: stories are opened on the outlet, never the Google link', [/never the Google link/.test(CO.newsFor('de', { ...CO.CFG, news_approved: true }).open), /news\.open/.test(CO.RULE)], [true, true]);
 console.log(`countries: ${n} passed`);
