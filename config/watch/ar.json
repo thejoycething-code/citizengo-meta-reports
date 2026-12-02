@@ -2,9 +2,9 @@
   "country": "AR",
   "teams": ["ar"],
   "allies": [
-    {"handle": "frenteportlavida", "name": "Frente Joven", "group": "pro-life", "match": ["frente joven"], "candidates": ["frentejoven"], "site": "frentejoven.org"},
+    {"handle": "crecerfj", "name": "Frente Joven", "group": "pro-life", "match": ["frente joven"], "candidates": ["forojovenpanamericano", "frentejovenar", "frenteportlavida", "frentejoven"], "site": "frentejoven.org", "source": "linked from frentejoven.org (2 Dec 2026)"},
     {"handle": "unidadprovida", "name": "Unidad Provida", "group": "pro-life", "match": ["unidad provida"], "site": "unidadprovida.org"},
-    {"handle": "marchaporlavida_ar", "name": "Marcha por la Vida Argentina", "group": "pro-life", "match": ["marcha por la vida"], "site": "marchaporlavida.com.ar"},
+    {"handle": "marchaporlavidaargentina", "name": "Marcha por la Vida Argentina", "group": "pro-life", "match": ["marcha por la vida"], "site": "marchaporlavida.com.ar", "candidates": ["marchaporlavida_ar"], "source": "linked from marchaporlavida.com.ar (2 Dec 2026)"},
     {"handle": "salvemoslas2vidas", "name": "Salvemos las Dos Vidas", "group": "pro-life", "match": ["dos vidas"]},
     {"handle": "mascaradeplata", "name": "Más Vida", "group": "pro-life", "match": ["mas vida"]},
     {"handle": "redfederaldefamilias", "name": "Red Federal de Familias", "group": "family", "match": ["red federal de familias"]},
@@ -13,19 +13,19 @@
     {"handle": "episcopadoargentino", "name": "Conferencia Episcopal Argentina", "group": "faith", "match": ["episcopal argentina"], "candidates": ["cea_episcopado"], "site": "episcopado.org"},
     {"handle": "medicosporlavida_ar", "name": "Médicos por la Vida", "group": "pro-life", "match": ["medicos por la vida"]},
     {"handle": "abogadosporlavida", "name": "Abogados por la Vida", "group": "pro-life", "match": ["abogados por la vida"], "site": "abogadosporlavida.org"},
-    {"handle": "fundacionvida_ar", "name": "Fundación Grávida", "group": "pro-life", "match": ["gravida"], "site": "gravida.org.ar"}
+    {"handle": "gravidacentral", "name": "Fundación Grávida", "group": "pro-life", "match": ["gravida"], "site": "gravida.org.ar", "candidates": ["fundacionvida_ar"], "source": "linked from gravida.org.ar (2 Dec 2026)"}
   ],
   "opponents": [
-    {"handle": "campanaabortolegal", "name": "Campaña Nacional por el Derecho al Aborto Legal", "group": "abortion", "match": ["aborto legal"], "candidates": ["campabortolegal"], "site": "abortolegal.com.ar"},
-    {"handle": "socorristasenred", "name": "Socorristas en Red", "group": "abortion", "match": ["socorristas"], "site": "socorristasenred.org"},
+    {"handle": "campabortolegal", "name": "Campaña Nacional por el Derecho al Aborto Legal", "group": "abortion", "match": ["aborto legal"], "candidates": ["docentesaborto", "campanaabortolegal"], "site": "abortolegal.com.ar", "source": "linked from abortolegal.com.ar (2 Dec 2026)"},
+    {"handle": "socenredarg", "name": "Socorristas en Red", "group": "abortion", "match": ["socorristas"], "site": "socorristasenred.org", "candidates": ["socorristasenred.bahiablanca", "socorristaslaplata", "socorristasenred"], "source": "linked from socorristasenred.org (2 Dec 2026)"},
     {"handle": "niunamenos", "name": "Ni Una Menos", "group": "abortion", "match": ["ni una menos"], "candidates": ["niunamenos_"], "site": "niunamenos.org.ar"},
     {"handle": "amnistiaar", "name": "Amnistía Internacional Argentina", "group": "abortion", "match": ["amnistia"], "site": "amnistia.org.ar"},
-    {"handle": "cels_argentina", "name": "CELS", "group": "gender", "match": ["cels"], "site": "cels.org.ar"},
+    {"handle": "cels_argentina", "name": "CELS", "group": "gender", "match": ["cels"], "site": "cels.org.ar", "source": "linked from cels.org.ar (2 Dec 2026)"},
     {"handle": "catolicasargentina", "name": "Católicas por el Derecho a Decidir Argentina", "group": "abortion", "match": ["catolicas"], "candidates": ["cddargentina"], "site": "catolicas.org.ar"},
     {"handle": "fallar_lgbt", "name": "Federación Argentina LGBT", "group": "gender", "match": ["falgbt", "federacion argentina lgbt"], "candidates": ["falgbt"], "site": "falgbt.org"},
     {"handle": "redaborto", "name": "Red de Profesionales por el Derecho a Decidir", "group": "abortion", "match": ["derecho a decidir"], "site": "redaccesoaborto.org"},
     {"handle": "mumala_ok", "name": "MuMaLá", "group": "abortion", "match": ["mumala"], "site": "mumala.org.ar"},
-    {"handle": "fundacionhuesped", "name": "Fundación Huésped", "group": "sex-education", "match": ["huesped"], "site": "huesped.org.ar"},
-    {"handle": "ela_argentina", "name": "ELA Equipo Latinoamericano de Justicia y Género", "group": "abortion", "match": ["justicia y genero"], "site": "ela.org.ar"}
+    {"handle": "fundacionhuesped", "name": "Fundación Huésped", "group": "sex-education", "match": ["huesped"], "site": "huesped.org.ar", "source": "linked from huesped.org.ar (2 Dec 2026)"},
+    {"handle": "equipoela", "name": "ELA Equipo Latinoamericano de Justicia y Género", "group": "abortion", "match": ["justicia y genero"], "site": "ela.org.ar", "candidates": ["ela_argentina"], "source": "linked from ela.org.ar (2 Dec 2026)"}
   ]
 }

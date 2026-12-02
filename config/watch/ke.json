@@ -2,20 +2,20 @@
   "country": "KE",
   "teams": ["africa"],
   "allies": [
-    {"handle": "kcpkenya", "name": "Kenya Christian Professionals Forum", "group": "family", "match": ["christian professionals"], "candidates": ["kcpf_kenya"], "site": "kcpf.or.ke"},
+    {"handle": "kenya_cpf", "name": "Kenya Christian Professionals Forum", "group": "family", "match": ["christian professionals"], "candidates": ["kcpkenya", "kcpf_kenya"], "site": "kcpf.or.ke", "source": "linked from kcpf.or.ke (2 Dec 2026)"},
     {"handle": "kccb_kenya", "name": "Kenya Conference of Catholic Bishops", "group": "faith", "match": ["catholic bishops"], "candidates": ["kccbkenya"], "site": "kccb.or.ke"},
     {"handle": "protectlifemovementkenya", "name": "Protecting Life Movement Trust", "group": "pro-life", "match": ["protecting life"]},
-    {"handle": "evangelicalalliancekenya", "name": "Evangelical Alliance of Kenya", "group": "faith", "match": ["evangelical alliance"], "site": "eakenya.org"},
+    {"handle": "ea_kenya_", "name": "Evangelical Alliance of Kenya", "group": "faith", "match": ["evangelical alliance"], "site": "eakenya.org", "candidates": ["evangelicalalliancekenya"], "source": "linked from eakenya.org (2 Dec 2026)"},
     {"handle": "prolifeafrica", "name": "Pro-Life Africa", "group": "pro-life", "match": ["pro-life africa", "pro life africa"]}
   ],
   "opponents": [
     {"handle": "ipas_africa", "name": "Ipas Africa Alliance", "group": "abortion", "match": ["ipas"], "site": "ipasafricaalliance.org"},
     {"handle": "fhok_kenya", "name": "Family Health Options Kenya", "group": "abortion", "match": ["family health options"], "site": "fhok.org"},
-    {"handle": "reproductivehealthnetworkkenya", "name": "Reproductive Health Network Kenya", "group": "abortion", "match": ["reproductive health network"], "site": "rhnk.org"},
+    {"handle": "reproductivehealthnetwork", "name": "Reproductive Health Network Kenya", "group": "abortion", "match": ["reproductive health network"], "site": "rhnk.org", "candidates": ["reproductivehealthnetworkkenya"], "source": "linked from rhnk.org (2 Dec 2026)"},
     {"handle": "msikenya", "name": "MSI Kenya", "group": "abortion", "match": ["msi"], "site": "msikenya.org"},
-    {"handle": "kelinkenya", "name": "KELIN", "group": "abortion", "match": ["kelin"], "site": "kelinkenya.org"},
-    {"handle": "galckenya", "name": "GALCK+", "group": "gender", "match": ["galck"], "site": "galck.org"},
+    {"handle": "kelinkenya", "name": "KELIN", "group": "abortion", "match": ["kelin"], "site": "kelinkenya.org", "source": "linked from kelinkenya.org (2 Dec 2026)"},
+    {"handle": "galck_ke", "name": "GALCK+", "group": "gender", "match": ["galck"], "site": "galck.org", "candidates": ["galckenya"], "source": "linked from galck.org (2 Dec 2026)"},
     {"handle": "nglhrc", "name": "National Gay and Lesbian Human Rights Commission", "group": "gender", "match": ["nglhrc"], "site": "nglhrc.com"},
-    {"handle": "creaw_kenya", "name": "CREAW", "group": "abortion", "match": ["creaw"], "site": "creawkenya.org"}
+    {"handle": "creawkenya", "name": "CREAW", "group": "abortion", "match": ["creaw"], "site": "creawkenya.org", "candidates": ["creaw_kenya"], "source": "linked from creawkenya.org (2 Dec 2026)"}
   ]
 }

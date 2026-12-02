@@ -2,15 +2,14 @@
   "country": "USES",
   "teams": ["uses"],
   "allies": [
-    {"handle": "40diasporlavida", "name": "40 Días por la Vida", "group": "pro-life", "match": ["40 dias"], "site": "40daysforlife.com/es"},
     {"handle": "liveactionespanol", "name": "Live Action en Español", "group": "pro-life", "match": ["live action"], "site": "liveaction.org"},
     {"handle": "latinosforlife", "name": "Latinos for Life", "group": "pro-life", "match": ["latinos for life"]},
     {"handle": "ewtnespanol", "name": "EWTN Español", "group": "faith", "match": ["ewtn"], "site": "ewtnespanol.com"},
-    {"handle": "aciprensa", "name": "ACI Prensa", "group": "faith", "match": ["aci prensa"], "site": "aciprensa.com"},
-    {"handle": "nhclc", "name": "National Hispanic Christian Leadership Conference", "group": "faith", "match": ["nhclc", "hispanic christian"], "site": "nhclc.org"}
+    {"handle": "aciprensa", "name": "ACI Prensa", "group": "faith", "match": ["aci prensa"], "site": "aciprensa.com", "source": "linked from aciprensa.com (2 Dec 2026)"},
+    {"handle": "nhclc", "name": "National Hispanic Christian Leadership Conference", "group": "faith", "match": ["nhclc", "hispanic christian"], "site": "nhclc.org", "source": "linked from nhclc.org (2 Dec 2026)"}
   ],
   "opponents": [
-    {"handle": "latinoinstitute", "name": "National Latina Institute for Reproductive Justice", "group": "abortion", "match": ["latina institute"], "candidates": ["latinainstitute"], "site": "latinainstitute.org"},
+    {"handle": "latinainstitute", "name": "National Latina Institute for Reproductive Justice", "group": "abortion", "match": ["latina institute"], "candidates": ["latinoinstitute"], "site": "latinainstitute.org", "source": "linked from latinainstitute.org (2 Dec 2026)"},
     {"handle": "plannedparenthoodespanol", "name": "Planned Parenthood en Español", "group": "abortion", "match": ["planned parenthood"]}
   ]
 }

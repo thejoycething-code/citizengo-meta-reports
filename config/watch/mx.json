@@ -2,11 +2,11 @@
   "country": "MX",
   "teams": ["mx"],
   "allies": [
-    {"handle": "frentenacionalfamilia", "name": "Frente Nacional por la Familia", "group": "family", "match": ["frente nacional por la familia"], "candidates": ["frentenacionalporlafamilia"], "site": "frentenacional.mx"},
-    {"handle": "pasosporlavida", "name": "Pasos por la Vida", "group": "pro-life", "match": ["pasos por la vida"], "site": "pasosporlavida.org"},
+    {"handle": "fnxfamilia", "name": "Frente Nacional por la Familia", "group": "family", "match": ["frente nacional por la familia"], "candidates": ["frentenacionalfamilia", "frentenacionalporlafamilia"], "site": "frentenacional.mx", "source": "linked from frentenacional.mx (2 Dec 2026)"},
+    {"handle": "pasosporlavida", "name": "Pasos por la Vida", "group": "pro-life", "match": ["pasos por la vida"], "site": "pasosporlavida.org", "source": "linked from pasosporlavida.org (2 Dec 2026)"},
     {"handle": "40diasmexico", "name": "40 Días por la Vida México", "group": "pro-life", "match": ["40 dias"], "site": "40diasporlavida.mx"},
     {"handle": "vidaymujer", "name": "Centro de Ayuda para la Mujer Latinoamericana", "group": "pro-life", "match": ["ayuda para la mujer"], "candidates": ["camlatinoamericana"], "site": "vidaymujer.org"},
-    {"handle": "redfamiliamx", "name": "Red Familia", "group": "family", "match": ["red familia"], "site": "redfamilia.org"},
+    {"handle": "redfamilia.mx", "name": "Red Familia", "group": "family", "match": ["red familia"], "site": "redfamilia.org", "candidates": ["redfamiliamx"], "source": "linked from redfamilia.org (2 Dec 2026)"},
     {"handle": "consejomexicanodelafamilia", "name": "ConFamilia", "group": "family", "match": ["confamilia"]},
     {"handle": "cemmexico", "name": "Conferencia del Episcopado Mexicano", "group": "faith", "match": ["episcopado mexicano"], "candidates": ["cem_mx"], "site": "cem.org.mx"},
     {"handle": "desdelafe", "name": "Desde la Fe", "group": "faith", "match": ["desde la fe"], "site": "desdelafe.mx"},
@@ -19,20 +19,20 @@
     {"handle": "derechoavivir_mx", "name": "Derecho a Vivir", "group": "pro-life", "match": ["derecho a vivir"]}
   ],
   "opponents": [
-    {"handle": "gire_mx", "name": "GIRE (Grupo de Información en Reproducción Elegida)", "group": "abortion", "match": ["gire"], "site": "gire.org.mx"},
+    {"handle": "gire_mx", "name": "GIRE (Grupo de Información en Reproducción Elegida)", "group": "abortion", "match": ["gire"], "site": "gire.org.mx", "source": "linked from gire.org.mx (2 Dec 2026)"},
     {"handle": "marea_verde_mx", "name": "Marea Verde México", "group": "abortion", "match": ["marea verde"]},
-    {"handle": "fondomaria", "name": "Fondo MARÍA", "group": "abortion", "match": ["fondo maria"], "site": "fondomaria.org"},
-    {"handle": "ddeser", "name": "Red DDESER", "group": "abortion", "match": ["ddeser"], "site": "ddeser.org"},
-    {"handle": "catolicasmexico", "name": "Católicas por el Derecho a Decidir México", "group": "abortion", "match": ["catolicas por el derecho a decidir"], "candidates": ["catolicasmx"], "site": "catolicasmexico.org"},
-    {"handle": "mexfam", "name": "Mexfam", "group": "sex-education", "match": ["mexfam"], "site": "mexfam.org.mx"},
-    {"handle": "ipasmexico", "name": "Ipas Latinoamérica y el Caribe", "group": "abortion", "match": ["ipas"], "site": "ipasmexico.org"},
-    {"handle": "lasliberadas", "name": "Las Libres", "group": "abortion", "match": ["las libres"], "candidates": ["laslibresac"], "site": "laslibres.org.mx"},
-    {"handle": "balance_mx", "name": "Balance Promoción para el Desarrollo y Juventud", "group": "abortion", "match": ["balance"], "site": "balancemx.org"},
-    {"handle": "equis_justicia", "name": "EQUIS Justicia para las Mujeres", "group": "abortion", "match": ["equis"], "site": "equis.org.mx"},
-    {"handle": "yaaj_mexico", "name": "Yaaj México", "group": "gender", "match": ["yaaj"], "site": "yaajmexico.org"},
+    {"handle": "fondomariamx", "name": "Fondo MARÍA", "group": "abortion", "match": ["fondo maria"], "site": "fondomaria.org", "candidates": ["fondomaria"], "source": "linked from fondomaria.org (2 Dec 2026)"},
+    {"handle": "ddesermx", "name": "Red DDESER", "group": "abortion", "match": ["ddeser"], "site": "ddeser.org", "candidates": ["ddeserchiapas", "ddeserbc", "ddeser"], "source": "linked from ddeser.org (2 Dec 2026)"},
+    {"handle": "catolicasmx", "name": "Católicas por el Derecho a Decidir México", "group": "abortion", "match": ["catolicas por el derecho a decidir"], "candidates": ["catolicasmexico"], "site": "catolicasmexico.org", "source": "linked from catolicasmexico.org (2 Dec 2026)"},
+    {"handle": "mexfamac", "name": "Mexfam", "group": "sex-education", "match": ["mexfam"], "site": "mexfam.org.mx", "candidates": ["mexfam"], "source": "linked from mexfam.org.mx (2 Dec 2026)"},
+    {"handle": "ipaslac", "name": "Ipas Latinoamérica y el Caribe", "group": "abortion", "match": ["ipas"], "site": "ipasmexico.org", "candidates": ["ipasmexico"], "source": "linked from ipasmexico.org (2 Dec 2026)"},
+    {"handle": "laslibres.gto", "name": "Las Libres", "group": "abortion", "match": ["las libres"], "candidates": ["lasliberadas", "laslibresac"], "site": "laslibres.org.mx", "source": "linked from laslibres.org.mx (2 Dec 2026)"},
+    {"handle": "balanceac", "name": "Balance Promoción para el Desarrollo y Juventud", "group": "abortion", "match": ["balance"], "site": "balancemx.org", "candidates": ["balance_mx"], "source": "linked from balancemx.org (2 Dec 2026)"},
+    {"handle": "equisjusticia", "name": "EQUIS Justicia para las Mujeres", "group": "abortion", "match": ["equis"], "site": "equis.org.mx", "candidates": ["equis_justicia"], "source": "linked from equis.org.mx (2 Dec 2026)"},
+    {"handle": "yaajmexico", "name": "Yaaj México", "group": "gender", "match": ["yaaj"], "site": "yaajmexico.org", "candidates": ["yaaj_mexico"], "source": "linked from yaajmexico.org (2 Dec 2026)"},
     {"handle": "almascautivas", "name": "Casa de las Muñecas Tiresias", "group": "gender", "match": ["tiresias"], "site": "casadelasmunecastiresias.org"},
     {"handle": "fundacionarcoiris", "name": "Fundación Arcoíris", "group": "gender", "match": ["arcoiris"], "site": "fundacionarcoiris.org.mx"},
-    {"handle": "porunamuertedigna", "name": "Por el Derecho a Morir con Dignidad", "group": "assisted-dying", "match": ["morir con dignidad"], "candidates": ["dmd_mexico"], "site": "dmd.org.mx"},
-    {"handle": "amnistiamexico", "name": "Amnistía Internacional México", "group": "abortion", "match": ["amnistia"], "site": "amnistia.org.mx"}
+    {"handle": "dmd.org.mx", "name": "Por el Derecho a Morir con Dignidad", "group": "assisted-dying", "match": ["morir con dignidad"], "candidates": ["porunamuertedigna", "dmd_mexico"], "site": "dmd.org.mx", "source": "linked from dmd.org.mx (2 Dec 2026)"},
+    {"handle": "aimexico", "name": "Amnistía Internacional México", "group": "abortion", "match": ["amnistia"], "site": "amnistia.org.mx", "candidates": ["amnistiamexico"], "source": "linked from amnistia.org.mx (2 Dec 2026)"}
   ]
 }

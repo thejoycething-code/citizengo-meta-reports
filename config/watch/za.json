@@ -3,15 +3,15 @@
   "teams": ["africa"],
   "allies": [
     {"handle": "doctorsforlifeza", "name": "Doctors For Life International", "group": "pro-life", "match": ["doctors for life"], "site": "doctorsforlife.co.za"},
-    {"handle": "freedomofreligionsa", "name": "Freedom of Religion South Africa", "group": "religious-freedom", "match": ["freedom of religion"], "site": "forsa.org.za"},
+    {"handle": "freedomofreligionsa", "name": "Freedom of Religion South Africa", "group": "religious-freedom", "match": ["freedom of religion"], "site": "forsa.org.za", "source": "linked from forsa.org.za (2 Dec 2026)"},
     {"handle": "familypolicyinstitute_za", "name": "Family Policy Institute", "group": "family", "match": ["family policy institute"], "site": "familypolicyinstitute.org"},
     {"handle": "sacbc", "name": "Southern African Catholic Bishops' Conference", "group": "faith", "match": ["catholic bishops"], "site": "sacbc.org.za"}
   ],
   "opponents": [
-    {"handle": "sweat_za", "name": "SWEAT", "group": "gender", "match": ["sweat"], "site": "sweat.org.za"},
-    {"handle": "dignitysa", "name": "DignitySA", "group": "assisted-dying", "match": ["dignity"], "site": "dignitysa.org"},
+    {"handle": "sweat.org.za", "name": "SWEAT", "group": "gender", "match": ["sweat"], "site": "sweat.org.za", "candidates": ["sweat_za"], "source": "linked from sweat.org.za (2 Dec 2026)"},
+    {"handle": "jitutoto", "name": "DignitySA", "group": "assisted-dying", "match": ["dignity"], "site": "dignitysa.org", "candidates": ["dignitysa"], "source": "linked from dignitysa.org (2 Dec 2026)"},
     {"handle": "lovelife_za", "name": "loveLife", "group": "sex-education", "match": ["lovelife"], "site": "lovelife.org.za"},
-    {"handle": "triangleproject", "name": "Triangle Project", "group": "gender", "match": ["triangle project"], "site": "triangle.org.za"},
+    {"handle": "triangleproject_za", "name": "Triangle Project", "group": "gender", "match": ["triangle project"], "site": "triangle.org.za", "candidates": ["triangleproject"], "source": "linked from triangle.org.za (2 Dec 2026)"},
     {"handle": "genderdynamix", "name": "Gender DynamiX", "group": "gender", "match": ["gender dynamix"], "site": "genderdynamix.org.za"},
     {"handle": "msi_southafrica", "name": "MSI South Africa", "group": "abortion", "match": ["msi"]}
   ]

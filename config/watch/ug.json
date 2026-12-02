@@ -2,7 +2,7 @@
   "country": "UG",
   "teams": ["africa"],
   "allies": [
-    {"handle": "familylifenetworkug", "name": "Family Life Network Uganda", "group": "family", "match": ["family life network"], "site": "familylifenetwork.org"},
+    {"handle": "familylifenetwork", "name": "Family Life Network Uganda", "group": "family", "match": ["family life network"], "site": "familylifenetwork.org", "candidates": ["familylifenetworkug"], "source": "linked from familylifenetwork.org (2 Dec 2026)"},
     {"handle": "ugandajointchristiancouncil", "name": "Uganda Joint Christian Council", "group": "faith", "match": ["christian council"], "site": "ujcc.co.ug"}
   ],
   "opponents": [

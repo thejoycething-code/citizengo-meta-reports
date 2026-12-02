@@ -3,26 +3,26 @@
   "teams": ["nl"],
   "allies": [
     {"handle": "schreeuwomleven", "name": "Schreeuw om Leven", "group": "pro-life", "match": ["schreeuw om leven"], "site": "schreeuwomleven.nl"},
-    {"handle": "stichtingvbo", "name": "Stichting Vrouw en Bescherming", "group": "pro-life", "match": ["vbok", "vrouw en bescherming"], "candidates": ["vbok_nl"], "site": "vbok.nl"},
-    {"handle": "nprlnl", "name": "Nederlandse Patiëntenvereniging (NPV)", "group": "end-of-life", "match": ["npv", "patientenvereniging"], "candidates": ["npvzorg"], "site": "npvzorg.nl"},
+    {"handle": "vboknl", "name": "Stichting Vrouw en Bescherming", "group": "pro-life", "match": ["vbok", "vrouw en bescherming"], "candidates": ["stichtingvbo", "vbok_nl"], "site": "vbok.nl", "source": "linked from vbok.nl (2 Dec 2026)"},
+    {"handle": "npvzorg", "name": "Nederlandse Patiëntenvereniging (NPV)", "group": "end-of-life", "match": ["npv", "patientenvereniging"], "candidates": ["nprlnl"], "site": "npvzorg.nl", "source": "linked from npvzorg.nl (2 Dec 2026)"},
     {"handle": "cultuurvanhetleven", "name": "Cultuur van het Leven", "group": "pro-life", "match": ["cultuur van het leven"], "site": "cultuurvanhetleven.nl"},
     {"handle": "mars_voor_het_leven", "name": "Mars voor het Leven NL", "group": "pro-life", "match": ["mars voor het leven"], "site": "marsvoorhetleven.nl"},
-    {"handle": "siriz_nl", "name": "Siriz", "group": "pro-life", "match": ["siriz"], "site": "siriz.nl"},
+    {"handle": "siriznl", "name": "Siriz", "group": "pro-life", "match": ["siriz"], "site": "siriz.nl", "candidates": ["siriz_nl"], "source": "linked from siriz.nl (2 Dec 2026)"},
     {"handle": "kerkinnood", "name": "Kerk in Nood", "group": "persecution", "match": ["kerk in nood"], "site": "kerkinnood.nl"},
-    {"handle": "opendoorsnl", "name": "Open Doors Nederland", "group": "persecution", "match": ["open doors"], "site": "opendoors.nl"},
+    {"handle": "opendoorsnl", "name": "Open Doors Nederland", "group": "persecution", "match": ["open doors"], "site": "opendoors.nl", "source": "linked from opendoors.nl (2 Dec 2026)"},
     {"handle": "rkkerk", "name": "Rooms-Katholieke Kerk Nederland", "group": "faith", "match": ["katholiek"], "site": "rkkerk.nl"},
     {"handle": "katholiekleven", "name": "Katholiek Leven", "group": "faith", "match": ["katholiek leven"], "site": "katholiekleven.nl"}
   ],
   "opponents": [
-    {"handle": "rutgers_nl", "name": "Rutgers", "group": "sex-education", "match": ["rutgers"], "site": "rutgers.nl"},
+    {"handle": "rutgersnl", "name": "Rutgers", "group": "sex-education", "match": ["rutgers"], "site": "rutgers.nl", "candidates": ["rutgers_nl"], "source": "linked from rutgers.nl (2 Dec 2026)"},
     {"handle": "nvve", "name": "NVVE (Nederlandse Vereniging voor een Vrijwillig Levenseinde)", "group": "assisted-dying", "match": ["nvve"], "site": "nvve.nl"},
     {"handle": "cocnederland", "name": "COC Nederland", "group": "gender", "match": ["coc"], "site": "coc.nl"},
-    {"handle": "transgendernetwerk", "name": "Transgender Netwerk Nederland", "group": "gender", "match": ["transgender netwerk"], "site": "transgendernetwerk.nl"},
-    {"handle": "humanistischverbond", "name": "Humanistisch Verbond", "group": "secularism", "match": ["humanistisch verbond"], "site": "humanistischverbond.nl"},
+    {"handle": "transgendernetwerknl", "name": "Transgender Netwerk Nederland", "group": "gender", "match": ["transgender netwerk"], "site": "transgendernetwerk.nl", "candidates": ["transgendernetwerk"], "source": "linked from transgendernetwerk.nl (2 Dec 2026)"},
+    {"handle": "humanistischverbond", "name": "Humanistisch Verbond", "group": "secularism", "match": ["humanistisch verbond"], "site": "humanistischverbond.nl", "source": "linked from humanistischverbond.nl (2 Dec 2026)"},
     {"handle": "fiom", "name": "Fiom", "group": "abortion", "match": ["fiom"], "site": "fiom.nl"},
     {"handle": "abortuskliniek", "name": "Beahuis & Bloemenhove Kliniek", "group": "abortion", "match": ["bloemenhove", "beahuis"], "site": "bloemenhove.nl"},
     {"handle": "womenonwaves_nl", "name": "Women on Waves NL", "group": "abortion", "match": ["women on waves"]},
     {"handle": "coalitie_waardig_sterven", "name": "Coöperatie Laatste Wil", "group": "assisted-dying", "match": ["laatste wil"], "site": "laatstewil.nu"},
-    {"handle": "amnesty_nl", "name": "Amnesty Nederland", "group": "abortion", "match": ["amnesty"], "site": "amnesty.nl"}
+    {"handle": "amnestynl", "name": "Amnesty Nederland", "group": "abortion", "match": ["amnesty"], "site": "amnesty.nl", "candidates": ["amnesty_nl"], "source": "linked from amnesty.nl (2 Dec 2026)"}
   ]
 }

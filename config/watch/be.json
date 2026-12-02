@@ -3,23 +3,23 @@
   "teams": ["be"],
   "allies": [
     {"handle": "prolifebelgium", "name": "Pro Life Belgium", "group": "pro-life", "match": ["pro life"], "site": "prolifebelgium.be"},
-    {"handle": "marsvoorhetleven", "name": "Mars voor het Leven", "group": "pro-life", "match": ["mars voor het leven", "mars voor het leven"], "site": "marchforlife.be"},
+    {"handle": "marchforlifebrussels", "name": "Mars voor het Leven", "group": "pro-life", "match": ["mars voor het leven", "mars voor het leven"], "site": "marchforlife.be", "candidates": ["marsvoorhetleven"], "source": "linked from marchforlife.be (2 Dec 2026)"},
     {"handle": "yes2life", "name": "Yes2Life", "group": "pro-life", "match": ["yes2life"], "site": "yes2life.be"},
     {"handle": "cathobel", "name": "Cathobel", "group": "faith", "match": ["cathobel"], "site": "cathobel.be"},
     {"handle": "kerknet", "name": "Kerknet", "group": "faith", "match": ["kerknet"], "site": "kerknet.be"},
-    {"handle": "ieb_eib", "name": "Institut Européen de Bioéthique", "group": "end-of-life", "match": ["bioethique", "bioethics"], "candidates": ["ieb.eib"], "site": "ieb-eib.org"},
-    {"handle": "gezinsbond", "name": "Gezinsbond", "group": "family", "match": ["gezinsbond"], "site": "gezinsbond.be"}
+    {"handle": "ieb.bioethique", "name": "Institut Européen de Bioéthique", "group": "end-of-life", "match": ["bioethique", "bioethics"], "candidates": ["ieb_eib", "ieb.eib"], "site": "ieb-eib.org", "source": "linked from ieb-eib.org (2 Dec 2026)"},
+    {"handle": "gezinsbond", "name": "Gezinsbond", "group": "family", "match": ["gezinsbond"], "site": "gezinsbond.be", "source": "linked from gezinsbond.be (2 Dec 2026)"}
   ],
   "opponents": [
     {"handle": "luna_vzw", "name": "LUNA vzw (abortuscentra)", "group": "abortion", "match": ["luna"], "site": "lunavzw.be"},
-    {"handle": "sensoa", "name": "Sensoa", "group": "sex-education", "match": ["sensoa"], "site": "sensoa.be"},
+    {"handle": "sensoa_vzw", "name": "Sensoa", "group": "sex-education", "match": ["sensoa"], "site": "sensoa.be", "candidates": ["sensoa"], "source": "linked from sensoa.be (2 Dec 2026)"},
     {"handle": "recht_op_waardig_sterven", "name": "Recht op Waardig Sterven (RWS)", "group": "assisted-dying", "match": ["waardig sterven"], "site": "rws.be"},
     {"handle": "admd_be", "name": "ADMD Belgique", "group": "assisted-dying", "match": ["admd"], "site": "admd.be"},
     {"handle": "cavaria", "name": "çavaria", "group": "gender", "match": ["cavaria"], "site": "cavaria.be"},
-    {"handle": "demens_nu", "name": "deMens.nu", "group": "secularism", "match": ["demens"], "site": "demens.nu"},
-    {"handle": "centredactionlaique", "name": "Centre d'Action Laïque", "group": "secularism", "match": ["action laique"], "site": "laicite.be"},
-    {"handle": "planningfamilial_be", "name": "Fédération Laïque de Centres de Planning Familial", "group": "abortion", "match": ["planning familial"], "site": "planningfamilial.net"},
+    {"handle": "demens.nu", "name": "deMens.nu", "group": "secularism", "match": ["demens"], "site": "demens.nu", "candidates": ["embed.js", "demens_nu"], "source": "linked from demens.nu (2 Dec 2026)"},
+    {"handle": "actionlaique", "name": "Centre d'Action Laïque", "group": "secularism", "match": ["action laique"], "site": "laicite.be", "candidates": ["centredactionlaique"], "source": "linked from laicite.be (2 Dec 2026)"},
+    {"handle": "flcpf.asbl", "name": "Fédération Laïque de Centres de Planning Familial", "group": "abortion", "match": ["planning familial"], "site": "planningfamilial.net", "candidates": ["embed.js", "planningfamilial_be"], "source": "linked from planningfamilial.net (2 Dec 2026)"},
     {"handle": "genres_pluriels", "name": "Genres Pluriels", "group": "gender", "match": ["genres pluriels"], "site": "genrespluriels.be"},
-    {"handle": "amnestyvlaanderen", "name": "Amnesty International Vlaanderen", "group": "abortion", "match": ["amnesty"], "site": "amnesty-international.be"}
+    {"handle": "amnestyvlaanderen", "name": "Amnesty International Vlaanderen", "group": "abortion", "match": ["amnesty"], "site": "amnesty-international.be", "source": "linked from amnesty-international.be (2 Dec 2026)"}
   ]
 }

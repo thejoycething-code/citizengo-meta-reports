@@ -3,20 +3,20 @@
   "teams": ["hu"],
   "allies": [
     {"handle": "csaladbaratmagyarorszag", "name": "Családbarát Magyarország", "group": "family", "match": ["csaladbarat"], "site": "csaladbarat.hu"},
-    {"handle": "kesz_hu", "name": "KÉSZ (Keresztény Értelmiségiek Szövetsége)", "group": "faith", "match": ["kesz"], "site": "kesz.hu"},
-    {"handle": "alapjogokert", "name": "Alapjogokért Központ", "group": "policy", "match": ["alapjogokert"], "site": "alapjogokert.hu"},
-    {"handle": "nagycsaladosok", "name": "NOE (Nagycsaládosok Országos Egyesülete)", "group": "family", "match": ["nagycsaladosok"], "site": "noe.hu"},
+    {"handle": "keszgroup", "name": "KÉSZ (Keresztény Értelmiségiek Szövetsége)", "group": "faith", "match": ["kesz"], "site": "kesz.hu", "candidates": ["kesz_hu"], "source": "linked from kesz.hu (2 Dec 2026)"},
+    {"handle": "alapjogokert_kozpont", "name": "Alapjogokért Központ", "group": "policy", "match": ["alapjogokert"], "site": "alapjogokert.hu", "candidates": ["alapjogokert"], "source": "linked from alapjogokert.hu (2 Dec 2026)"},
+    {"handle": "nagycsaladosok_egyesulete", "name": "NOE (Nagycsaládosok Országos Egyesülete)", "group": "family", "match": ["nagycsaladosok"], "site": "noe.hu", "candidates": ["nagycsaladosok"], "source": "linked from noe.hu (2 Dec 2026)"},
     {"handle": "eletmenet", "name": "Élet Menete / Pro Vita", "group": "pro-life", "match": ["elet"]},
-    {"handle": "magyarkurir", "name": "Magyar Kurír", "group": "faith", "match": ["magyar kurir"], "site": "magyarkurir.hu"},
-    {"handle": "mccinstitute", "name": "Mathias Corvinus Collegium", "group": "policy", "match": ["mathias corvinus", "mcc"], "site": "mcc.hu"},
-    {"handle": "hungary_helps", "name": "Hungary Helps", "group": "persecution", "match": ["hungary helps"], "site": "hungaryhelps.gov.hu"}
+    {"handle": "magyarkurir", "name": "Magyar Kurír", "group": "faith", "match": ["magyar kurir"], "site": "magyarkurir.hu", "source": "linked from magyarkurir.hu (2 Dec 2026)"},
+    {"handle": "mathiascorvinuscollegium_mcc", "name": "Mathias Corvinus Collegium", "group": "policy", "match": ["mathias corvinus", "mcc"], "site": "mcc.hu", "candidates": ["mccinstitute"], "source": "linked from mcc.hu (2 Dec 2026)"},
+    {"handle": "hungaryhelps", "name": "Hungary Helps", "group": "persecution", "match": ["hungary helps"], "site": "hungaryhelps.gov.hu", "candidates": ["hungary_helps"], "source": "linked from hungaryhelps.gov.hu (2 Dec 2026)"}
   ],
   "opponents": [
-    {"handle": "hatter_tarsasag", "name": "Háttér Társaság", "group": "gender", "match": ["hatter"], "site": "hatter.hu"},
-    {"handle": "tasz_hu", "name": "TASZ", "group": "gender", "match": ["tasz"], "site": "tasz.hu"},
+    {"handle": "hattertarsasag", "name": "Háttér Társaság", "group": "gender", "match": ["hatter"], "site": "hatter.hu", "candidates": ["hatter_tarsasag"], "source": "linked from hatter.hu (2 Dec 2026)"},
+    {"handle": "ataszjelenti", "name": "TASZ", "group": "gender", "match": ["tasz"], "site": "tasz.hu", "candidates": ["tasz_hu"], "source": "linked from tasz.hu (2 Dec 2026)"},
     {"handle": "budapestpride", "name": "Budapest Pride", "group": "gender", "match": ["budapest pride"], "site": "budapestpride.hu"},
-    {"handle": "labrisz", "name": "Labrisz Leszbikus Egyesület", "group": "gender", "match": ["labrisz"], "site": "labrisz.hu"},
-    {"handle": "amnesty_hu", "name": "Amnesty International Magyarország", "group": "abortion", "match": ["amnesty"], "site": "amnesty.hu"},
+    {"handle": "labrisz_egyesulet", "name": "Labrisz Leszbikus Egyesület", "group": "gender", "match": ["labrisz"], "site": "labrisz.hu", "candidates": ["labrisz"], "source": "linked from labrisz.hu (2 Dec 2026)"},
+    {"handle": "amnesty_hungary", "name": "Amnesty International Magyarország", "group": "abortion", "match": ["amnesty"], "site": "amnesty.hu", "candidates": ["amnesty_hu"], "source": "linked from amnesty.hu (2 Dec 2026)"},
     {"handle": "patent_egyesulet", "name": "PATENT Egyesület", "group": "abortion", "match": ["patent"], "site": "patent.org.hu"},
     {"handle": "transvanilla", "name": "Transvanilla Transgender Egyesület", "group": "gender", "match": ["transvanilla"], "site": "transvanilla.hu"}
   ]
