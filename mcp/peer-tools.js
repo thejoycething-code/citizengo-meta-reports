@@ -100,29 +100,33 @@ function adAccount(account, accounts) {
 async function opponentWatch(store, args = {}) {
   const w = xt.windowFor({ month: args.month, from: args.from, to: args.to, days: args.days }, 7);
   if (w.error) return { text: w.error };
-  const accounts = (await store.peerAccounts()).filter((a) => stanceOf(a) === 'opponent');
+  // A country or a team's countries ("KE,NG"), since every country is watched (2 Dec 2026).
+  const inC = require('../lib/watchlists').countryFilter(args.country);
+  const accounts = (await store.peerAccounts()).filter((a) => stanceOf(a) === 'opponent' && (!inC || inC(a.label, a.country)));
   const off = Math.max(Number(args.offset) || 0, 0);
   const limit = clampRows(args.limit, 25);
   const min = Number(args.min_multiple) > 0 ? Number(args.min_multiple) : null;
   const [rows, ads] = await Promise.all([
-    accounts.length ? store.peerPosts({ stance: 'opponent', account: args.account, topic: args.topic, q: args.query,
+    accounts.length ? store.peerPosts({ stance: 'opponent', account: args.account, country: args.country, topic: args.topic, q: args.query,
       min, since: w.since, until: w.until, order: SORTS[args.sort] || 'vs_median', limit, offset: off }) : [],
-    store.opponentAds({ account: adAccount(args.account, accounts), topic: args.topic, q: args.query, since: w.since, until: w.until }),
+    store.opponentAds({ account: adAccount(args.account, accounts), topic: args.topic, q: args.query, since: w.since, until: w.until })
+      .then((ads) => (inC ? (ads || []).filter((a) => inC(a.label || a.page_name)) : ads)),
   ]);
   if (!accounts.length && !ads.length) return { text: 'Opponent watch has not collected anything yet. The list is config/opponents-ig.json; the "Peer watch (Instagram)" workflow reads it daily.' };
   const posts = accounts.length ? render({ rows, accounts, label: w.label, off, min, limit, stance: 'opponent' }) : '_No opponent Instagram accounts read yet._';
-  const note = '_UK organisations campaigning against us, in their public role only. Collected from free public sources and deleted after 120 days. Use it to see what they are pushing and spending on, early enough to respond._';
+  const note = '_Organisations campaigning against us (every country we work in), in their public role only. Collected from free public sources and deleted after 120 days. Use it to see what they are pushing and spending on, early enough to respond._';
   return { text: `${posts}\n\n${renderAds(ads, w.label)}\n\n${note}`, rows, ads };
 }
 
 const PEER_TOOLS = [
   {
     name: 'opponent_watch',
-    description: 'What UK organisations campaigning against us are doing: their Instagram posts ranked by how far each beats that account\'s normal, and the issue ads they are running on Facebook and Instagram (Meta Ad Library: ads started, still running, spend ranges, latest ad). Covers BPAS, Dignity in Dying, Stonewall, Mermaids, Good Law Project and others on abortion, assisted dying, gender and secularism. Use for "what are our opponents pushing this week", "is Dignity in Dying running ads", "how much is Good Law Project spending on trans ads", or to spot a campaign early enough to respond. Filter by organisation, topic or words.',
+    description: 'What organisations campaigning against us are doing, in the UK and every other country we work in (up to 50 per country): their Instagram posts ranked by how far each beats that account\'s normal, and the issue ads they are running on Facebook and Instagram (Meta Ad Library: ads started, still running, spend ranges, latest ad). Covers BPAS, Dignity in Dying, Stonewall, Planned Parenthood, IPPF, GIRE, Luca Coscioni and others on abortion, assisted dying, gender, sex education and secularism. Filter by country (UK, US, IE, CA, QC, AU, MX, AR, BR, ES, FR, BE, NL, DE, AT, CH, IT, PL, HU, SK, HR, KE, NG, UG, ZA, INT for global bodies; several comma-separated). Use for "what are our opponents pushing this week", "is Dignity in Dying running ads", "how much is Good Law Project spending on trans ads", or to spot a campaign early enough to respond. Filter by organisation, topic or words.',
     inputSchema: {
       type: 'object',
       properties: {
         account: { type: 'string', description: 'An organisation, by name or Instagram handle; partial names match.' },
+        country: { type: 'string', description: 'Country code, or several comma-separated: UK, US, IE, CA, QC, AU, MX, AR, BR, ES, FR, BE, NL, DE, AT, CH, IT, PL, HU, SK, HR, KE, NG, UG, ZA, INT.' },
         topic: { type: 'string', description: 'abortion, assisted-dying, gender, sex-education or secularism.' },
         query: { type: 'string', description: 'Word or phrase in the post caption or ad text. Case-insensitive.' },
         min_multiple: { type: 'number', description: 'Only posts at least this many times their account\'s normal, e.g. 5.' },
@@ -140,12 +144,12 @@ const PEER_TOOLS = [
   },
   {
     name: 'ally_watch',
-    description: 'What allied organisations (Right To Life UK, SPUC, CARE, Christian Institute, Live Action and about 60 others in the UK, US, Ireland, Canada and Australia) are posting on Instagram, ranked by how far each post beats that account\'s own normal. Use for "what are our allies posting", "which ally posts are taking off this week", "what are pro-life groups saying about assisted dying", or to find content to reshare or adapt. Filter by account, country (UK, US, IE, CA, AU), topic (pro-life, family, gender, end-of-life, faith, persecution, policy, religious-freedom) or words in the caption. Likes and comments only; not comparable with our own posts.',
+    description: 'What allied organisations (Right To Life UK, SPUC, CARE, Christian Institute, Live Action and about 60 others in the UK and every other country we work in, up to 50 per country) are posting on Instagram, ranked by how far each post beats that account\'s own normal. Use for "what are our allies posting", "which ally posts are taking off this week", "what are pro-life groups saying about assisted dying", or to find content to reshare or adapt. Filter by account, country (UK, US, IE, CA, QC, AU, MX, AR, BR, ES, FR, BE, NL, DE, AT, CH, IT, PL, HU, SK, HR, KE, NG, UG, ZA, INT; several comma-separated), topic (pro-life, family, gender, end-of-life, faith, persecution, policy, religious-freedom) or words in the caption. Likes and comments only; not comparable with our own posts.',
     inputSchema: {
       type: 'object',
       properties: {
         account: { type: 'string', description: 'An ally, by Instagram handle or name; partial names match.' },
-        country: { type: 'string', description: 'Country code: UK, US, IE, CA, AU.' },
+        country: { type: 'string', description: 'Country code, or several comma-separated: UK, US, IE, CA, QC, AU, MX, AR, BR, ES, FR, BE, NL, DE, AT, CH, IT, PL, HU, SK, HR, KE, NG, UG, ZA, INT.' },
         topic: { type: 'string', description: 'The ally\'s group: pro-life, family, gender, end-of-life, faith, persecution, policy, religious-freedom.' },
         query: { type: 'string', description: 'Word or phrase in the caption, e.g. "assisted suicide". Case-insensitive.' },
         min_multiple: { type: 'number', description: 'Only posts at least this many times their account\'s normal, e.g. 5 for breakouts.' },

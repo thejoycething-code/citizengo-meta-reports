@@ -697,7 +697,8 @@ async function engineHouseRules(store, args, { who }) {
 // 28A/B (Priority Two, 3 Nov): our Instagram beside allied organisations'
 // Instagram over the last days (30 by default): followers, posts, likes +
 // comments, and per post. Allies only: opponents are left out on purpose.
-const TEAM_COUNTRY = { uk: 'UK', scotland: 'UK', ie: 'IE', us: 'US' };
+// The watch countries each team sees (lib/watchlists.js, every country since 2 Dec 2026).
+function teamCountry(team) { const c = require('../lib/watchlists').teamCountries(team); return c ? c.join(',') : null; }
 async function engineBenchmark(store, args, { who }) {
   const ctx = await context(store, who);
   const team = String(args.team || '');
@@ -705,7 +706,7 @@ async function engineBenchmark(store, args, { who }) {
   if (!t || !E.canEditTeam(ctx, team)) throw err('You are not in that team.', 'ENGINE_NOT_MEMBER');
   const days = [7, 30, 90].includes(Number(args.days)) ? Number(args.days) : 30;
   const since = new Date(Date.now() - days * 864e5).toISOString();
-  const country = args.country === 'all' ? null : String(args.country || TEAM_COUNTRY[team] || '') || null;
+  const country = args.country === 'all' ? null : String(args.country || teamCountry(team) || '') || null;
   const igs = (t.accounts || []).filter((a) => a.platform === 'instagram' && (a.ig_id || a.handle));
   const B = await store.allyBenchmark({ country, since, ig_ids: igs.map((a) => ({ ig_id: a.ig_id || null, handle: a.handle || null, key: a.key })) });
   const row = (o) => ({ ...o, engagement: o.likes + o.comments, per_post: o.posts ? Math.round((o.likes + o.comments) / o.posts) : 0, per_1k_followers: o.followers ? Math.round((o.likes + o.comments) / o.posts / o.followers * 1000 * 10) / 10 || 0 : null });
@@ -720,7 +721,7 @@ async function engineBenchmark(store, args, { who }) {
     const by = Object.fromEntries((o.metrics || []).map((m) => [m.media_id, m]));
     const likes = o.media.reduce((n, m) => n + ((by[m.media_id] || {}).likes || 0), 0), comments = o.media.reduce((n, m) => n + ((by[m.media_id] || {}).comments || 0), 0);
     const acc = igs.find((a) => a.key === o.key) || {};
-    rows.push(row({ name: acc.name || ('@' + (o.username || 'us')), handle: o.username, country: TEAM_COUNTRY[team] || null, ours: true, followers: o.followers, posts: o.media.length, likes, comments, top: null }));
+    rows.push(row({ name: acc.name || ('@' + (o.username || 'us')), handle: o.username, country: teamCountry(team) || null, ours: true, followers: o.followers, posts: o.media.length, likes, comments, top: null }));
   }
   rows.sort((a, b) => b.per_post - a.per_post);
   return json({ team, days, country: country || 'all', measure: 'likes + comments on Instagram', rows, note: 'Allies only. Their figures come from Instagram business discovery: likes and comments, no reach.' });
@@ -1188,6 +1189,9 @@ async function engineListening(store, args, ctx0) {
   if (!ctx.maintainer && !Object.keys(ctx.myTeams).length) throw err('Join a Content Engine team to see Listening.', 'ENGINE_NOT_MEMBER');
   const team = args.team ? String(args.team) : '';
   if (team && !E.canEditTeam(ctx, team)) throw err('You are not in that team.', 'ENGINE_NOT_MEMBER');
+  // Every country's watches (Chris, 2 Dec 2026): a team sees its own country's
+  // allies and opponents unless a country is asked for.
+  if (['allies', 'opponents', 'opponents_mix'].includes(args.tab) && !args.country && team && teamCountry(team)) args = { ...args, country: teamCountry(team) };
   // Topics read the team's own language (México: Spanish); the UK keeps its cache key.
   const lang = E.teamLang(team), edition = E.newsEdition(team);
   if (args.tab === 'overview') return cached(store, `listening:overview:v2${lang === 'en' ? '' : `:${lang}`}`, args, () => topicsOverview(store, Date.now(), lang));
@@ -1226,16 +1230,20 @@ async function engineListening(store, args, ctx0) {
   }
   if (args.tab === 'opponents_mix') {
     const days = [7, 14].includes(Number(args.days)) ? Number(args.days) : 7;
-    return cached(store, `listening:opponents_mix:v2:${days}`, args, async () => {
+    return cached(store, `listening:opponents_mix:v3:${days}:${args.country || ''}`, args, async () => {
       const now = Date.now(), since = new Date(now - days * 864e5).toISOString();
-      const [posts, ads, accounts] = await Promise.all([listeningCorpus(store, now), store.opponentAds ? store.opponentAds({ since }).catch(() => []) : [], store.peerAccounts ? store.peerAccounts().catch(() => []) : []]);
-      return json({ tab: 'opponents_mix', ...require('../lib/listen-topics').opponentMix(posts, ads || [], (accounts || []).filter((a) => a.stance === 'opponent'), { now, days, storyKeys }) });
+      const [posts0, ads0, accounts0] = await Promise.all([listeningCorpus(store, now), store.opponentAds ? store.opponentAds({ since }).catch(() => []) : [], store.peerAccounts ? store.peerAccounts().catch(() => []) : []]);
+      const inC = require('../lib/watchlists').countryFilter(args.country);
+      const posts = inC ? posts0.filter((p) => p.src !== 'opponents' || inC(p.who, p.country)) : posts0;
+      const ads = inC ? (ads0 || []).filter((a) => inC(a.label || a.page_name)) : (ads0 || []);
+      const accounts = (accounts0 || []).filter((a) => a.stance === 'opponent' && (!inC || inC(a.label, a.country)));
+      return json({ tab: 'opponents_mix', country: args.country || null, ...require('../lib/listen-topics').opponentMix(posts, ads, accounts, { now, days, storyKeys }) });
     });
   }
   // C1 Today, A5 ad bursts, B3 petitions and B4 "last time we spoke" (Chris, 22 Nov 2026).
   if (args.tab === 'today') {
     if (!team) throw err('Pick a team.', 'ENGINE_REFUSED');
-    return cached(store, `listening:today:v1:${team}`, args, () => listeningToday(store, ctx0, team, lang));
+    return cached(store, `listening:today:v2:${team}`, args, () => listeningToday(store, ctx0, team, lang));
   }
   // E4 thresholds (Chris, 22 Nov 2026): one set for Listening, changed by a maintainer.
   if (args.tab === 'settings') {
@@ -1284,7 +1292,7 @@ async function engineListening(store, args, ctx0) {
   const tab = ['citizengo', 'allies', 'opponents'].includes(args.tab) ? args.tab : 'citizengo';
   // Only the citizengo tab depends on the team (it leaves the team's own Pages out).
   const LSET = await listenSettings(store);
-  const key = `listening:p4:${tab}:${tab === 'citizengo' ? team : ''}:${args.country || ''}:${Number(args.days) || ''}:${Number(args.min_multiple) || ''}${tab === 'citizengo' ? '' : `:c${LSET.conv_accounts}-${LSET.conv_hours}`}`;
+  const key = `listening:p5:${tab}:${tab === 'citizengo' ? team : ''}:${args.country || ''}:${Number(args.days) || ''}:${Number(args.min_multiple) || ''}${tab === 'citizengo' ? '' : `:c${LSET.conv_accounts}-${LSET.conv_hours}`}`;
   return cached(store, key, args, () => listeningCompute(store, args, ctx0));
 }
 
@@ -1981,14 +1989,14 @@ async function listeningCompute(store, args, { who }) {
   }
   const { PEER_TOOLS } = require('./peer-tools');
   const days = [7, 10, 30].includes(Number(args.days)) ? Number(args.days) : (tab === 'allies' ? 10 : 7);
-  const out = await PEER_TOOLS.find((t) => t.name === (tab === 'allies' ? 'ally_watch' : 'opponent_watch')).handler(store, { days, min_multiple: minX, limit: 40, ...(tab === 'allies' && args.country ? { country: String(args.country) } : {}) });
+  const out = await PEER_TOOLS.find((t) => t.name === (tab === 'allies' ? 'ally_watch' : 'opponent_watch')).handler(store, { days, min_multiple: minX, limit: 40, ...(args.country ? { country: String(args.country) } : {}) });
   const posts = ((out && out.rows) || []).map((r) => ({ who: r.label || `@${r.username}`, handle: r.username, country: r.country || null, text: String(r.caption || '').slice(0, 300), url: r.permalink, created_time: r.timestamp,
     format: r.media_product_type || r.media_type || null, likes: r.like_count, comments: r.comments_count, x: r.vs_median === null || r.vs_median === undefined ? null : Number(r.vs_median), normal: r.median_engagement == null ? null : Math.round(Number(r.median_engagement)), normal_unit: 'likes and comments', topics: topicsOfText(r.caption), settled: !!r.settled, lang: langOf(r.caption), media_id: r.media_id }));
   // D5: the same organisations' Bluesky posts at the same bar.
   const bsky = await bskyPosts(store, Date.now() - Math.max(days, 3) * 864e5);
-  const cc = tab === 'allies' && args.country ? String(args.country).toUpperCase() : '';
+  const inC = require('../lib/watchlists').countryFilter(args.country);
   for (const p of bsky) {
-    if (p.src !== tab || (cc && p.country !== cc) || Date.parse(p.created_time) < Date.now() - days * 864e5 || p.x == null || p.x < minX) continue;
+    if (p.src !== tab || (inC && !inC(p.who, p.country)) || Date.parse(p.created_time) < Date.now() - days * 864e5 || p.x == null || p.x < minX) continue;
     posts.push({ who: p.who, handle: p.handle, country: p.country, text: p.text.slice(0, 300), url: p.url, created_time: p.created_time, format: 'Bluesky', platform: 'bluesky',
       likes: p.likes, comments: p.comments, x: p.x, normal: p.normal, normal_unit: 'likes, reposts and replies', topics: topicsOfText(p.text), lang: p.lang });
   }
@@ -1999,11 +2007,11 @@ async function listeningCompute(store, args, { who }) {
   const ads = tab === 'opponents' ? ((out && out.ads) || []).slice(0, 40).map((a) => ({ who: a.label || a.page_name, started: a.delivery_start, running: !a.delivery_stop, spend_lower: Number(a.spend_lower) || 0, spend_upper: Number(a.spend_upper) || Number(a.spend_lower) || 0, currency: a.currency || null, title: a.link_titles || a.bodies || null, url: a.snapshot_url || null })) : [];
   // Convergence reads every watched post from the last 48 hours, not only the breakouts.
   // Allies and (since 13 Nov 2026, Chris) opponents alike; side says which.
-  const all = await PEER_TOOLS.find((t) => t.name === (tab === 'allies' ? 'ally_watch' : 'opponent_watch')).handler(store, { days: 3, limit: 200, sort: 'recent' });
+  const all = await PEER_TOOLS.find((t) => t.name === (tab === 'allies' ? 'ally_watch' : 'opponent_watch')).handler(store, { days: 3, limit: 200, sort: 'recent', ...(args.country ? { country: String(args.country) } : {}) });
   // One organisation on Instagram and Bluesky is one account for convergence.
   const igOf = Object.fromEntries(((all && all.rows) || []).filter((r) => r.label).map((r) => [r.label, r.username]));
   const recent = ((all && all.rows) || []).map((r) => ({ who: r.label || `@${r.username}`, handle: r.username, text: r.caption, url: r.permalink, created_time: r.timestamp, x: r.vs_median }))
-    .concat(bsky.filter((p) => p.src === tab).map((p) => ({ who: p.who, handle: igOf[p.who] || p.who, text: p.text, url: p.url, created_time: p.created_time, x: p.x })));
+    .concat(bsky.filter((p) => p.src === tab && (!inC || inC(p.who, p.country))).map((p) => ({ who: p.who, handle: igOf[p.who] || p.who, text: p.text, url: p.url, created_time: p.created_time, x: p.x })));
   const LSET = await listenSettings(store);
   const cOpts = { min: LSET.conv_accounts, ms: LSET.conv_hours * 3600e3 };
   const converging = convergence(recent, Date.now(), cOpts).map((c) => ({ ...c, side: tab }));
@@ -2087,8 +2095,8 @@ async function listeningLearn(store, ctx, ctx0, teamId, now = Date.now()) {
   const [reqs, sg, allies, opponents, overview, peers30, ads] = await Promise.all([
     store.engineRequests({ team_ids: [teamId] }).catch(() => []),
     engineSignups(store, { team: teamId, days: 90 }, ctx0).then(parse).catch(() => ({})),
-    listeningView(store, { tab: 'allies', days: 10, min_multiple: LSET.rise }, ctx0).catch(() => ({})),
-    listeningView(store, { tab: 'opponents', days: 7, min_multiple: LSET.rise }, ctx0).catch(() => ({})),
+    listeningView(store, { tab: 'allies', team: teamId, days: 10, min_multiple: LSET.rise }, ctx0).catch(() => ({})),
+    listeningView(store, { tab: 'opponents', team: teamId, days: 7, min_multiple: LSET.rise }, ctx0).catch(() => ({})),
     listeningView(store, { tab: 'overview', team: teamId }, ctx0).catch(() => ({})),
     store.peerRecent ? store.peerRecent({ since: new Date(now - 30 * 864e5).toISOString() }).catch(() => []) : [],
     store.opponentAds ? store.opponentAds({ since: new Date(since7).toISOString() }).catch(() => []) : [],
@@ -2142,12 +2150,13 @@ async function listeningToday(store, ctx0, team, lang) {
   const now = Date.now();
   const LSET = await listenSettings(store);
   const [allies, opponents, overview] = await Promise.all([
-    listeningView(store, { tab: 'allies', days: 10, min_multiple: LSET.rise }, ctx0).catch(() => ({})),
-    listeningView(store, { tab: 'opponents', days: 7, min_multiple: LSET.rise }, ctx0).catch(() => ({})),
+    listeningView(store, { tab: 'allies', team, days: 10, min_multiple: LSET.rise }, ctx0).catch(() => ({})),
+    listeningView(store, { tab: 'opponents', team, days: 7, min_multiple: LSET.rise }, ctx0).catch(() => ({})),
     listeningView(store, { tab: 'overview', team }, ctx0).catch(() => ({})),
   ]);
   const since = new Date(now - 7 * 864e5).toISOString();
-  const ads = store.opponentAds ? await store.opponentAds({ since }).catch(() => []) : (opponents.ads || []);
+  const inC = require('../lib/watchlists').countryFilter(teamCountry(team));
+  const ads = (store.opponentAds ? await store.opponentAds({ since }).catch(() => []) : (opponents.ads || [])).filter((a) => !inC || inC(a.label || a.page_name));
   const bursts = T.adBursts(ads || [], { now });
   const signals = T.todaySignals({ allies, opponents, bursts, gaps: overview.topics || [] }, { now, hot: LSET.hot });
   return json({ tab: 'today', team, lang, signals, bursts: bursts.slice(0, 10), settings: LSET });
@@ -2208,9 +2217,9 @@ async function listeningCorpus(store, now = Date.now()) {
   for (const k of Object.keys(med)) med[k] = median(med[k]);
   const bsky = await bskyPosts(store, Date.parse(since), now);
   return [
-    ...bsky.map((p) => ({ src: p.src, who: p.who, text: p.text, url: p.url, created_time: p.created_time, likes: p.likes, comments: p.comments, lang: p.lang, x: p.x, platform: 'bluesky' })),
+    ...bsky.map((p) => ({ src: p.src, who: p.who, country: p.country || null, text: p.text, url: p.url, created_time: p.created_time, likes: p.likes, comments: p.comments, lang: p.lang, x: p.x, platform: 'bluesky' })),
     ...oncePerLink(cgo.filter((r) => r.created_time >= since)).map((r) => ({ src: 'citizengo', who: r.page_name, text: r.message, url: r.permalink_url, created_time: r.created_time, views: r.views_total, lang: langOf(r.message), x: med[r.page_id] ? Math.round((r.views_total / med[r.page_id]) * 10) / 10 : null })),
-    ...(peers || []).map((r) => ({ src: r.stance === 'opponent' ? 'opponents' : 'allies', who: r.label || `@${r.username}`, text: r.caption, url: r.permalink, created_time: r.timestamp, likes: r.like_count, comments: r.comments_count, lang: langOf(r.caption), x: r.vs_median == null ? null : Number(r.vs_median) })),
+    ...(peers || []).map((r) => ({ src: r.stance === 'opponent' ? 'opponents' : 'allies', who: r.label || `@${r.username}`, country: r.country || null, text: r.caption, url: r.permalink, created_time: r.timestamp, likes: r.like_count, comments: r.comments_count, lang: langOf(r.caption), x: r.vs_median == null ? null : Number(r.vs_median) })),
   ];
 }
 
@@ -2637,7 +2646,7 @@ async function engineBell(store, args, { who }) {
   // A2 (Chris, 22 Nov 2026): Listening's big ones, from the team's cached Today
   // view (warmed nightly and whenever someone opens Listening): converging
   // pushes, opponent ad bursts and opponent posts at 5x their normal. In the desk only.
-  const today = store.engineCacheGet ? await store.engineCacheGet(`listening:today:v1:${team}`).catch(() => null) : null;
+  const today = store.engineCacheGet ? await store.engineCacheGet(`listening:today:v2:${team}`).catch(() => null) : null;
   for (const s of ((today && today.value && today.value.signals) || [])) {
     if (!['converging', 'ad_burst', 'opp_post'].includes(s.kind)) continue;
     if (s.kind === 'converging' && s.side !== 'opponents' && !(s.agree || []).length) continue;
@@ -2749,7 +2758,7 @@ const ENGINE_TOOLS = [
   { name: 'engine_inbox_team', description: 'Content Engine Inbox › Team for one of your teams: open conversations per person and unassigned, each person\'s replies and median first-reply time, what has waited over 2 hours, and comments arriving by hour (in the team\'s own time zone) against reply times, over the last 7 days (days up to 30).', inputSchema: obj({ team: { type: 'string' }, days: { type: 'number' } }, ['team']), handler: engineInboxTeam },
   { name: 'engine_inbox_history', description: 'Content Engine Inbox moderation history for one of your teams: every reply, hide, delete, like, assignment, label and done, by whom, newest first.', inputSchema: obj({ team: { type: 'string' }, limit: { type: 'number' } }, ['team']), handler: engineInboxHistory },
   { name: 'engine_analytics', description: 'Content Engine Analytics for the desk, as data: page reach, views, engagements and net follows, Instagram follower movement, top Facebook posts against their own Page\'s median, top Instagram posts and X totals, for the last 7, 30 or 90 days. scope citizengo (every CitizenGO Page, default), hazteoir (kept apart), team (with team), countries (every team side by side) or leaderboard (every CitizenGO Facebook Page, this window and the one before: followers, growth, engagements, posts, per post, per 1,000 followers, best post).', inputSchema: obj({ scope: { type: 'string', enum: ['citizengo', 'hazteoir', 'team', 'countries', 'leaderboard'] }, team: { type: 'string' }, days: { type: 'number', enum: [7, 30, 90] }, from: { type: 'string', description: 'Custom range start, YYYY-MM-DD (up to 92 days). Returns only the report, ranked posts and conversations.' }, to: { type: 'string', description: 'Custom range end, inclusive; defaults to today.' }, compare_from: { type: 'string', description: 'First day of the window to compare with (same length). Default: the days just before.' }, compare: { type: 'string', enum: ['previous', 'none'] }, fresh: { type: 'boolean' } }), handler: engineAnalytics },
-  { name: 'engine_listening', description: 'Content Engine Listening for the desk, as data: posts beating their own normal (min_multiple, default 3). tab citizengo: other CitizenGO Pages\' posts (not your team\'s, with team) by views against that Page\'s 90-day median, last 7 or 30 days. tab allies: watched ally Instagram accounts (optional country UK, US, IE, CA, AU), last 7, 10 or 30 days. tab opponents: watched opponent accounts plus their Meta Ad Library issue ads. tab beyond: hashtag posts from anyone (config/listen-hashtags.json), UK headlines per topic, and accounts our watched posts keep tagging that are not on our lists. tab opponents_mix: each opponent organisation\'s last 7 or 14 days split by topic (posts, best post, ads, spend). tab watches: watches [{id, words, not, sources}] matched against the last 14 days of those posts. tab overview: English posts from all of those in the last 14 days sorted into campaign topics (posts, change, share of voice, words, top posts, gaps) plus rising hashtags, links and names. tab supporters (with team): public posts that tagged the team\'s Pages and Instagram accounts in the last 30 days, most liked first. tab today (with team): the few things most worth acting on now (converging pushes, opponent posts and ad bursts, ally posts, gaps), each with the team\'s petition and last post on its topic. tab context (team): petitions and our last post by topic. tab timeline (team, topic): 90 days of one topic with our posts, opponent ads and Parliament marked. tab learn (team): did Listening posts work, the week\'s recap, allies\' formats. tab handles: watched accounts that need a look. tab petitions: open UK Parliament petitions on our issues, fastest climbing first. tab opp_news: opponents\' own published news, 14 days. tab settings: the thresholds (set: maintainers only); settings_preview (set): counts a setting would show.', inputSchema: obj({ tab: { type: 'string', enum: ['citizengo', 'allies', 'opponents', 'overview', 'watches', 'opponents_mix', 'beyond', 'supporters', 'today', 'context', 'timeline', 'learn', 'handles', 'petitions', 'opp_news', 'settings', 'settings_preview'] }, watches: { type: 'array', items: { type: 'object' } }, team: { type: 'string' }, topic: { type: 'string' }, set: { type: 'object' }, country: { type: 'string' }, days: { type: 'number' }, min_multiple: { type: 'number' }, fresh: { type: 'boolean' } }), handler: engineListening },
+  { name: 'engine_listening', description: 'Content Engine Listening for the desk, as data: posts beating their own normal (min_multiple, default 3). tab citizengo: other CitizenGO Pages\' posts (not your team\'s, with team) by views against that Page\'s 90-day median, last 7 or 30 days. tab allies: watched ally Instagram accounts, last 7, 10 or 30 days. tab opponents: watched opponent accounts plus their Meta Ad Library issue ads. allies, opponents and opponents_mix show the team\'s own country (with team) or country (a code such as UK, ES, MX, or several comma-separated). tab beyond: hashtag posts from anyone (config/listen-hashtags.json), UK headlines per topic, and accounts our watched posts keep tagging that are not on our lists. tab opponents_mix: each opponent organisation\'s last 7 or 14 days split by topic (posts, best post, ads, spend). tab watches: watches [{id, words, not, sources}] matched against the last 14 days of those posts. tab overview: English posts from all of those in the last 14 days sorted into campaign topics (posts, change, share of voice, words, top posts, gaps) plus rising hashtags, links and names. tab supporters (with team): public posts that tagged the team\'s Pages and Instagram accounts in the last 30 days, most liked first. tab today (with team): the few things most worth acting on now (converging pushes, opponent posts and ad bursts, ally posts, gaps), each with the team\'s petition and last post on its topic. tab context (team): petitions and our last post by topic. tab timeline (team, topic): 90 days of one topic with our posts, opponent ads and Parliament marked. tab learn (team): did Listening posts work, the week\'s recap, allies\' formats. tab handles: watched accounts that need a look. tab petitions: open UK Parliament petitions on our issues, fastest climbing first. tab opp_news: opponents\' own published news, 14 days. tab settings: the thresholds (set: maintainers only); settings_preview (set): counts a setting would show.', inputSchema: obj({ tab: { type: 'string', enum: ['citizengo', 'allies', 'opponents', 'overview', 'watches', 'opponents_mix', 'beyond', 'supporters', 'today', 'context', 'timeline', 'learn', 'handles', 'petitions', 'opp_news', 'settings', 'settings_preview'] }, watches: { type: 'array', items: { type: 'object' } }, team: { type: 'string' }, topic: { type: 'string' }, set: { type: 'object' }, country: { type: 'string' }, days: { type: 'number' }, min_multiple: { type: 'number' }, fresh: { type: 'boolean' } }), handler: engineListening },
   { name: 'engine_record', description: 'Content Engine: record bookkeeping on a post in any status, posted and rejected included: results, posted (the real post links and time), stale, and posting.asanaTaskGid / asanaUrl / syncedAt / removedAt. Nothing else; the post itself is saved with engine_save. version must be the one you read.', inputSchema: obj({ id: { type: 'string' }, version: { type: 'number' }, patch: { type: 'object' } }, ['id', 'version', 'patch']), handler: engineRecord },
   { name: 'engine_trash', description: "Content Engine: the desk's bin of rejected posts for one of your teams. action count (default) says how many the morning run has already learnt from (ready) and how many are newer (waiting); action empty archives the ready ones: they leave the desk but the morning run still reads them like rejected posts.", inputSchema: obj({ team: { type: 'string' }, action: { type: 'string', enum: ['count', 'empty'] } }, ['team']), handler: engineTrash },
   { name: 'engine_status', description: 'Content Engine: approve (schedules it; needs publishing rights for every Facebook and Instagram account), hold, changes (needs a note), reject, reopen, or mark as posted (it went out) a post.', inputSchema: obj({ id: { type: 'string' }, version: { type: 'number' }, action: { type: 'string', enum: ['approve', 'hold', 'changes', 'reject', 'reopen', 'posted'] }, note: { type: 'string' }, reasons: { type: 'array', items: { type: 'string' } } }, ['id', 'version', 'action']), handler: engineStatus },

@@ -84,6 +84,9 @@ jobs:
       - name: Test opponent ads
         run: node scripts/test-ad-library.js
 
+      - name: Test watch lists
+        run: node scripts/test-watchlists.js
+
       - name: Allies
         if: github.event_name == 'schedule' || env.LIST == 'allies'
         run: |

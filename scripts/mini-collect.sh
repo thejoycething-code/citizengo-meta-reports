@@ -91,10 +91,13 @@ run_job() {
       node collector/x.js ;;
     peers)
       enabled PEER_IG_ENABLED || { echo "PEER_IG_ENABLED is not true - nothing to do"; return 0; }
-      node scripts/test-peers-ig.js && node scripts/test-ad-library.js || return 1
+      node scripts/test-peers-ig.js && node scripts/test-ad-library.js && node scripts/test-watchlists.js || return 1
       local rc=0
-      node collector/peers-ig.js --list allies --posts 50 || rc=1
-      node collector/peers-ig.js --list opponents --posts 50 || rc=1
+      # Every country since 2 Dec 2026 (~750 accounts): the morning run reads them
+      # all; the 13:00 re-read stays UK only, inside Instagram's rate limit.
+      local -a only; [ "$(date +%H)" -ge 12 ] && only=(--countries UK)
+      node collector/peers-ig.js --list allies --posts 50 "${only[@]}" || rc=1
+      node collector/peers-ig.js --list opponents --posts 50 "${only[@]}" || rc=1
       # The 13:00 run (Listening A3, Chris 22 Nov 2026) reads posts only: the
       # ad library stays once a day.
       [ "$(date +%H)" -lt 12 ] && { node collector/ad-library.js --days 90 || rc=1; }
