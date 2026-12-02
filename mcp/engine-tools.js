@@ -896,6 +896,7 @@ async function engineCopilotLink(store, args, { who }) {
   const ctx = await context(store, who);
   if (!ctx.maintainer && !Object.keys(ctx.myTeams).length) throw err('Join a Content Engine team to make links.', 'ENGINE_NOT_MEMBER');
   // Maintainers only: what Copilot offers (tools and their inputs, or one kind of reference data).
+  if (!args.probe && args.args && args.args.probe) args = { ...args.args };
   if (args.probe) {
     if (!ctx.maintainer) throw err('Only maintainers can look at Copilot itself.', 'ENGINE_FORBIDDEN');
     try {
@@ -916,6 +917,14 @@ async function engineCopilotLink(store, args, { who }) {
   } catch (e) {
     return json({ ok: false, error: e.code === 'COPILOT_SIGNED_OUT' ? 'The engine is not signed in to Campaign Copilot: Chris runs npm run copilot:adopt (or copilot:login).' : `Copilot: ${e.message}` });
   }
+}
+
+// Bulk tracked links (2 Dec 2026, option E): a series of posts across many
+// countries' pages, made with the person's own Copilot sign-in. lib/bulklinks-tool.js.
+async function engineBulkLinks(store, args, { who }) {
+  const ctx = await context(store, who);
+  const teams = await store.engineTeams().catch(() => []);
+  return json(await require('../lib/bulklinks-tool').handle(store, args, { who, ctx, teams }));
 }
 
 // The desk's own documents (were the board artifact's collections): the morning
@@ -1880,11 +1889,13 @@ async function engineLinks(store, args, { who }) {
     const plats = (Array.isArray(args.platforms) ? args.platforms : []).filter((p) => ['facebook', 'instagram', 'x'].includes(p));
     if (!plats.length) return json({ ok: false, error: 'Pick at least one network.' });
     const series = Math.min(5, Math.max(1, Number(args.series) || 1));
+    // The person's own Copilot sign-in when they have one (their initials in the code), else the engine's.
+    const myToken = await require('../lib/bulklinks-tool').personToken(who).catch(() => null);
     const made = [];
     for (const platform of plats) {
       const a = T.copilotArgs(pet, { platform, series, scope: args.scope, title: args.title });
       try {
-        const r = await copilot.call(store, 'generate_social_url', { channel: 'social', trafficType: 'organic', ...a });
+        const r = await copilot.call(store, 'generate_social_url', { channel: 'social', trafficType: 'organic', ...a }, { token: myToken || undefined });
         if (!r || !r.shortUrl) { made.push({ platform, error: 'Copilot gave no short link.' }); continue; }
         const doc = { team, platform, series, short: r.shortUrl, long: r.fullUrl, campaign: String(r.campaignName || '').toLowerCase(), petition_url: pet.url, petition_title: args.title ? String(args.title).slice(0, 200) : null, reused: !!r.reused, by: who, at: new Date().toISOString() };
         await D.docsPut('toolLinks', `${team}-${doc.campaign || platform + Date.now()}`.slice(0, 190), doc, who).catch(() => {});
@@ -2739,6 +2750,7 @@ const ENGINE_TOOLS = [
   { name: 'engine_links', description: 'Content Engine Tools: tracked links. action list (default): a team\'s links from its posts (90 days) and links made here, each with Looker signatures by campaign code. action make: url (citizengo.org petition), title, platforms [facebook, instagram, x], series 1-5, scope LO/IN/GL: one Campaign Copilot link per network, saved for the list.', inputSchema: obj({ action: { type: 'string', enum: ['list', 'make'] }, team: { type: 'string' }, url: { type: 'string' }, title: { type: 'string' }, platforms: { type: 'array', items: { type: 'string' } }, series: { type: 'number' }, scope: { type: 'string' } }), handler: engineLinks },
   { name: 'engine_health', description: 'Content Engine Tools: health check for a team: who can post to each account, pauses, and how fresh the Facebook figures, Looker signatures, ally and opponent watch, hashtags and news, and Page Inviter runs are. Read only.', inputSchema: obj({ team: { type: 'string' } }), handler: engineHealth },
   { name: 'engine_copilot_link', description: "Content Engine: make one Campaign Copilot tracked link with the engine's Copilot sign-in. args = one copilotArgs object from make_links.py --dry-run (assetType petition, petitionId, ctaFamilyCode, platformCode, seriesFlow FB1-5/IG1-5/TW1-5, listCode, topicCode, scopeCode, campaignTitle). Returns link {short, long, campaign, linkId, via, at} to write into the post's links for that platform. Asking twice with the same args returns the same link.", inputSchema: obj({ args: { type: 'object' }, probe: { type: 'string', description: 'Maintainers: tools (Copilot tools/list) or a reference data type; with tool + input, call a read-only Copilot tool.' }, tool: { type: 'string' }, input: { type: 'object' } }), handler: engineCopilotLink },
+  { name: 'engine_bulk_links', description: "Content Engine Tools › Tracked links in bulk: one Campaign Copilot short link per post, country page and network, for a series of posts (e.g. the year-end series YE2026_SM). Links are made with your own Copilot sign-in so the codes carry your initials. action status (default): are you signed in to Copilot (sign_in_url if not); connect: a fresh sign-in address; disconnect. action series: with series, its settings (ask sign|monthly|oneoff, scope LO|IN|GL, topic, networks facebook|x|instagram, number 1-5), rows (one destination page each: label, url, accounts [{key,name,platform,team}]) and the posts made so far, taken from its last batch or from links already in our posts; without, the recent series. action find (url): the other countries' versions of a petition or give page (from earlier links and batches, and Copilot when it can look them up), each with the accounts that posted it. action preview / make: series, post (the new post's name), settings, rows -> links [{row, label, platform, accounts, short, code, error}]; make saves a batch with who made it. Rows take citizengo.org petition links and donate.citizengo.org give pages. action batches (series, q): every batch, newest first, with who made it; batch (id): one with its links.", inputSchema: obj({ action: { type: 'string', enum: ['status', 'connect', 'disconnect', 'series', 'find', 'preview', 'make', 'batches', 'batch'] }, series: { type: 'string' }, post: { type: 'string' }, settings: { type: 'object' }, rows: { type: 'array', items: { type: 'object' } }, url: { type: 'string' }, id: { type: 'string' }, q: { type: 'string' }, full: { type: 'boolean' }, limit: { type: 'number' }, via: { type: 'string' } }), handler: engineBulkLinks },
   { name: 'engine_desk_docs', description: "Content Engine desk documents (formerly the board artifact's collections): feedback (reviewers' decisions and notes), videoRequests (requested video cuts) and results (one row per checked post) and kits (campaign kits asked for in Tools: team, name, petition, starts, days, accounts, posts, videos, angles, notes, status requested|drafted). action list: collection, optional since (ISO time; newer only), status, limit; newest first. action put: collection, id (omit to create), data, merge (true updates fields, e.g. a video request's status).", inputSchema: obj({ action: { type: 'string', enum: ['list', 'put'] }, collection: { type: 'string', enum: ['feedback', 'videoRequests', 'results', 'kits'] }, since: { type: 'string' }, status: { type: 'string' }, limit: { type: 'number' }, id: { type: 'string' }, data: { type: 'object' }, merge: { type: 'boolean' } }, ['collection']), handler: engineDeskDocs },
   { name: 'engine_ai_job', description: "Content Engine Desk AI helper: the web desk's AI requests are answered with the requester's own Claude. action get (id): the request's prompt (yours only). action next: your newest unanswered request from the last 30 minutes, with its id. action complete (id, text): save the answer for the desk. action fail (id, error).", inputSchema: obj({ action: { type: 'string', enum: ['get', 'next', 'complete', 'fail'] }, id: { type: 'string' }, text: { type: 'string' }, error: { type: 'string' } }, []), handler: engineAiJob },
   { name: 'engine_automations', description: 'Content Engine comment-to-DM automations for one of your teams: each rule\'s keywords, private message, public replies (taking turns), what it applies to (one post, a post type, or every post; the most specific wins), Facebook and/or Instagram, tag and hand-over, whether it is on, and its last 7 days (queued, sent, failed, and per step). paused: Pause everything is holding the team\'s accounts, so automations are held too.', inputSchema: obj({ team: { type: 'string' } }, ['team']), handler: engineAutomationsList },
