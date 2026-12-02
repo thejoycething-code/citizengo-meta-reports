@@ -112,6 +112,25 @@ async function asanaTests() {
   eq('task: Ireland-only posts go to Caroline, Scotland-only to Scotland', [A.assigneeFor([{ key: 'ie-fb' }, { key: 'ie-x' }]), A.assigneeFor([{ key: 'sc-ig' }]), A.assigneeFor([{ key: 'uk-fb' }, { key: 'ie-fb' }])], ['1198560546183805', '1213515026033145', A.ASSIGNEE]);
   eq('task: every account has a calendar', ['uk-fb', 'uk-ig', 'uk-x', 'sc-fb', 'sc-ig', 'ie-fb', 'ie-x'].every((k) => A.CALENDARS[k] && A.CALENDARS[k].project), true);
   eq('task: due at the post time', t.due_at, '2026-11-09T12:00:00.000Z');
+  {
+    // Every country's calendar (Chris, 2 Dec 2026), Global in its existing one.
+    const keys = ['africa-fb', 'africa-x', 'ar-fb', 'ar-ig', 'ar-x', 'at-fb', 'au-fb', 'au-x', 'be-fb', 'be-x', 'br-fb', 'br-x', 'ca-fb', 'ca-ig', 'ca-x', 'ch-fb', 'ch-x', 'de-fb', 'de-x', 'es-fb', 'es-ig', 'es-x', 'dav-fb', 'fr-fb', 'global-fb', 'global-ig', 'global-x', 'hr-fb', 'hr-x', 'hu-fb', 'hu-ig', 'hu-x', 'it-fb', 'it-ig', 'it-x', 'mx-fb', 'mx-ig', 'latam-fb', 'latam-ig', 'latam-x', 'nl-fb', 'nl-x', 'pl-x', 'qc-fb', 'sk-fb', 'us-fb', 'us-x', 'uses-fb', 'uses-x'];
+    eq('countries: every account has a calendar', keys.filter((k) => !(A.CALENDARS[k] && A.CALENDARS[k].project && A.CALENDARS[k].tz)), []);
+    const projects = new Set(Object.values(A.CALENDARS).map((c) => c.project));
+    eq('countries: 25 calendars (UK, Scotland, Ireland, Global, 21 new)', projects.size, 25);
+    eq('countries: Global hands off to its existing calendar', A.CALENDARS['global-x'].project, '1208475391107938');
+    eq('countries: México and Latam share one calendar, Derecho a Vivir is in Spain', [A.CALENDARS['latam-x'].project === A.CALENDARS['mx-fb'].project, A.CALENDARS['dav-fb'].project === A.CALENDARS['es-fb'].project], [true, true]);
+    eq('countries: Africa goes to Caroline, Spain to Chris', [A.assigneeFor([{ key: 'africa-fb' }]), A.assigneeFor([{ key: 'es-fb' }, { key: 'es-x' }])], ['1198560546183805', A.ASSIGNEE]);
+    const es = A.taskFor({ id: 'es-1', status: 'scheduled', post_at: '2026-12-03T09:00:00Z', doc: { title: 'Hola', final: { facebook: { text: 'Hola' } }, posting: { destinations: ['es-fb'], handoff: {} } } });
+    eq('countries: times in the country\'s own zone', [es.name, /10:00<\/strong> \(Madrid time\)/.test(es.html_notes)], ['FB · Thu 10:00 · Hola', true]);
+    const gl = A.taskFor({ id: 'g-1', status: 'scheduled', post_at: '2026-12-03T09:00:00Z', doc: { title: 'G', platforms: { x: 'Tweet' }, posting: { destinations: ['global-x'], handoff: {} } } });
+    eq('global: asks for the link in a comment (no link fields there)', [/in a comment and complete/.test(gl.html_notes), /post link field/.test(gl.html_notes)], [true, false]);
+    const gcal = A.CALENDARS['global-x'];
+    const gsetup = { fields: { 'social media citizengo': { gid: 'sm', resource_subtype: 'enum', enum_options: [{ gid: 'tw', name: 'Twitter' }, { gid: 'xt', name: 'X (Twitter)' }, { gid: 'fb', name: 'Facebook' }] }, 'organic or paid': { gid: 'op', resource_subtype: 'enum', enum_options: [{ gid: 'org', name: 'Organic' }, { gid: 'paid', name: 'Paid' }] }, 'made with ai': { gid: 'ai', resource_subtype: 'enum', enum_options: [{ gid: 'yes', name: 'Yes' }] } }, sections: [{ gid: 's-tw', name: 'Twitter' }, { gid: 's-ig', name: 'Instagram' }, { gid: 's-fb', name: 'Facebook' }] };
+    eq('global: X lands in the Twitter section, its field set to X (Twitter), Organic, Made with AI', [A.sectionFor(gsetup, gcal, ['x']), A.fieldValues(gsetup, { status: 'ready', platforms: ['x'] }, gcal)], ['s-tw', { op: 'org', ai: 'yes', sm: 'xt' }]);
+    eq('global: Facebook lands in the Facebook section', A.sectionFor(gsetup, gcal, ['facebook', 'x']), 's-fb');
+    eq('country calendar: This Week section by name', A.sectionFor({ fields: {}, sections: [{ gid: 'tw', name: 'This Week' }] }, A.CALENDARS['ar-fb'], ['facebook']), 'tw');
+  }
   eq('task: four calendars', t.calendars.map((c) => c.key), ['uk-fb', 'sc-fb', 'uk-ig', 'uk-x']);
   eq('task: says UK + Scotland is one post with a collaborator', /Citizen GO Scotland as collaborator/.test(t.html_notes), true);
   {
