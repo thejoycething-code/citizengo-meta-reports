@@ -79,6 +79,11 @@ const MARIA = 'https://citizengo.org/en-gb/fr/19439-she-was-abducted-at-----uk-a
   const s4 = fakeStore({ auth: null });
   eq('signed out is a clear error', await C.accessToken(s4).catch((e) => e.code), 'COPILOT_SIGNED_OUT');
 
+  {
+    const pl = T.petitionOf('https://citizengo.org/pl/ot/20059-polska-grupa?utm_source=x');
+    const pp = T.plan({ petition: pl, info: { title: 'Jaselka' }, platform: 'instagram', mark: 'BIO', who: 'CJO', owner: 'CJO', now: NOW });
+    eq('bare locales (pl) work and use the PL_PL list', [pl && pl.locale, pp.args.listCode, T.petitionOf('https://www.citizengo.org/vls-be/ot/19919-x').locale], ['pl', 'PL_PL', 'vls-be']);
+  }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();
