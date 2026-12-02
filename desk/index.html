@@ -1634,6 +1634,27 @@ header.top{background:var(--surface);border-bottom:1px solid var(--line)}
 .profpop #teamWrap select{width:100%}
 .profpop #pauseChip{padding:0 4px}
 .profpop #pauseChip:empty{display:none}
+/* You menu A (Chris, 2 Dec): you on top, the country as one row that opens its own switcher menu, icons, Log out on its own */
+.profpop .hmit > svg{flex:none;color:var(--muted);margin:0}
+.profpop .pp-row b{display:block;line-height:1.25}
+.profpop .pp-row small.on{color:var(--ok);font-weight:600}
+.profpop .pp-row small .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
+.profpop .pp-ctry{font-weight:600}.profpop .pp-ctry .w{margin-left:auto;display:flex;align-items:center;gap:2px;font-weight:400;font-size:12.5px;color:var(--muted)}
+.profpop .pp-av:not(.pp-team){background:var(--accent)}
+.profpop .pp-ctry[aria-expanded="true"]{background:var(--sunk)}
+.profpop .pp-out,.profpop .pp-out > svg{color:var(--bad)}
+#ppPauseSlot:empty{display:none}
+.ctrypop{width:300px;max-height:min(560px,calc(100vh - 24px));padding:8px}
+.ctrypop .ct-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:0 9px;color:var(--muted);background:var(--bg)}
+.ctrypop .ct-search input{flex:1;border:0;background:none;font:inherit;font-size:14px;color:var(--fg);padding:7px 0;outline:none;min-width:0}
+.ctrypop .ct-search:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.ctrypop .ct-list{overflow-y:auto;margin-top:6px;min-height:0;flex:1}
+.ctrypop .ct-grp{font-size:12px;font-weight:700;color:var(--muted);padding:8px 8px 2px}
+.ctrypop .hmit{padding:6px 8px}
+.ctrypop .hmit .fl{width:20px;text-align:center;flex:none}
+.ctrypop .hmit[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.ctrypop .hmit .ck{margin-left:auto;color:var(--accent)}
+.ctrypop .ct-none{padding:10px 8px;color:var(--muted);font-size:13px}
 @media (max-width:900px){.side{margin-left:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:12px}}
 @media (min-width:901px){.shell:not(.folded) .side{margin-left:-22px;padding-left:10px}}
 .mcell{background:var(--surface);border:1px solid var(--line);border-radius:4px}
@@ -1951,10 +1972,14 @@ body.noai [data-an-ask],body.noai .cti[data-ct="ask"]{display:none!important}
 </div></nav>
 <div class="bellpop" id="bellPop" role="dialog" aria-label="For you" hidden></div>
 <div class="profpop" id="profPop" role="dialog" aria-label="You and your country" hidden>
-  <div class="pp-sec"><div class="pp-row"><i class="pp-av pp-team" id="ppTeamIni">GO</i><b id="ppTeamName">Country</b></div><div id="ppTeamSlot"></div></div>
-  <div class="pp-sec" id="ppPauseSlot"></div>
-  <div class="pp-sec"><button type="button" class="hmit" data-nav="settings" data-pp-close>Settings</button></div>
-  <div class="pp-sec"><div class="pp-row"><i class="pp-av" id="ppMeIni">?</i><span><b id="ppMeName">You</b><small id="ppMeState"></small></span></div><button type="button" class="hmit" data-nav="settings" data-pp-mine>Personal settings</button><button type="button" class="hmit" onclick="deskSignOut()">Log out</button></div>
+  <div class="pp-sec"><div class="pp-row"><i class="pp-av" id="ppMeIni">?</i><span><b id="ppMeName">You</b><small id="ppMeState"></small></span></div></div>
+  <div class="pp-sec"><button type="button" class="hmit pp-ctry" id="ppCountry" aria-haspopup="dialog" aria-expanded="false" title="Switch to another country"><span id="ppTeamName">Country</span><span class="w">Switch <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><div id="ppPauseSlot"></div><div id="ppTeamSlot" hidden></div></div>
+  <div class="pp-sec"><button type="button" class="hmit" data-nav="settings" data-pp-team><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Team settings</button><button type="button" class="hmit" data-nav="settings" data-pp-mine><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>My settings</button></div>
+  <div class="pp-sec"><button type="button" class="hmit pp-out" onclick="deskSignOut()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Log out</button></div>
+</div>
+<div class="profpop ctrypop" id="ctryPop" role="dialog" aria-label="Switch country" hidden>
+  <label class="ct-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="ctryQ" type="search" placeholder="Find a country" autocomplete="off" aria-label="Find a country"></label>
+  <div class="ct-list" id="ctryList"></div>
 </div>
 
 <aside class="side" id="side" aria-label="Main navigation">
@@ -4611,8 +4636,8 @@ function renderSide(){const el=$("#sideNav");if(!el)return;const n=sideCounts(),
     return `<div class="grp${here?" here":""}"><button class="sec" data-sec="${k}" aria-expanded="${open}" title="${esc(g)}${tot?` (${tot})`:""}"><span class="si">${sideSvg(k)}</span><span class="sl">${esc(g)}</span>${tot&&(!open||SIDE.fold)?`<span class="bdg${bad?" bad":""}">${tot}</span>`:""}<span class="car" aria-hidden="true">${open?"▾":"▸"}</span></button>${here&&(k==="make"||k==="plan")?`<button type="button" class="btn primary snew" data-nav="compose">+ New post</button>`:""}${open?`<div class="kids">${items.map(([ik,l])=>`<button class="lk" data-nav="${ik}"${act===ik?' aria-current="page"':""}><span>${esc(l)}</span>${n[ik]?`<span class="bdg${ik==="inbox:history"?" bad":""}">${n[ik]}</span>`:""}</button>`).join("")}</div>`:""}</div>`}).join("")+`<div class="grp${act==="settings"?" here":""}"><button class="sec" data-nav="settings"${act==="settings"?' aria-current="page"':""} title="Settings"><span class="si">${sideSvg("gear")}</span><span class="sl">Settings</span></button></div>`;
   const me=$("#sideMe");if(me){const nm=S.meName||S.whoId||"";const ini=nm.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("")||"?";
     me.innerHTML=`<i>${esc(ini)}</i><span>${esc(nm||"Signed in")}<small${S.mcp&&!$("#offline").hidden?' class="off"':""}>${S.mcp&&$("#offline").hidden?"● live":"○ not connected"}</small></span>`}
-  {const nm=S.meName||S.whoId||"";const ini=nm.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("")||"?";const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set("#railMeIni",ini);set("#ppMeIni",ini);set("#ppMeName",nm||"Signed in");set("#ppMeState",S.mcp&&$("#offline").hidden?"● Connected":"○ Not connected");
-   const tm=(S.teams||[]).find(t=>t.id===S.team);set("#ppTeamName",tm?`${tm.flag||""} ${tm.name}`.trim():"Country");set("#ppTeamIni",tm?String(tm.name||"GO").split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase():"GO")}
+  {const nm=S.meName||S.whoId||"";const ini=nm.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("")||"?";const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};set("#railMeIni",ini);set("#ppMeIni",ini);set("#ppMeName",nm||"Signed in");{const st=$("#ppMeState");if(st){const on=!!(S.mcp&&$("#offline").hidden);st.className=on?"on":"";st.innerHTML=`<span class="dot"></span>${on?"Desk live":"Not connected"}`}}
+   const tm=(S.teams||[]).find(t=>t.id===S.team);set("#ppTeamName",tm?`${tm.flag||""} ${tm.name}`.trim():"Country");{const b=$("#ppCountry");if(b)b.hidden=(S.teams||[]).length<2&&!!tm}}
   renderRail(act,n);setTitle(act)}
 /* Agorapulse layout (12 Nov): on a laptop the rail's foot holds New post, the bell, Add, Help and you (country, pause, settings, log out). On a phone they go back to the drawer. */
 const RAIL_MQ=window.matchMedia?window.matchMedia("(min-width:901px)"):{matches:true,addEventListener(){}};
@@ -4620,7 +4645,24 @@ function placeChrome(){const desk=RAIL_MQ.matches;const tw=$("#teamWrap"),pc=$("
   if(desk){const a=$("#ppTeamSlot"),b=$("#ppPauseSlot"),c=$("#railHelpSlot");if(tw&&a&&tw.parentNode!==a)a.appendChild(tw);if(pc&&b&&pc.parentNode!==b)b.appendChild(pc);if(hb&&c&&hb.parentNode!==c)c.appendChild(hb)}
   else{if(tw&&tw.parentNode!==nav.parentNode)nav.parentNode.insertBefore(tw,nav);if(pc&&pc.parentNode!==foot)foot.insertBefore(pc,foot.firstChild);if(hb&&hb.parentNode!==foot)foot.insertBefore(hb,pc&&pc.parentNode===foot?pc.nextSibling:foot.firstChild);closeProf()}}
 try{RAIL_MQ.addEventListener("change",placeChrome)}catch(e){}
-function closeProf(){["#profPop","#addPop"].forEach(q=>{const p=$(q);if(p)p.hidden=true});$("#railMe")?.setAttribute("aria-expanded","false")}
+function closeProf(){["#profPop","#addPop","#ctryPop"].forEach(q=>{const p=$(q);if(p)p.hidden=true});$("#railMe")?.setAttribute("aria-expanded","false");$("#ppCountry")?.setAttribute("aria-expanded","false")}
+/* Country switcher (You menu A, 2 Dec): a second menu beside the You menu. Recent countries first, then every team by region, with a search. */
+const CT_REGION={uk:"UK and Ireland",scotland:"UK and Ireland",ie:"UK and Ireland",es:"Europe",fr:"Europe",be:"Europe",nl:"Europe",de:"Europe",at:"Europe",ch:"Europe",it:"Europe",pl:"Europe",hu:"Europe",sk:"Europe",hr:"Europe",us:"Americas",uses:"Americas",ca:"Americas",qc:"Americas",mx:"Americas",ar:"Americas",br:"Americas",africa:"Africa and Oceania",au:"Africa and Oceania"};
+const CT_ORDER=["UK and Ireland","Europe","Americas","Africa and Oceania","Other"];
+function ctRecent(add){let r=[];try{r=JSON.parse(localStorage.getItem("desk.recentTeams")||"[]")}catch(e){}if(!Array.isArray(r))r=[];if(add){r=[add,...r.filter(x=>x!==add)].slice(0,4);try{localStorage.setItem("desk.recentTeams",JSON.stringify(r))}catch(e){}}return r}
+function ctRow(t){const on=t.id===S.team;return `<button type="button" class="hmit" data-ct-team="${esc(t.id)}"${on?' aria-current="true"':""}><span class="fl">${esc(t.flag||"·")}</span><span>${esc(t.name)}</span>${on?'<span class="ck" aria-label="current">✓</span>':""}</button>`}
+function renderCtry(){const el=$("#ctryList");if(!el)return;const ts=S.teams||[];const q=String($("#ctryQ")?.value||"").trim().toLowerCase();
+  if(q){const hit=ts.filter(t=>String(t.name||"").toLowerCase().includes(q)||String(t.id).toLowerCase()===q);el.innerHTML=hit.length?hit.map(ctRow).join(""):`<p class="ct-none">No country called “${esc(q)}”.</p>`;return}
+  const rec=ctRecent().map(id=>ts.find(t=>t.id===id)).filter(Boolean);if(S.team&&!rec.some(t=>t.id===S.team)){const cur=ts.find(t=>t.id===S.team);if(cur)rec.unshift(cur)}
+  let h=rec.length>1&&ts.length>6?`<div class="ct-grp">Recent</div>${rec.slice(0,4).map(ctRow).join("")}`:"";
+  for(const g of CT_ORDER){const list=ts.filter(t=>(CT_REGION[t.id]||"Other")===g);if(list.length)h+=`<div class="ct-grp">${g}</div>${list.map(ctRow).join("")}`}
+  el.innerHTML=h}
+function openCtry(){const p=$("#ctryPop"),b=$("#ppCountry"),pp=$("#profPop");if(!p||!b)return;if(!p.hidden){p.hidden=true;b.setAttribute("aria-expanded","false");return}
+  const q=$("#ctryQ");if(q)q.value="";renderCtry();p.hidden=false;b.setAttribute("aria-expanded","true");
+  const r=(pp&&!pp.hidden?pp:b).getBoundingClientRect(),w=p.offsetWidth||300;let left=r.right+8;if(left+w>window.innerWidth-8)left=Math.max(8,window.innerWidth-w-8);p.style.left=left+"px";p.style.bottom=Math.max(12,window.innerHeight-r.bottom)+"px";
+  setTimeout(()=>q&&q.focus(),0)}
+document.addEventListener("input",ev=>{if(ev.target.id==="ctryQ")renderCtry()});
+document.addEventListener("keydown",ev=>{if(ev.target.id!=="ctryQ")return;if(ev.key==="Enter"){const f=$("#ctryList [data-ct-team]");f&&f.click();ev.preventDefault()}else if(ev.key==="ArrowDown"){$("#ctryList [data-ct-team]")?.focus();ev.preventDefault()}});
 function openPop(q,anchor){const p=$(q);if(!p)return;const was=!p.hidden;closeProf();if(was)return;p.hidden=false;const r=anchor.getBoundingClientRect();p.style.left=(r.right+8)+"px";p.style.bottom=Math.max(12,window.innerHeight-r.bottom)+"px";if(q==="#profPop")anchor.setAttribute("aria-expanded","true")}
 document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;
   if(t.closest("#railMe")){openPop("#profPop",t.closest("#railMe"));return}
@@ -4629,8 +4671,10 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;
   if(t.closest("[data-pp-mine]")){closeProf();setTimeout(()=>$("#stMine")?.scrollIntoView({block:"start"}),60);return}
   if(t.closest("[data-pp-team]")){closeProf();setTimeout(()=>$("#stTeam,#stInvite,[data-st-sec=team]")?.scrollIntoView({block:"start"}),60);return}
   if(t.closest("[data-pp-close]")){closeProf();return}
-  if(!t.closest("#profPop,#addPop"))closeProf()});
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("#profPop")?.hidden){closeProf();$("#railMe")?.focus()}});
+  if(t.closest("#ppCountry")){openCtry();return}
+  {const ct=t.closest("[data-ct-team]");if(ct){const id=ct.dataset.ctTeam;closeProf();const sel=$("#fTeam");if(sel&&id!==S.team){sel.value=id;sel.dispatchEvent(new Event("change",{bubbles:true}))}return}}
+  if(!t.closest("#profPop,#addPop,#ctryPop"))closeProf()});
+document.addEventListener("keydown",ev=>{if(ev.key!=="Escape")return;if(!$("#ctryPop")?.hidden){$("#ctryPop").hidden=true;$("#ppCountry")?.setAttribute("aria-expanded","false");$("#ppCountry")?.focus();return}if(!$("#profPop")?.hidden){closeProf();$("#railMe")?.focus()}});
 /* C1A (Chris, 4 Nov): Agorapulse-style navigation on a laptop: a slim icon rail of sections, and beside it a side menu listing only that section's pages. Phones keep the bottom bar and the full drawer. */
 function renderRail(act,n){const r=$("#railSecs");if(!r)return;let logo="";try{logo=[...document.querySelectorAll(".side .brand img")].map(i=>i.outerHTML).join("")}catch(e){}
   const btn=(go,ic,l,on,tot,bad)=>`<button type="button" class="ri" data-nav="${go}"${on?' aria-current="page"':""} title="${esc(l)}${tot?` (${tot})`:""}" aria-label="${esc(l)}">${sideSvg(ic,20)}<span class="rl">${esc(l)}</span>${tot?`<span class="rdot${bad?" bad":""}">${tot>99?"99+":tot}</span>`:""}</button>`;
@@ -7250,7 +7294,7 @@ document.addEventListener("click",ev=>{
 });
 document.addEventListener("change",ev=>{if(ev.target.matches?.("[data-cal-country]")){CAL.country=ev.target.value;renderCal()}if(ev.target.matches?.("[data-cal-ig]")){CAL.igKey=ev.target.value;renderCal()}});
 document.addEventListener("click",ev=>{const c=ev.target.closest("[data-cal-copy]");if(c){ev.stopPropagation();copyAsIdea(c);return}if(ev.target.closest("[data-cal-country-back]")){CAL.country="";renderCal()}});
-document.addEventListener("change",ev=>{if(ev.target.id!=="fTeam")return;CAL.data=null;CAL.ahead=null;CAL.country="";ACC.data=null;S.team=ev.target.value;teamPref(S.team);S.openId=null;S.drafts=[];resetDraftUi();renderTeams();PLAN.reqs=[];EG.posts=[];EG.loaded=false;IB.items=[];IB.open=null;IB.thread=[];AN.data=null;AN.rdata=null;AN.ask=null;LS.data=null;TL.links=null;TL.health=null;TL.made=null;if(S.view==="listening")loadListening();else if(S.view==="analytics")loadAnalytics();else if(S.view==="inbox")loadInbox();else if(S.view==="calendar")loadCal();else if(S.view==="plan")loadPlan();else if(S.view==="evergreen")loadEvergreen();else renderAll();refreshPosts()});
+document.addEventListener("change",ev=>{if(ev.target.id!=="fTeam")return;CAL.data=null;CAL.ahead=null;CAL.country="";ACC.data=null;S.team=ev.target.value;teamPref(S.team);ctRecent(S.team);S.openId=null;S.drafts=[];resetDraftUi();renderTeams();PLAN.reqs=[];EG.posts=[];EG.loaded=false;IB.items=[];IB.open=null;IB.thread=[];AN.data=null;AN.rdata=null;AN.ask=null;LS.data=null;TL.links=null;TL.health=null;TL.made=null;if(S.view==="listening")loadListening();else if(S.view==="analytics")loadAnalytics();else if(S.view==="inbox")loadInbox();else if(S.view==="calendar")loadCal();else if(S.view==="plan")loadPlan();else if(S.view==="evergreen")loadEvergreen();else renderAll();refreshPosts()});
 /* ---------- New post (3 Nov): your own idea, in the same composer ----------
    Create › Compose (sidebar), the Compose tile on the queue, or N starts a blank post in Review for the open team
    (engine_create) and opens it in the style C composer, so it gets everything an engine draft gets:
