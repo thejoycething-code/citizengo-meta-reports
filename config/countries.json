@@ -31,7 +31,8 @@
     "pl": { "lang": "pl", "language": "Polish", "gl": "PL", "parl": ["pl", "eu"] },
     "hu": { "lang": "hu", "language": "Hungarian", "gl": "HU", "parl": ["hu", "eu"] },
     "sk": { "lang": "sk", "language": "Slovak", "gl": "SK", "parl": ["sk", "eu"] },
-    "hr": { "lang": "hr", "language": "Croatian", "gl": "HR", "parl": ["hr", "eu"] }
+    "hr": { "lang": "hr", "language": "Croatian", "gl": "HR", "parl": ["hr", "eu"], "news": "bing", "outlets": ".hr" }
   },
+  "news_note": "Croatia has no Google News edition (Chris, 2 Dec 2026: every neighbouring edition tested gave 0 Croatian outlets), so its news comes from Bing News in Croatian, Croatian outlets only.",
   "parl_note": "Parliamentary Monitor (Chris, 2 Dec 2026: 'Remember to also populate from the parliamentary monitor'): the monitor's country codes each team reads, own parliament first, then the EU for member states. Africa has no parliament in the monitor yet."
 }
