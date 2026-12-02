@@ -1,0 +1,18 @@
+{
+  "country": "ZA",
+  "teams": ["africa"],
+  "allies": [
+    {"handle": "doctorsforlifeza", "name": "Doctors For Life International", "group": "pro-life", "match": ["doctors for life"]},
+    {"handle": "freedomofreligionsa", "name": "Freedom of Religion South Africa", "group": "religious-freedom", "match": ["freedom of religion"]},
+    {"handle": "familypolicyinstitute_za", "name": "Family Policy Institute", "group": "family", "match": ["family policy institute"]},
+    {"handle": "sacbc", "name": "Southern African Catholic Bishops' Conference", "group": "faith", "match": ["catholic bishops"]}
+  ],
+  "opponents": [
+    {"handle": "sweat_za", "name": "SWEAT", "group": "gender", "match": ["sweat"]},
+    {"handle": "dignitysa", "name": "DignitySA", "group": "assisted-dying", "match": ["dignity"]},
+    {"handle": "lovelife_za", "name": "loveLife", "group": "sex-education", "match": ["lovelife"]},
+    {"handle": "triangleproject", "name": "Triangle Project", "group": "gender", "match": ["triangle project"]},
+    {"handle": "genderdynamix", "name": "Gender DynamiX", "group": "gender", "match": ["gender dynamix"]},
+    {"handle": "msi_southafrica", "name": "MSI South Africa", "group": "abortion", "match": ["msi"]}
+  ]
+}

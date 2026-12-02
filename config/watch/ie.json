@@ -1,0 +1,33 @@
+{
+  "country": "IE",
+  "teams": ["ie"],
+  "allies": [
+    {"handle": "ionainstitute", "name": "The Iona Institute", "group": "family", "match": ["iona"]},
+    {"handle": "everylifecounts", "name": "Every Life Counts", "group": "pro-life", "match": ["every life counts"]},
+    {"handle": "youthdefence", "name": "Youth Defence", "group": "pro-life", "match": ["youth defence"]},
+    {"handle": "prolifecampaignyouth", "name": "Pro Life Campaign Youth", "group": "pro-life", "match": ["pro life campaign"]},
+    {"handle": "irishcatholicbishops", "name": "Irish Catholic Bishops' Conference", "group": "faith", "match": ["catholic bishops"], "candidates": ["catholicbishopsie"]},
+    {"handle": "theirishcatholic", "name": "The Irish Catholic", "group": "faith", "match": ["irish catholic"]},
+    {"handle": "gripireland", "name": "Gript", "group": "policy", "match": ["gript"], "candidates": ["gript_media"]},
+    {"handle": "mothersandfathersmatter", "name": "Mothers and Fathers Matter", "group": "family", "match": ["mothers and fathers"]},
+    {"handle": "irelandsaysno", "name": "Women's Space Ireland", "group": "gender", "match": ["womens space"]},
+    {"handle": "helplineireland", "name": "Gianna Care", "group": "pro-life", "match": ["gianna"]},
+    {"handle": "humanlifeireland", "name": "Human Life International Ireland", "group": "pro-life", "match": ["human life"]}
+  ],
+  "opponents": [
+    {"handle": "abortionrightscampaign", "name": "Abortion Rights Campaign", "group": "abortion", "match": ["abortion rights campaign"]},
+    {"handle": "togetherforsafety", "name": "Together for Safety", "group": "abortion", "match": ["together for safety"]},
+    {"handle": "nwci_ie", "name": "National Women's Council", "group": "abortion", "match": ["womens council", "women's council"]},
+    {"handle": "ifpa_ie", "name": "Irish Family Planning Association", "group": "abortion", "match": ["family planning"]},
+    {"handle": "belongto", "name": "BeLonG To", "group": "gender", "match": ["belong to"]},
+    {"handle": "teni_ireland", "name": "TENI", "group": "gender", "match": ["teni"]},
+    {"handle": "lgbtireland", "name": "LGBT Ireland", "group": "gender", "match": ["lgbt ireland"]},
+    {"handle": "glen_ireland", "name": "Outhouse", "group": "gender", "match": ["outhouse"]},
+    {"handle": "exitireland", "name": "End of Life Ireland", "group": "assisted-dying", "match": ["end of life"]},
+    {"handle": "atheistireland", "name": "Atheist Ireland", "group": "secularism", "match": ["atheist ireland"]},
+    {"handle": "humanistireland", "name": "Humanist Association of Ireland", "group": "secularism", "match": ["humanist"]},
+    {"handle": "iccl", "name": "Irish Council for Civil Liberties", "group": "gender", "match": ["civil liberties"]},
+    {"handle": "amnestyireland", "name": "Amnesty International Ireland", "group": "abortion", "match": ["amnesty"]},
+    {"handle": "startireland", "name": "START Doctors", "group": "abortion", "match": ["start"]}
+  ]
+}

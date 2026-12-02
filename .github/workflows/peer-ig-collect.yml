@@ -53,8 +53,8 @@ jobs:
     # Stands down while the Mac Mini runs this on schedule (scripts/mini-collect.sh).
     if: github.event_name == 'workflow_dispatch' || (vars.PEER_IG_ENABLED == 'true' && vars.MINI_COLLECTS != 'true')
     runs-on: ubuntu-latest
-    # ~60 calls; anything near this limit means something is looping.
-    timeout-minutes: 15
+    # Every country since 2 Dec 2026: up to ~2,400 accounts at about a second each.
+    timeout-minutes: 90
 
     env:
       META_TOKENS: ${{ secrets.META_TOKENS }}

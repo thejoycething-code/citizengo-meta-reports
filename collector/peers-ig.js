@@ -41,11 +41,13 @@ const MEDIA_FIELDS_PIC = `${MEDIA_FIELDS},media_url`;
 const PREFERRED_VIA = ['citizengo_uk', 'citizengo'];
 
 function args(argv) {
-  const out = { dryRun: false, only: null, posts: 50, list: 'allies' };
+  const out = { dryRun: false, only: null, posts: 50, list: 'allies', countries: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--dry-run') out.dryRun = true;
     else if (argv[i] === '--only') out.only = String(argv[++i] || '').split(',').map(norm).filter(Boolean);
     else if (argv[i] === '--list') out.list = LISTS[argv[i + 1]] ? argv[++i] : (() => { throw new Error(`--list must be one of ${Object.keys(LISTS).join(', ')}`); })();
+    // --countries UK,IE: only those watch countries (the 13:00 run reads the UK only).
+    else if (argv[i] === '--countries') out.countries = String(argv[++i] || '').split(',').map((c) => c.trim().toUpperCase()).filter(Boolean);
     else if (argv[i] === '--posts') out.posts = Math.max(1, Math.min(100, Number(argv[++i]) || 50));
   }
   return out;
@@ -55,8 +57,11 @@ function norm(h) {
   return String(h || '').trim().replace(/^@/, '').toLowerCase();
 }
 
+// One list: a file's rows, or (by side name) the base file plus every
+// config/watch/<country>.json (lib/watchlists.js, Chris 2 Dec 2026).
 function loadList(file = LIST) {
-  const rows = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const side = Object.keys(LISTS).find((k) => LISTS[k] === file);
+  const rows = side ? require('../lib/watchlists').rows(side) : JSON.parse(fs.readFileSync(file, 'utf8'));
   const seen = new Set();
   const out = [];
   for (const r of rows) {
@@ -217,7 +222,7 @@ async function run({ get, upsert, purge = null, list, opts, via, now = new Date(
       }
       if (!hit) {
         if (r.status === 'rate_limited') { log('  stopping: rate limited; the rest wait for next run'); break; }
-        log(`  ${peer0.label || peer0.username}: no matching account among ${spellings.map((h) => '@' + h).join(', ')} (skipped)`);
+        log(`  ${peer0.label || peer0.username}: no matching account among ${spellings.map((h) => '@' + h).join(', ')} (skipped${r.status === 'ok' ? `; last answered as "${String((r.profile && r.profile.name) || '').slice(0, 60)}"` : `; ${r.status}`})`);
         continue;
       }
       peer = { ...peer0, username: hit };
@@ -237,7 +242,7 @@ async function run({ get, upsert, purge = null, list, opts, via, now = new Date(
     }
     counts.posts += r.media.length;
     const top = r.media.reduce((a, m) => ((m.like_count || 0) + (m.comments_count || 0) > (a ? (a.like_count || 0) + (a.comments_count || 0) : -1) ? m : a), null);
-    log(`  @${peer.username}: ${r.profile.followers_count ?? '?'} followers, ${r.media.length} posts`
+    log(`  @${peer.username}${peer0.match ? ` ("${String(r.profile.name || '').slice(0, 60)}", ${peer.country || '?'})` : ''}: ${r.profile.followers_count ?? '?'} followers, ${r.media.length} posts`
       + (top && !opts.quiet ? `; top ${(top.like_count || 0) + (top.comments_count || 0)} (${top.permalink})` : ''));
     if (opts.dryRun) continue;
     await upsert('peer_ig_accounts', [account], 'username');
@@ -271,6 +276,7 @@ async function main() {
   const { client, via } = await connect(tokens);
   let list = loadList(LISTS[opts.list]);
   if (opts.only) list = list.filter((p) => opts.only.includes(p.username));
+  if (opts.countries) list = list.filter((p) => opts.countries.includes(String(p.country || '').toUpperCase()));
   const pg = opts.dryRun ? {} : makePg();
   const counts = await run({ get: client.get, upsert: pg.upsert, purge: pg.purge, list, opts, via });
   // Every account failing means something is wrong with the token or route, not the peers.

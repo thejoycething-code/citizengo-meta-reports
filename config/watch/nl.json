@@ -1,0 +1,28 @@
+{
+  "country": "NL",
+  "teams": ["nl"],
+  "allies": [
+    {"handle": "schreeuwomleven", "name": "Schreeuw om Leven", "group": "pro-life", "match": ["schreeuw om leven"]},
+    {"handle": "stichtingvbo", "name": "Stichting Vrouw en Bescherming", "group": "pro-life", "match": ["vbok", "vrouw en bescherming"], "candidates": ["vbok_nl"]},
+    {"handle": "nprlnl", "name": "Nederlandse Patiëntenvereniging (NPV)", "group": "end-of-life", "match": ["npv", "patientenvereniging"], "candidates": ["npvzorg"]},
+    {"handle": "cultuurvanhetleven", "name": "Cultuur van het Leven", "group": "pro-life", "match": ["cultuur van het leven"]},
+    {"handle": "mars_voor_het_leven", "name": "Mars voor het Leven NL", "group": "pro-life", "match": ["mars voor het leven"]},
+    {"handle": "siriz_nl", "name": "Siriz", "group": "pro-life", "match": ["siriz"]},
+    {"handle": "kerkinnood", "name": "Kerk in Nood", "group": "persecution", "match": ["kerk in nood"]},
+    {"handle": "opendoorsnl", "name": "Open Doors Nederland", "group": "persecution", "match": ["open doors"]},
+    {"handle": "rkkerk", "name": "Rooms-Katholieke Kerk Nederland", "group": "faith", "match": ["katholiek"]},
+    {"handle": "katholiekleven", "name": "Katholiek Leven", "group": "faith", "match": ["katholiek leven"]}
+  ],
+  "opponents": [
+    {"handle": "rutgers_nl", "name": "Rutgers", "group": "sex-education", "match": ["rutgers"]},
+    {"handle": "nvve", "name": "NVVE (Nederlandse Vereniging voor een Vrijwillig Levenseinde)", "group": "assisted-dying", "match": ["nvve"]},
+    {"handle": "cocnederland", "name": "COC Nederland", "group": "gender", "match": ["coc"]},
+    {"handle": "transgendernetwerk", "name": "Transgender Netwerk Nederland", "group": "gender", "match": ["transgender netwerk"]},
+    {"handle": "humanistischverbond", "name": "Humanistisch Verbond", "group": "secularism", "match": ["humanistisch verbond"]},
+    {"handle": "fiom", "name": "Fiom", "group": "abortion", "match": ["fiom"]},
+    {"handle": "abortuskliniek", "name": "Beahuis & Bloemenhove Kliniek", "group": "abortion", "match": ["bloemenhove", "beahuis"]},
+    {"handle": "womenonwaves_nl", "name": "Women on Waves NL", "group": "abortion", "match": ["women on waves"]},
+    {"handle": "coalitie_waardig_sterven", "name": "Coöperatie Laatste Wil", "group": "assisted-dying", "match": ["laatste wil"]},
+    {"handle": "amnesty_nl", "name": "Amnesty Nederland", "group": "abortion", "match": ["amnesty"]}
+  ]
+}

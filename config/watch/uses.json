@@ -1,0 +1,16 @@
+{
+  "country": "USES",
+  "teams": ["uses"],
+  "allies": [
+    {"handle": "40diasporlavida", "name": "40 Días por la Vida", "group": "pro-life", "match": ["40 dias"]},
+    {"handle": "liveactionespanol", "name": "Live Action en Español", "group": "pro-life", "match": ["live action"]},
+    {"handle": "latinosforlife", "name": "Latinos for Life", "group": "pro-life", "match": ["latinos for life"]},
+    {"handle": "ewtnespanol", "name": "EWTN Español", "group": "faith", "match": ["ewtn"]},
+    {"handle": "aciprensa", "name": "ACI Prensa", "group": "faith", "match": ["aci prensa"]},
+    {"handle": "nhclc", "name": "National Hispanic Christian Leadership Conference", "group": "faith", "match": ["nhclc", "hispanic christian"]}
+  ],
+  "opponents": [
+    {"handle": "latinoinstitute", "name": "National Latina Institute for Reproductive Justice", "group": "abortion", "match": ["latina institute"], "candidates": ["latinainstitute"]},
+    {"handle": "plannedparenthoodespanol", "name": "Planned Parenthood en Español", "group": "abortion", "match": ["planned parenthood"]}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "country": "AT",
+  "teams": ["at"],
+  "allies": [
+    {"handle": "jugendfuerdaslebenat", "name": "Jugend für das Leben Österreich", "group": "pro-life", "match": ["jugend fur das leben"]},
+    {"handle": "aktion_leben", "name": "aktion leben österreich", "group": "pro-life", "match": ["aktion leben"]},
+    {"handle": "marschfuersleben", "name": "Marsch fürs Leben Österreich", "group": "pro-life", "match": ["marsch furs leben", "marsch fuers leben"]},
+    {"handle": "imabe_institut", "name": "IMABE", "group": "end-of-life", "match": ["imabe"]},
+    {"handle": "hli_oesterreich", "name": "HLI Österreich", "group": "pro-life", "match": ["hli", "human life"]},
+    {"handle": "familienbund", "name": "Katholischer Familienverband", "group": "family", "match": ["familienverband"]},
+    {"handle": "kathpress", "name": "Kathpress", "group": "faith", "match": ["kathpress"]},
+    {"handle": "kirche_in_not_at", "name": "Kirche in Not Österreich", "group": "persecution", "match": ["kirche in not"]}
+  ],
+  "opponents": [
+    {"handle": "oegf", "name": "Österreichische Gesellschaft für Familienplanung", "group": "abortion", "match": ["familienplanung"]},
+    {"handle": "gynmed", "name": "Gynmed Ambulatorium", "group": "abortion", "match": ["gynmed"]},
+    {"handle": "hosi_wien", "name": "HOSI Wien", "group": "gender", "match": ["hosi"]},
+    {"handle": "transx_at", "name": "TransX", "group": "gender", "match": ["transx"]},
+    {"handle": "oegfhs", "name": "ÖGHL (Gesellschaft für ein humanes Lebensende)", "group": "assisted-dying", "match": ["humanes lebensende"]},
+    {"handle": "freidenkerbund", "name": "Freidenkerbund Österreich", "group": "secularism", "match": ["freidenker"]},
+    {"handle": "amnesty_at", "name": "Amnesty Österreich", "group": "abortion", "match": ["amnesty"]}
+  ]
+}

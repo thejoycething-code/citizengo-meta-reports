@@ -1,0 +1,36 @@
+{
+  "country": "PL",
+  "teams": ["pl"],
+  "allies": [
+    {"handle": "ordoiuris_pl", "name": "Ordo Iuris", "group": "policy", "match": ["ordo iuris"]},
+    {"handle": "fundacjaprolife", "name": "Fundacja Pro – Prawo do Życia", "group": "pro-life", "match": ["prawo do zycia"], "candidates": ["fundacjapro"]},
+    {"handle": "centrumzycia", "name": "Centrum Życia i Rodziny", "group": "pro-life", "match": ["zycia i rodziny"], "candidates": ["centrumzyciairodziny"]},
+    {"handle": "marszdlazycia", "name": "Marsz dla Życia i Rodziny", "group": "pro-life", "match": ["marsz dla zycia"]},
+    {"handle": "federacjaobronyzycia", "name": "Polska Federacja Ruchów Obrony Życia", "group": "pro-life", "match": ["obrony zycia"]},
+    {"handle": "fundacjamamaitata", "name": "Fundacja Mama i Tata", "group": "family", "match": ["mama i tata"]},
+    {"handle": "stowarzyszenieskarga", "name": "Stowarzyszenie Ks. Piotra Skargi", "group": "family", "match": ["skargi"]},
+    {"handle": "fundacjaglosdlazycia", "name": "Fundacja Życie i Rodzina", "group": "pro-life", "match": ["zycie i rodzina"], "candidates": ["zycieirodzina"]},
+    {"handle": "pomockosciolowi", "name": "Pomoc Kościołowi w Potrzebie", "group": "persecution", "match": ["pomoc kosciolowi w potrzebie", "kosciol w potrzebie"], "candidates": ["pkwp_pl"]},
+    {"handle": "episkopat_pl", "name": "Episkopat (Konferencja Episkopatu Polski)", "group": "faith", "match": ["episkopat"]},
+    {"handle": "radiomaryja", "name": "Radio Maryja", "group": "faith", "match": ["radio maryja"]},
+    {"handle": "tvtrwam", "name": "TV Trwam", "group": "faith", "match": ["trwam"]},
+    {"handle": "aleteia_pl", "name": "Aleteia Polska", "group": "faith", "match": ["aleteia"]},
+    {"handle": "deon_pl", "name": "Deon.pl", "group": "faith", "match": ["deon"]},
+    {"handle": "gosc_niedzielny", "name": "Gość Niedzielny", "group": "faith", "match": ["gosc niedzielny"]},
+    {"handle": "pch24", "name": "PCh24", "group": "policy", "match": ["pch24"]},
+    {"handle": "dzieckouswiat", "name": "Związek Dużych Rodzin Trzy Plus", "group": "family", "match": ["trzy plus"], "candidates": ["3plus_zdr"]}
+  ],
+  "opponents": [
+    {"handle": "aborcyjnydreamteam", "name": "Aborcyjny Dream Team", "group": "abortion", "match": ["aborcyjny dream team"]},
+    {"handle": "aborcjabezgranic", "name": "Aborcja Bez Granic", "group": "abortion", "match": ["aborcja bez granic"]},
+    {"handle": "federa_pl", "name": "FEDERA", "group": "abortion", "match": ["federa"]},
+    {"handle": "strajkkobiet", "name": "Ogólnopolski Strajk Kobiet", "group": "abortion", "match": ["strajk kobiet"]},
+    {"handle": "kampaniaprzeciwhomofobii", "name": "Kampania Przeciw Homofobii", "group": "gender", "match": ["homofobii"], "candidates": ["kph_pl"]},
+    {"handle": "lambdawarszawa", "name": "Lambda Warszawa", "group": "gender", "match": ["lambda"]},
+    {"handle": "milosc_nie_wyklucza", "name": "Miłość Nie Wyklucza", "group": "gender", "match": ["milosc nie wyklucza"]},
+    {"handle": "trans_fuzja", "name": "Trans-Fuzja", "group": "gender", "match": ["trans-fuzja", "trans fuzja"]},
+    {"handle": "stowarzyszenieponton", "name": "Grupa Ponton", "group": "sex-education", "match": ["ponton"]},
+    {"handle": "amnesty_pl", "name": "Amnesty International Polska", "group": "abortion", "match": ["amnesty"]},
+    {"handle": "ateisci_pl", "name": "Fundacja Wolność od Religii", "group": "secularism", "match": ["wolnosc od religii"]}
+  ]
+}

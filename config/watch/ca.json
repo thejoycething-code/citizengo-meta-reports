@@ -1,0 +1,39 @@
+{
+  "country": "CA",
+  "teams": ["ca", "qc"],
+  "allies": [
+    {"handle": "campaignlifecoalition", "name": "Campaign Life Coalition", "group": "pro-life", "match": ["campaign life"]},
+    {"handle": "weneedalaw", "name": "We Need a Law", "group": "pro-life", "match": ["we need a law"]},
+    {"handle": "prolifebc", "name": "Pro-Life Society of BC", "group": "pro-life", "match": ["pro-life society"]},
+    {"handle": "cchrcanada", "name": "Canadian Centre for Bio-Ethical Reform", "group": "pro-life", "match": ["bio-ethical reform"], "candidates": ["unmaskingchoice"]},
+    {"handle": "ehonline", "name": "Euthanasia Prevention Coalition", "group": "end-of-life", "match": ["euthanasia prevention"], "candidates": ["epcnews"]},
+    {"handle": "evangelicalfellowshipcanada", "name": "Evangelical Fellowship of Canada", "group": "faith", "match": ["evangelical fellowship"]},
+    {"handle": "cccb_cecc", "name": "Canadian Conference of Catholic Bishops", "group": "faith", "match": ["catholic bishops"], "candidates": ["cccb"]},
+    {"handle": "voicesforlife_ca", "name": "Toronto Right to Life", "group": "pro-life", "match": ["right to life"], "candidates": ["torontorighttolife"]},
+    {"handle": "lifecanada", "name": "LifeCanada", "group": "pro-life", "match": ["lifecanada"]},
+    {"handle": "nationalcampuslife", "name": "National Campus Life Network", "group": "pro-life", "match": ["campus life"], "candidates": ["ncln"]},
+    {"handle": "prolifeontario", "name": "Alliance for Life Ontario", "group": "pro-life", "match": ["alliance for life"]},
+    {"handle": "lifesitenews_ca", "name": "REAL Women of Canada", "group": "family", "match": ["real women"]},
+    {"handle": "jccf", "name": "Justice Centre for Constitutional Freedoms", "group": "religious-freedom", "match": ["justice centre"]},
+    {"handle": "canadianfamilyaction", "name": "Canada Family Action", "group": "family", "match": ["family action"]},
+    {"handle": "prolifealberta", "name": "Wilberforce Project", "group": "pro-life", "match": ["wilberforce"]},
+    {"handle": "parentsasfirstteachers", "name": "Parents As First Educators", "group": "family", "match": ["first educators"], "candidates": ["pafe"]},
+    {"handle": "catholicrecordca", "name": "The Catholic Register", "group": "faith", "match": ["catholic register"]},
+    {"handle": "salttvcanada", "name": "Salt + Light Media", "group": "faith", "match": ["salt"]}
+  ],
+  "opponents": [
+    {"handle": "actioncanadashr", "name": "Action Canada for Sexual Health and Rights", "group": "abortion", "match": ["action canada"]},
+    {"handle": "arcc_canada", "name": "Abortion Rights Coalition of Canada", "group": "abortion", "match": ["abortion rights coalition"]},
+    {"handle": "nafcanada", "name": "National Abortion Federation Canada", "group": "abortion", "match": ["abortion federation"]},
+    {"handle": "egalecanada", "name": "Egale Canada", "group": "gender", "match": ["egale"]},
+    {"handle": "dyingwithdignitycanada", "name": "Dying With Dignity Canada", "group": "assisted-dying", "match": ["dying with dignity"]},
+    {"handle": "humanistcanada", "name": "Humanist Canada", "group": "secularism", "match": ["humanist canada"]},
+    {"handle": "centerforinquirycanada", "name": "Centre for Inquiry Canada", "group": "secularism", "match": ["centre for inquiry"]},
+    {"handle": "canadianwomensfoundation", "name": "Canadian Women's Foundation", "group": "abortion", "match": ["womens foundation"]},
+    {"handle": "leafcanada", "name": "LEAF", "group": "gender", "match": ["leaf"]},
+    {"handle": "ccla_aclc", "name": "Canadian Civil Liberties Association", "group": "gender", "match": ["civil liberties"]},
+    {"handle": "plannedparenthoodto", "name": "Planned Parenthood Toronto", "group": "abortion", "match": ["planned parenthood"]},
+    {"handle": "optionsforsexualhealth", "name": "Options for Sexual Health", "group": "sex-education", "match": ["options for sexual health"]},
+    {"handle": "pflagcanada", "name": "PFLAG Canada", "group": "gender", "match": ["pflag"]}
+  ]
+}

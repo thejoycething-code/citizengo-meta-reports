@@ -1,0 +1,25 @@
+{
+  "country": "BE",
+  "teams": ["be"],
+  "allies": [
+    {"handle": "prolifebelgium", "name": "Pro Life Belgium", "group": "pro-life", "match": ["pro life"]},
+    {"handle": "marsvoorhetleven", "name": "Mars voor het Leven", "group": "pro-life", "match": ["mars voor het leven", "mars voor het leven"]},
+    {"handle": "yes2life", "name": "Yes2Life", "group": "pro-life", "match": ["yes2life"]},
+    {"handle": "cathobel", "name": "Cathobel", "group": "faith", "match": ["cathobel"]},
+    {"handle": "kerknet", "name": "Kerknet", "group": "faith", "match": ["kerknet"]},
+    {"handle": "ieb_eib", "name": "Institut Européen de Bioéthique", "group": "end-of-life", "match": ["bioethique", "bioethics"], "candidates": ["ieb.eib"]},
+    {"handle": "gezinsbond", "name": "Gezinsbond", "group": "family", "match": ["gezinsbond"]}
+  ],
+  "opponents": [
+    {"handle": "luna_vzw", "name": "LUNA vzw (abortuscentra)", "group": "abortion", "match": ["luna"]},
+    {"handle": "sensoa", "name": "Sensoa", "group": "sex-education", "match": ["sensoa"]},
+    {"handle": "recht_op_waardig_sterven", "name": "Recht op Waardig Sterven (RWS)", "group": "assisted-dying", "match": ["waardig sterven"]},
+    {"handle": "admd_be", "name": "ADMD Belgique", "group": "assisted-dying", "match": ["admd"]},
+    {"handle": "cavaria", "name": "çavaria", "group": "gender", "match": ["cavaria"]},
+    {"handle": "demens_nu", "name": "deMens.nu", "group": "secularism", "match": ["demens"]},
+    {"handle": "centredactionlaique", "name": "Centre d'Action Laïque", "group": "secularism", "match": ["action laique"]},
+    {"handle": "planningfamilial_be", "name": "Fédération Laïque de Centres de Planning Familial", "group": "abortion", "match": ["planning familial"]},
+    {"handle": "genres_pluriels", "name": "Genres Pluriels", "group": "gender", "match": ["genres pluriels"]},
+    {"handle": "amnestyvlaanderen", "name": "Amnesty International Vlaanderen", "group": "abortion", "match": ["amnesty"]}
+  ]
+}

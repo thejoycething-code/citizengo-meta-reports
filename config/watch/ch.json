@@ -1,0 +1,24 @@
+{
+  "country": "CH",
+  "teams": ["ch"],
+  "allies": [
+    {"handle": "marschfuersleben_ch", "name": "Marsch fürs Läbe", "group": "pro-life", "match": ["marsch furs labe", "marsch fuers laebe"]},
+    {"handle": "jugendfuerdasleben_ch", "name": "Jugend für das Leben Schweiz", "group": "pro-life", "match": ["jugend fur das leben"]},
+    {"handle": "hilfefuermutterundkind", "name": "Schweizerische Hilfe für Mutter und Kind (SHMK)", "group": "pro-life", "match": ["mutter und kind"]},
+    {"handle": "zukunftch", "name": "Zukunft CH", "group": "family", "match": ["zukunft"]},
+    {"handle": "ja_zum_leben", "name": "Ja zum Leben", "group": "pro-life", "match": ["ja zum leben"]},
+    {"handle": "kath_ch", "name": "kath.ch", "group": "faith", "match": ["kath.ch", "kath ch"]},
+    {"handle": "evp_ch", "name": "Evangelische Allianz Schweiz", "group": "faith", "match": ["evangelische allianz"]},
+    {"handle": "kirche_in_not_ch", "name": "Kirche in Not Schweiz", "group": "persecution", "match": ["kirche in not"]}
+  ],
+  "opponents": [
+    {"handle": "dignitas", "name": "Dignitas", "group": "assisted-dying", "match": ["dignitas"]},
+    {"handle": "exit_ch", "name": "EXIT Schweiz", "group": "assisted-dying", "match": ["exit"]},
+    {"handle": "lifecircle_ch", "name": "Pegasos Swiss Association", "group": "assisted-dying", "match": ["pegasos"]},
+    {"handle": "sexuelle_gesundheit_ch", "name": "Sexuelle Gesundheit Schweiz", "group": "sex-education", "match": ["sexuelle gesundheit"]},
+    {"handle": "pinkcross_ch", "name": "Pink Cross", "group": "gender", "match": ["pink cross"]},
+    {"handle": "tgns_ch", "name": "Transgender Network Switzerland", "group": "gender", "match": ["transgender network"]},
+    {"handle": "freidenker_ch", "name": "Freidenker-Vereinigung der Schweiz", "group": "secularism", "match": ["freidenker"]},
+    {"handle": "amnesty_ch", "name": "Amnesty Schweiz", "group": "abortion", "match": ["amnesty"]}
+  ]
+}

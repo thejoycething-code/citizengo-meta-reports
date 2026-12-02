@@ -1,0 +1,37 @@
+{
+  "country": "DE",
+  "teams": ["de"],
+  "allies": [
+    {"handle": "bundesverbandlebensrecht", "name": "Bundesverband Lebensrecht", "group": "pro-life", "match": ["lebensrecht"]},
+    {"handle": "marschfuerdaslebende", "name": "Marsch für das Leben", "group": "pro-life", "match": ["marsch fur das leben", "marsch fuer das leben"], "candidates": ["marschfuerdasleben"]},
+    {"handle": "alfa_ev", "name": "ALfA e.V. (Aktion Lebensrecht für Alle)", "group": "pro-life", "match": ["alfa", "lebensrecht fur alle"]},
+    {"handle": "cdl_ev", "name": "Christdemokraten für das Leben", "group": "pro-life", "match": ["christdemokraten fur das leben"]},
+    {"handle": "jugendfuerdasleben", "name": "Jugend für das Leben", "group": "pro-life", "match": ["jugend fur das leben"]},
+    {"handle": "1000plus_profemina", "name": "Pro Femina / 1000plus", "group": "pro-life", "match": ["profemina", "pro femina", "1000plus"], "candidates": ["profemina_ev"]},
+    {"handle": "demofueralle", "name": "DemoFürAlle", "group": "family", "match": ["demo fur alle", "demofueralle"]},
+    {"handle": "ijplus", "name": "IDAF (Institut für Demographie, Allgemeinwohl und Familie)", "group": "family", "match": ["idaf"]},
+    {"handle": "aerzte_fuer_das_leben", "name": "Ärzte für das Leben", "group": "pro-life", "match": ["arzte fur das leben", "aerzte fur das leben"]},
+    {"handle": "kirche_in_not", "name": "Kirche in Not", "group": "persecution", "match": ["kirche in not"], "candidates": ["kircheinnot_de"]},
+    {"handle": "opendoors_de", "name": "Open Doors Deutschland", "group": "persecution", "match": ["open doors"]},
+    {"handle": "idea_de", "name": "IDEA", "group": "faith", "match": ["idea"]},
+    {"handle": "ewtn_de", "name": "EWTN Deutschland", "group": "faith", "match": ["ewtn"]},
+    {"handle": "die_tagespost", "name": "Die Tagespost", "group": "faith", "match": ["tagespost"]},
+    {"handle": "katholisch_de", "name": "katholisch.de", "group": "faith", "match": ["katholisch"]},
+    {"handle": "dbk_de", "name": "Deutsche Bischofskonferenz", "group": "faith", "match": ["bischofskonferenz"]},
+    {"handle": "hoffnungsfunken", "name": "KALEB e.V.", "group": "pro-life", "match": ["kaleb"]}
+  ],
+  "opponents": [
+    {"handle": "profamilia_bv", "name": "pro familia", "group": "abortion", "match": ["pro familia"]},
+    {"handle": "doctorsforchoice_de", "name": "Doctors for Choice Germany", "group": "abortion", "match": ["doctors for choice"]},
+    {"handle": "buendnis_sexuelle_selbstbestimmung", "name": "Bündnis für sexuelle Selbstbestimmung", "group": "abortion", "match": ["sexuelle selbstbestimmung"]},
+    {"handle": "dghs_ev", "name": "DGHS (Deutsche Gesellschaft für Humanes Sterben)", "group": "assisted-dying", "match": ["dghs", "humanes sterben"]},
+    {"handle": "sterbehilfe_deutschland", "name": "Sterbehilfe Deutschland", "group": "assisted-dying", "match": ["sterbehilfe"]},
+    {"handle": "lsvd", "name": "LSVD+", "group": "gender", "match": ["lsvd"]},
+    {"handle": "dgti_ev", "name": "dgti", "group": "gender", "match": ["dgti"]},
+    {"handle": "bundesverband_trans", "name": "Bundesverband Trans*", "group": "gender", "match": ["bundesverband trans"]},
+    {"handle": "giordano_bruno_stiftung", "name": "Giordano-Bruno-Stiftung", "group": "secularism", "match": ["giordano"]},
+    {"handle": "humanistischerverband", "name": "Humanistischer Verband Deutschlands", "group": "secularism", "match": ["humanistischer verband"]},
+    {"handle": "amnesty_de", "name": "Amnesty Deutschland", "group": "abortion", "match": ["amnesty"]},
+    {"handle": "weg_mit_218", "name": "Bündnis Weg mit §218", "group": "abortion", "match": ["218"]}
+  ]
+}

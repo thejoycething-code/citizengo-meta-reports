@@ -1,0 +1,37 @@
+{
+  "country": "AU",
+  "teams": ["au"],
+  "allies": [
+    {"handle": "fapaustralia", "name": "Family Voice Australia", "group": "family", "match": ["familyvoice", "family voice"]},
+    {"handle": "australianfamilyassociation", "name": "Australian Family Association", "group": "family", "match": ["australian family association"]},
+    {"handle": "righttolifensw", "name": "Right to Life NSW", "group": "pro-life", "match": ["right to life nsw"]},
+    {"handle": "prolifevictoria", "name": "Pro-Life Victoria", "group": "pro-life", "match": ["pro-life victoria"]},
+    {"handle": "emilysvoice", "name": "Emily's Voice", "group": "pro-life", "match": ["emily's voice", "emilys voice"]},
+    {"handle": "cherishlifesa", "name": "Cherish Life SA", "group": "pro-life", "match": ["cherish life"]},
+    {"handle": "humanlifeaustralia", "name": "Human Life International Australia", "group": "pro-life", "match": ["human life"]},
+    {"handle": "catholicbishopsaus", "name": "Australian Catholic Bishops Conference", "group": "faith", "match": ["catholic bishops"]},
+    {"handle": "binarylabs", "name": "Binary Australia", "group": "gender", "match": ["binary"]},
+    {"handle": "caninstitute", "name": "Institute for Civil Society", "group": "religious-freedom", "match": ["civil society"]},
+    {"handle": "freedomforfaith", "name": "Freedom for Faith", "group": "religious-freedom", "match": ["freedom for faith"]},
+    {"handle": "caamaustralia", "name": "Coalition for Marriage Australia", "group": "family", "match": ["coalition for marriage"]},
+    {"handle": "hopeaustralia", "name": "HOPE: Preventing Euthanasia & Assisted Suicide", "group": "end-of-life", "match": ["preventing euthanasia"]},
+    {"handle": "eternitynews", "name": "Eternity News", "group": "faith", "match": ["eternity"]},
+    {"handle": "canberradeclaration", "name": "Canberra Declaration", "group": "faith", "match": ["canberra declaration"]},
+    {"handle": "ozprolife", "name": "Australian Pro-Life Ministries", "group": "pro-life", "match": ["pro-life"]}
+  ],
+  "opponents": [
+    {"handle": "msiaustralia", "name": "MSI Australia", "group": "abortion", "match": ["msi"]},
+    {"handle": "childrenbychoice", "name": "Children by Choice", "group": "abortion", "match": ["children by choice"]},
+    {"handle": "reproductivechoiceaus", "name": "Reproductive Choice Australia", "group": "abortion", "match": ["reproductive choice"]},
+    {"handle": "fpnswnow", "name": "Family Planning Australia", "group": "sex-education", "match": ["family planning"]},
+    {"handle": "gofundequality", "name": "Equality Australia", "group": "gender", "match": ["equality australia"], "candidates": ["equalityaustralia"]},
+    {"handle": "transcendaus", "name": "Transcend Australia", "group": "gender", "match": ["transcend"]},
+    {"handle": "minus18", "name": "Minus18", "group": "gender", "match": ["minus18"]},
+    {"handle": "dwdvic", "name": "Go Gentle Australia", "group": "assisted-dying", "match": ["go gentle"], "candidates": ["gogentleaustralia"]},
+    {"handle": "dyingwithdignitynsw", "name": "Dying with Dignity NSW", "group": "assisted-dying", "match": ["dying with dignity"]},
+    {"handle": "rationalistsociety", "name": "Rationalist Society of Australia", "group": "secularism", "match": ["rationalist"]},
+    {"handle": "humanistsvictoria", "name": "Humanists Australia", "group": "secularism", "match": ["humanists"]},
+    {"handle": "transgendervic", "name": "Transgender Victoria", "group": "gender", "match": ["transgender victoria"]},
+    {"handle": "acon_nsw", "name": "ACON", "group": "gender", "match": ["acon"]}
+  ]
+}
