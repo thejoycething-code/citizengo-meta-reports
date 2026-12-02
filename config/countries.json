@@ -1,8 +1,8 @@
 {
   "why": "Every country gets suggested posts (Chris, 1 Dec 2026). The morning run drafts for these teams after UK and Scotland, in each team's language, and reads this list through engine_sources (team uk), so the runbook on the Air needs no change.",
   "volume": {
-    "note": "Per country per day, a lighter start than UK's 3-12 so the morning run in Chris's own Claude still finishes. 0 is fine when nothing passes the house rules.",
-    "mon": 3, "weekday": 2, "weekend": 1
+    "note": "Chris, 2 Dec 2026: per country per day, up to 6-9 posts when there's that much good material, otherwise around 3-4. drafts_today is the most (9 on weekdays, 6 at weekends); aim is the usual 3-4. 0 is fine when nothing passes the house rules.",
+    "mon": 9, "weekday": 9, "weekend": 6, "aim": [3, 4]
   },
   "news_approved": true,
   "news_approved_by": "Chris, 1 Dec 2026 (decision card in the thread \"Draft suggested posts for every country\")",

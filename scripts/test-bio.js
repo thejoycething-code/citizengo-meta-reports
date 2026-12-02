@@ -339,6 +339,19 @@ const linksDone = (async () => {
   T.trackLink = orig;
   const gone = await run('/api/bio?slug=uk&go=old', s);
   eq('endpoint: an ended button sends people back to the page', [gone.status, gone.headers.location], [302, '/links/uk']);
+  {
+    // Every country [2 Dec 2026]: Polish petitions count, the page speaks Polish, new pages made by the refresh.
+    eq('country petition links kept', [B.cleanPetitionUrl('https://citizengo.org/pl/ot/20059-x?utm_source=fb'), B.cleanPetitionUrl('https://www.citizengo.org/vls-be/ot/19919-y'), B.cleanPetitionUrl('https://citizengo.org/es-lat/19965')], ['https://citizengo.org/pl/ot/20059', 'https://citizengo.org/vls-be/ot/19919', null]);
+    const plPage = B.pageHtml({ bio: { slug: 'pl', title: 'CitizenGO Polska', settings: { totals: true } }, items: [{ id: 'p1', petition_id: '1', title: 'Jedna', section: 'Act now' }, { id: 'p2', petition_id: '2', title: 'Druga', section: 'Act now' }], hero: { id: 'p1', petition_id: '1', title: 'Jedna' }, status: { 1: { total: 1200 }, 2: { total: 50 } }, today: '2026-12-02', lang: 'pl' });
+    eq('page in the team\'s language', [plPage.includes('lang="pl"'), plPage.includes('Podpisz teraz'), plPage.includes('Działaj teraz'), plPage.includes('podpisów'), plPage.includes('Sign now')], [true, true, true, true, false]);
+    eq('language from the countries config', [B.langOf('pl'), B.langOf('uk'), B.langOf('qc')], ['pl', 'en', 'fr']);
+    eq('new pages: every team but Scotland and test', [B.newPage({ id: 'pl', name: 'Polska' }).title, B.newPage({ id: 'global', name: 'CitizenGO (global)' }).title, B.newPage({ id: 'es', name: 'España (HazteOir)' }).title, B.newPage({ id: 'scotland' }), B.newPage({ id: 'test' })], ['CitizenGO Polska', 'CitizenGO', 'CitizenGO España', null, null]);
+    const R = require('../lib/bio-refresh');
+    const saved = [];
+    const st = { engineTeams: async () => [{ id: 'uk', accounts: [{}] }, { id: 'pl', name: 'Polska', accounts: [{ platform: 'x', handle: 'CitizenGO_PL' }] }, { id: 'scotland', accounts: [{}] }, { id: 'hu', name: 'Magyarország', accounts: [] }], engineBios: async () => [{ team_id: 'uk', slug: 'uk' }], engineBio: async () => null, engineSaveBio: async (r) => { saved.push(r.team_id); return r; } };
+    const sum = await R.refresh(st, { budgetMs: 1000 });
+    eq('refresh makes the missing pages (teams with accounts only)', [saved, sum.new_pages], [['pl'], ['pl']]);
+  }
   Date.now = realNow;
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
