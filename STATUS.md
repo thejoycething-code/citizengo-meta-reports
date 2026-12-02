@@ -1,41 +1,41 @@
 # Pipeline status
 
-_Checked 2026-11-15 14:27 UTC. Written automatically; do not edit._
+_Checked 2026-12-02 03:50 UTC. Written automatically; do not edit._
 
 - Pages collected: **36**
-- Posts: **5120**
-- Metric rows: **44835**
-- Most recent collection: **2026-11-15** (0 days ago)
-- Baseline: median **1,512 views**, 16 shares
+- Posts: **5702**
+- Metric rows: **52528**
+- Most recent collection: **2026-12-01** (1 day ago)
+- Baseline: median **1,375 views**, 14 shares
 
 | Page | Posts | With metrics | Total views |
 | --- | --- | --- | --- |
-| HazteOir.org | 1,317 | 1,317 | 92,837,091 |
-| CitizenGO | 284 | 282 | 12,965,706 |
-| CitizenGO Magyarország | 427 | 426 | 8,418,665 |
-| CitizenGO Latam | 144 | 143 | 8,314,954 |
-| Citizen GO UK | 225 | 218 | 4,735,100 |
-| CitizenGO Italia | 411 | 409 | 3,436,407 |
-| CitizenGO Argentina | 99 | 99 | 3,188,210 |
-| Citizen GO Australia | 230 | 228 | 2,758,401 |
-| Derecho a Vivir | 54 | 54 | 1,737,854 |
-| CitizenGO Slovensko | 181 | 180 | 1,703,964 |
-| CitizenGO Canada | 131 | 124 | 1,580,132 |
-| CitizenGO Hrvatska | 98 | 98 | 1,261,618 |
-| CitizenGO France | 213 | 209 | 908,293 |
-| CitizenGO USA | 273 | 262 | 748,669 |
-| Citizen GO Ireland | 209 | 206 | 378,489 |
-| Citizen GO Schweiz | 32 | 32 | 294,032 |
-| Citizengo Brasil | 292 | 292 | 128,105 |
-| CitizenGO Nederlands | 83 | 83 | 119,881 |
-| CitizenGO Deutsch | 41 | 41 | 66,211 |
+| HazteOir.org | 1,439 | 1,439 | 97,226,510 |
+| CitizenGO | 314 | 311 | 14,516,950 |
+| CitizenGO Magyarország | 461 | 459 | 8,561,432 |
+| CitizenGO Latam | 153 | 152 | 8,318,679 |
+| Citizen GO UK | 242 | 234 | 8,122,851 |
+| CitizenGO Italia | 450 | 448 | 3,586,286 |
+| CitizenGO Argentina | 108 | 108 | 3,569,843 |
+| Citizen GO Australia | 281 | 279 | 2,823,679 |
+| CitizenGO Slovensko | 226 | 225 | 2,129,619 |
+| Derecho a Vivir | 55 | 55 | 1,738,402 |
+| CitizenGO Canada | 152 | 143 | 1,589,659 |
+| CitizenGO Hrvatska | 111 | 111 | 1,360,320 |
+| CitizenGO France | 239 | 235 | 943,485 |
+| CitizenGO USA | 307 | 296 | 765,893 |
+| Citizen GO Ireland | 210 | 207 | 381,331 |
+| Citizen GO Schweiz | 35 | 35 | 294,167 |
+| CitizenGO Nederlands | 103 | 103 | 140,351 |
+| Citizengo Brasil | 330 | 330 | 130,211 |
+| CitizenGO Deutsch | 44 | 44 | 70,461 |
 | CitizenGO Africa | 49 | 48 | 35,954 |
-| Citizengo México | 123 | 121 | 13,880 |
-| Citizen GO België | 61 | 61 | 5,010 |
-| Citizen GO Québec | 50 | 50 | 4,563 |
-| CitizenGO Österreich | 19 | 19 | 2,625 |
-| Citizen GO Scotland | 72 | 18 | 851 |
-| CitizenGo USAes | 2 | 2 | 12 |
+| Citizengo México | 141 | 139 | 19,398 |
+| Citizen GO België | 67 | 67 | 5,636 |
+| Citizen GO Québec | 66 | 66 | 4,765 |
+| CitizenGo USAes | 12 | 12 | 3,658 |
+| CitizenGO Österreich | 23 | 23 | 2,743 |
+| Citizen GO Scotland | 84 | 26 | 1,275 |
 | España unida siempre | 0 | 0 | — |
 | Yo educo a mis hijos | 0 | 0 | — |
 | Orgulloso de ser Cristiano | 0 | 0 | — |
