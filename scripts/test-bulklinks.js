@@ -40,11 +40,11 @@ eq('codes match Filip\'s pattern', p.links.filter((l) => l.code).map((l) => l.co
 eq('no X link for a row with only a Facebook account', p.links.filter((l) => l.label === 'Hrvatska').map((l) => l.platform), ['facebook']);
 eq('bad page reported, off row skipped', p.links.filter((l) => l.error).map((l) => l.label), ['Bad']);
 eq('give args', (({ assetType, fundraisingId, ctaFamilyCode, listCode, platformCode, seriesFlow }) => ({ assetType, fundraisingId, ctaFamilyCode, listCode, platformCode, seriesFlow }))(p.links[1].args),
-  { assetType: 'fundraising', fundraisingId: 682, ctaFamilyCode: 'MD', listCode: 'EN_US', platformCode: 'tw', seriesFlow: 'TW1' });
+  { assetType: 'fundraising', fundraisingId: '682', ctaFamilyCode: 'MD', listCode: 'EN_US', platformCode: 'tw', seriesFlow: 'TW1' });
 const pp = B.plan({ series: 'Chat', post: 'Control', settings: { ask: 'monthly', networks: ['facebook'] }, rows: [{ url: AT }], now: NOW });
 eq('a petition stays a signature ask', [pp.links[0].args.assetType, pp.links[0].args.petitionId, pp.links[0].args.ctaFamilyCode, pp.links[0].args.topicCode], ['petition', 20038, 'AA', 'FR']);
 const pg = B.plan({ series: 'X', post: 'Y', settings: { networks: ['facebook'] }, rows: [{ url: HR }], give: { assetType: 'donation_form', idField: 'formId' }, now: NOW });
-eq('give args from Copilot\'s own names', [pg.links[0].args.assetType, pg.links[0].args.formId], ['donation_form', 688]);
+eq('give args from Copilot\'s own names', [pg.links[0].args.assetType, pg.links[0].args.formId], ['donation_form', '688']);
 eq('a plain list of pages gets every network', B.plan({ series: 'S', post: 'P', settings: { networks: ['facebook', 'x', 'instagram'] }, rows: [{ url: HR }] }).links.length, 3);
 eq('settings cleaned', B.cleanSettings({ ask: 'nope', scope: 'zz', networks: ['tiktok'], number: 9 }), { ask: 'sign', scope: 'GL', networks: ['facebook'], number: 5, topic: null });
 
@@ -83,7 +83,7 @@ console.log('make');
     { name: 'generate_social_url', inputSchema: { properties: { assetType: { enum: ['petition', 'fundraising_form'] }, fundraisingId: { type: 'number' }, petitionId: {} } } },
     { name: 'get_petition_translations', description: 'Other language versions of a petition', inputSchema: { properties: { petitionId: {} } } },
     { name: 'create_campaign', description: 'translations too' } ] });
-  eq('give args read from the tool list', caps.give, { assetType: 'fundraising_form', idField: 'fundraisingId' });
+  eq('give args read from the tool list', caps.give, { assetType: 'fundraising_form', idField: 'fundraisingId', idType: 'number' });
   eq('a read-only lookup found, never a write tool', caps.lookup, { name: 'get_petition_translations', input: ['petitionId'] });
   eq('nothing offered', B.capabilitiesFrom({ tools: [{ name: 'generate_social_url', inputSchema: { properties: { assetType: { enum: ['petition'] } } } }] }).give, null);
 
