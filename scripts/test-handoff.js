@@ -113,6 +113,18 @@ async function asanaTests() {
   eq('task: every account has a calendar', ['uk-fb', 'uk-ig', 'uk-x', 'sc-fb', 'sc-ig', 'ie-fb', 'ie-x'].every((k) => A.CALENDARS[k] && A.CALENDARS[k].project), true);
   eq('task: due at the post time', t.due_at, '2026-11-09T12:00:00.000Z');
   {
+    // The content goes in the task (Chris, 2 Dec 2026).
+    eq('content: the task lists what is attached', /Attached:<\/strong> facebook-1\.jpg, instagram-1\.jpg/.test(t.html_notes), true);
+    const xo = { id: 'pl-1', status: 'scheduled', doc: { title: 'X only', platforms: { x: 'Tekst' }, final: { x: { media: ['pl/pl-1/x-0-abc.jpg'] } }, posting: { destinations: ['pl-x'], handoff: {} } } };
+    eq('content: an X-only post carries its picture', A.mediaOf(xo).map((m) => [m.name, m.path]), [['x-1.jpg', 'pl/pl-1/x-0-abc.jpg']]);
+    const so = { id: 's1', status: 'scheduled', doc: { final: { instagram: { text: 'a', media: ['a.jpg'] }, story: { media: ['s0.jpg', 's1.jpg'] } }, posting: { destinations: ['uk-ig'] } } };
+    eq('content: Story frames are attached too', A.mediaOf(so).map((m) => m.name), ['instagram-1.jpg', 'story-1.jpg', 'story-2.jpg']);
+    const bv = { id: 'v2', status: 'scheduled', doc: { type: 'Video', title: 'Big', final: { facebook: { text: 'a', video: { sha256: 'h', size: 180 * 1048576, mime: 'video/mp4' } } }, posting: { destinations: ['uk-fb'], handoff: {} } } };
+    eq('content: a video over 100 MB says to download it from the desk', /too big to attach here \(180 MB/.test(A.taskFor(bv).html_notes), true);
+    const ed = { id: 'e9', status: 'hold', doc: { title: 'E', card: { template: 'bignum' }, platforms: { facebook: 'Draft' }, posting: { destinations: ['uk-fb'] } } };
+    eq('content: still in Editing, the picture comes at hand-off', /Picture:<\/strong> attached here when it is handed off/.test(A.taskFor(ed).html_notes), true);
+  }
+  {
     // Every country's calendar (Chris, 2 Dec 2026), Global in its existing one.
     const keys = ['africa-fb', 'africa-x', 'ar-fb', 'ar-ig', 'ar-x', 'at-fb', 'au-fb', 'au-x', 'be-fb', 'be-x', 'br-fb', 'br-x', 'ca-fb', 'ca-ig', 'ca-x', 'ch-fb', 'ch-x', 'de-fb', 'de-x', 'es-fb', 'es-ig', 'es-x', 'dav-fb', 'fr-fb', 'global-fb', 'global-ig', 'global-x', 'hr-fb', 'hr-x', 'hu-fb', 'hu-ig', 'hu-x', 'it-fb', 'it-ig', 'it-x', 'mx-fb', 'mx-ig', 'latam-fb', 'latam-ig', 'latam-x', 'nl-fb', 'nl-x', 'pl-x', 'qc-fb', 'sk-fb', 'us-fb', 'us-x', 'uses-fb', 'uses-x'];
     eq('countries: every account has a calendar', keys.filter((k) => !(A.CALENDARS[k] && A.CALENDARS[k].project && A.CALENDARS[k].tz)), []);
