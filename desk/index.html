@@ -3314,7 +3314,9 @@ async function ensureLinks(d){
   catch(e){toast("Couldn't make the cgo.ac link, so the long tracked link goes out");return d}}
 async function snapshotFinal(d){
   d=await ensureLinks(d);
-  const dests=(d.posting||{}).destinations||[];const plats=[...new Set(dests.map(platOfKey))].filter(p=>p==="facebook"||p==="instagram");
+  const dests=(d.posting||{}).destinations||[];const allP=new Set(dests.map(platOfKey));let plats=[...allP].filter(p=>p==="facebook"||p==="instagram");
+  /* X only (e.g. Poland): its picture is still made, so the Asana task carries it (Chris, 2 Dec 2026) */
+  if(!plats.length&&allP.has("x"))plats=["x"];
   const fin={at:new Date().toISOString(),by:S.me,facebook:null,instagram:null};if(!plats.length)return fin;
   const video=isVideoPost(d)?(d.publishVideo||true):false;
   const items=exportList(d);const keep={slide:S.slide,platform:S.platform};
@@ -3330,7 +3332,8 @@ async function snapshotFinal(d){
       blobs[p]=[];for(const it of mine){const cv=drawP({...it,platform:p});blobs[p].push(await new Promise(r=>cv.toBlob(r,"image/jpeg",0.9)))}}
   }finally{S.slide=keep.slide;S.platform=keep.platform}
   for(const p of plats){
-    const media=[];if(!video&&!(p==="facebook"&&d.fbTextOnly))for(let i=0;i<blobs[p].length&&i<10;i++){const r=await eng("engine_media",{id:d.id,platform:p,index:i,mime:"image/jpeg",data:await b64(blobs[p][i])});if(!r||!r.ok)throw Object.assign(new Error((r&&r.error)||"Couldn't store the image"),{code:"engine_refused"});media.push(r.path)}
+    const media=[];if(!video&&!(p==="facebook"&&d.fbTextOnly))for(let i=0;i<blobs[p].length&&i<(p==="x"?4:10);i++){const r=await eng("engine_media",{id:d.id,platform:p,index:i,mime:"image/jpeg",data:await b64(blobs[p][i])});if(!r||!r.ok)throw Object.assign(new Error((r&&r.error)||"Couldn't store the image"),{code:"engine_refused"});media.push(r.path)}
+    if(p==="x"){fin.x={media,video:video||undefined};continue}
     const text=withLink(asPosts(textFor(d,p))[0]||"",d,p);const c=p==="facebook"?textFor(d,"facebookComment"):p==="instagram"?textFor(d,"instagramComment"):null;
     /* a Reel's cover: the post's card, when it has one */
     let cover;if(video&&p==="instagram"&&blobs[p]&&blobs[p][0]){const r=await eng("engine_media",{id:d.id,platform:p,index:0,mime:"image/jpeg",data:await b64(blobs[p][0])});if(r&&r.ok)cover=r.path}
