@@ -2,12 +2,12 @@
   "country": "UG",
   "teams": ["africa"],
   "allies": [
-    {"handle": "familylifenetworkug", "name": "Family Life Network Uganda", "group": "family", "match": ["family life network"]},
-    {"handle": "ugandajointchristiancouncil", "name": "Uganda Joint Christian Council", "group": "faith", "match": ["christian council"]}
+    {"handle": "familylifenetworkug", "name": "Family Life Network Uganda", "group": "family", "match": ["family life network"], "site": "familylifenetwork.org"},
+    {"handle": "ugandajointchristiancouncil", "name": "Uganda Joint Christian Council", "group": "faith", "match": ["christian council"], "site": "ujcc.co.ug"}
   ],
   "opponents": [
-    {"handle": "rhu_uganda", "name": "Reproductive Health Uganda", "group": "abortion", "match": ["reproductive health uganda"]},
-    {"handle": "sexualminoritiesuganda", "name": "Sexual Minorities Uganda", "group": "gender", "match": ["sexual minorities"]},
-    {"handle": "chapter_four_ug", "name": "Chapter Four Uganda", "group": "gender", "match": ["chapter four"]}
+    {"handle": "rhu_uganda", "name": "Reproductive Health Uganda", "group": "abortion", "match": ["reproductive health uganda"], "site": "reproductivehealthuganda.org"},
+    {"handle": "sexualminoritiesuganda", "name": "Sexual Minorities Uganda", "group": "gender", "match": ["sexual minorities"], "site": "sexualminoritiesuganda.com"},
+    {"handle": "chapter_four_ug", "name": "Chapter Four Uganda", "group": "gender", "match": ["chapter four"], "site": "chapterfouruganda.org"}
   ]
 }

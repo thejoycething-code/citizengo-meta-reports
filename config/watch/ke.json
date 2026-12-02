@@ -2,20 +2,20 @@
   "country": "KE",
   "teams": ["africa"],
   "allies": [
-    {"handle": "kcpkenya", "name": "Kenya Christian Professionals Forum", "group": "family", "match": ["christian professionals"], "candidates": ["kcpf_kenya"]},
-    {"handle": "kccb_kenya", "name": "Kenya Conference of Catholic Bishops", "group": "faith", "match": ["catholic bishops"], "candidates": ["kccbkenya"]},
+    {"handle": "kcpkenya", "name": "Kenya Christian Professionals Forum", "group": "family", "match": ["christian professionals"], "candidates": ["kcpf_kenya"], "site": "kcpf.or.ke"},
+    {"handle": "kccb_kenya", "name": "Kenya Conference of Catholic Bishops", "group": "faith", "match": ["catholic bishops"], "candidates": ["kccbkenya"], "site": "kccb.or.ke"},
     {"handle": "protectlifemovementkenya", "name": "Protecting Life Movement Trust", "group": "pro-life", "match": ["protecting life"]},
-    {"handle": "evangelicalalliancekenya", "name": "Evangelical Alliance of Kenya", "group": "faith", "match": ["evangelical alliance"]},
+    {"handle": "evangelicalalliancekenya", "name": "Evangelical Alliance of Kenya", "group": "faith", "match": ["evangelical alliance"], "site": "eakenya.org"},
     {"handle": "prolifeafrica", "name": "Pro-Life Africa", "group": "pro-life", "match": ["pro-life africa", "pro life africa"]}
   ],
   "opponents": [
-    {"handle": "ipas_africa", "name": "Ipas Africa Alliance", "group": "abortion", "match": ["ipas"]},
-    {"handle": "fhok_kenya", "name": "Family Health Options Kenya", "group": "abortion", "match": ["family health options"]},
-    {"handle": "reproductivehealthnetworkkenya", "name": "Reproductive Health Network Kenya", "group": "abortion", "match": ["reproductive health network"]},
-    {"handle": "msikenya", "name": "MSI Kenya", "group": "abortion", "match": ["msi"]},
-    {"handle": "kelinkenya", "name": "KELIN", "group": "abortion", "match": ["kelin"]},
-    {"handle": "galckenya", "name": "GALCK+", "group": "gender", "match": ["galck"]},
-    {"handle": "nglhrc", "name": "National Gay and Lesbian Human Rights Commission", "group": "gender", "match": ["nglhrc"]},
-    {"handle": "creaw_kenya", "name": "CREAW", "group": "abortion", "match": ["creaw"]}
+    {"handle": "ipas_africa", "name": "Ipas Africa Alliance", "group": "abortion", "match": ["ipas"], "site": "ipasafricaalliance.org"},
+    {"handle": "fhok_kenya", "name": "Family Health Options Kenya", "group": "abortion", "match": ["family health options"], "site": "fhok.org"},
+    {"handle": "reproductivehealthnetworkkenya", "name": "Reproductive Health Network Kenya", "group": "abortion", "match": ["reproductive health network"], "site": "rhnk.org"},
+    {"handle": "msikenya", "name": "MSI Kenya", "group": "abortion", "match": ["msi"], "site": "msikenya.org"},
+    {"handle": "kelinkenya", "name": "KELIN", "group": "abortion", "match": ["kelin"], "site": "kelinkenya.org"},
+    {"handle": "galckenya", "name": "GALCK+", "group": "gender", "match": ["galck"], "site": "galck.org"},
+    {"handle": "nglhrc", "name": "National Gay and Lesbian Human Rights Commission", "group": "gender", "match": ["nglhrc"], "site": "nglhrc.com"},
+    {"handle": "creaw_kenya", "name": "CREAW", "group": "abortion", "match": ["creaw"], "site": "creawkenya.org"}
   ]
 }

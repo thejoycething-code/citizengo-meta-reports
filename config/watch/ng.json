@@ -2,14 +2,14 @@
   "country": "NG",
   "teams": ["africa"],
   "allies": [
-    {"handle": "cbcn_ng", "name": "Catholic Bishops' Conference of Nigeria", "group": "faith", "match": ["catholic bishops"]},
-    {"handle": "can_nigeria", "name": "Christian Association of Nigeria", "group": "faith", "match": ["christian association of nigeria"]},
+    {"handle": "cbcn_ng", "name": "Catholic Bishops' Conference of Nigeria", "group": "faith", "match": ["catholic bishops"], "site": "cbcn-ng.org"},
+    {"handle": "can_nigeria", "name": "Christian Association of Nigeria", "group": "faith", "match": ["christian association of nigeria"], "site": "canng.org"},
     {"handle": "prolifenigeria", "name": "Pro-Life Nigeria", "group": "pro-life", "match": ["pro-life nigeria", "pro life nigeria"]}
   ],
   "opponents": [
-    {"handle": "msinigeria", "name": "MSI Nigeria", "group": "abortion", "match": ["msi"]},
-    {"handle": "ipas_nigeria", "name": "Ipas Nigeria", "group": "abortion", "match": ["ipas"]},
-    {"handle": "ppfn_ng", "name": "Planned Parenthood Federation of Nigeria", "group": "abortion", "match": ["planned parenthood"]},
-    {"handle": "theinitiativeforequalrights", "name": "The Initiative for Equal Rights (TIERs)", "group": "gender", "match": ["equal rights", "tiers"]}
+    {"handle": "msinigeria", "name": "MSI Nigeria", "group": "abortion", "match": ["msi"], "site": "msinigeria.org"},
+    {"handle": "ipas_nigeria", "name": "Ipas Nigeria", "group": "abortion", "match": ["ipas"], "site": "ipas.org"},
+    {"handle": "ppfn_ng", "name": "Planned Parenthood Federation of Nigeria", "group": "abortion", "match": ["planned parenthood"], "site": "ppfn.org"},
+    {"handle": "theinitiativeforequalrights", "name": "The Initiative for Equal Rights (TIERs)", "group": "gender", "match": ["equal rights", "tiers"], "site": "theinitiativeforequalrights.org"}
   ]
 }

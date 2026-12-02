@@ -2,23 +2,23 @@
   "country": "CH",
   "teams": ["ch"],
   "allies": [
-    {"handle": "marschfuersleben_ch", "name": "Marsch fürs Läbe", "group": "pro-life", "match": ["marsch furs labe", "marsch fuers laebe"]},
-    {"handle": "jugendfuerdasleben_ch", "name": "Jugend für das Leben Schweiz", "group": "pro-life", "match": ["jugend fur das leben"]},
-    {"handle": "hilfefuermutterundkind", "name": "Schweizerische Hilfe für Mutter und Kind (SHMK)", "group": "pro-life", "match": ["mutter und kind"]},
-    {"handle": "zukunftch", "name": "Zukunft CH", "group": "family", "match": ["zukunft"]},
-    {"handle": "ja_zum_leben", "name": "Ja zum Leben", "group": "pro-life", "match": ["ja zum leben"]},
-    {"handle": "kath_ch", "name": "kath.ch", "group": "faith", "match": ["kath.ch", "kath ch"]},
-    {"handle": "evp_ch", "name": "Evangelische Allianz Schweiz", "group": "faith", "match": ["evangelische allianz"]},
-    {"handle": "kirche_in_not_ch", "name": "Kirche in Not Schweiz", "group": "persecution", "match": ["kirche in not"]}
+    {"handle": "marschfuersleben_ch", "name": "Marsch fürs Läbe", "group": "pro-life", "match": ["marsch furs labe", "marsch fuers laebe"], "site": "marschfuerslaebe.ch"},
+    {"handle": "jugendfuerdasleben_ch", "name": "Jugend für das Leben Schweiz", "group": "pro-life", "match": ["jugend fur das leben"], "site": "jugendfuerdasleben.ch"},
+    {"handle": "hilfefuermutterundkind", "name": "Schweizerische Hilfe für Mutter und Kind (SHMK)", "group": "pro-life", "match": ["mutter und kind"], "site": "shmk.ch"},
+    {"handle": "zukunftch", "name": "Zukunft CH", "group": "family", "match": ["zukunft"], "site": "zukunft-ch.ch"},
+    {"handle": "ja_zum_leben", "name": "Ja zum Leben", "group": "pro-life", "match": ["ja zum leben"], "site": "ja-zum-leben.ch"},
+    {"handle": "kath_ch", "name": "kath.ch", "group": "faith", "match": ["kath.ch", "kath ch"], "site": "kath.ch"},
+    {"handle": "evp_ch", "name": "Evangelische Allianz Schweiz", "group": "faith", "match": ["evangelische allianz"], "site": "each.ch"},
+    {"handle": "kirche_in_not_ch", "name": "Kirche in Not Schweiz", "group": "persecution", "match": ["kirche in not"], "site": "kirche-in-not.ch"}
   ],
   "opponents": [
-    {"handle": "dignitas", "name": "Dignitas", "group": "assisted-dying", "match": ["dignitas"]},
-    {"handle": "exit_ch", "name": "EXIT Schweiz", "group": "assisted-dying", "match": ["exit"]},
-    {"handle": "lifecircle_ch", "name": "Pegasos Swiss Association", "group": "assisted-dying", "match": ["pegasos"]},
-    {"handle": "sexuelle_gesundheit_ch", "name": "Sexuelle Gesundheit Schweiz", "group": "sex-education", "match": ["sexuelle gesundheit"]},
-    {"handle": "pinkcross_ch", "name": "Pink Cross", "group": "gender", "match": ["pink cross"]},
-    {"handle": "tgns_ch", "name": "Transgender Network Switzerland", "group": "gender", "match": ["transgender network"]},
-    {"handle": "freidenker_ch", "name": "Freidenker-Vereinigung der Schweiz", "group": "secularism", "match": ["freidenker"]},
-    {"handle": "amnesty_ch", "name": "Amnesty Schweiz", "group": "abortion", "match": ["amnesty"]}
+    {"handle": "dignitas", "name": "Dignitas", "group": "assisted-dying", "match": ["dignitas"], "site": "dignitas.ch"},
+    {"handle": "exit_ch", "name": "EXIT Schweiz", "group": "assisted-dying", "match": ["exit"], "site": "exit.ch"},
+    {"handle": "lifecircle_ch", "name": "Pegasos Swiss Association", "group": "assisted-dying", "match": ["pegasos"], "site": "pegasos-association.com"},
+    {"handle": "sexuelle_gesundheit_ch", "name": "Sexuelle Gesundheit Schweiz", "group": "sex-education", "match": ["sexuelle gesundheit"], "site": "sexuelle-gesundheit.ch"},
+    {"handle": "pinkcross_ch", "name": "Pink Cross", "group": "gender", "match": ["pink cross"], "site": "pinkcross.ch"},
+    {"handle": "tgns_ch", "name": "Transgender Network Switzerland", "group": "gender", "match": ["transgender network"], "site": "tgns.ch"},
+    {"handle": "freidenker_ch", "name": "Freidenker-Vereinigung der Schweiz", "group": "secularism", "match": ["freidenker"], "site": "frei-denken.ch"},
+    {"handle": "amnesty_ch", "name": "Amnesty Schweiz", "group": "abortion", "match": ["amnesty"], "site": "amnesty.ch"}
   ]
 }

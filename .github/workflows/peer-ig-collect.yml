@@ -28,7 +28,7 @@ on:
         options: [allies, opponents]
         default: allies
       only:
-        description: 'Comma-separated handles to restrict to (blank = all)'
+        description: 'Comma-separated handles to restrict to (blank = all). @find: only list the Instagram accounts each organisation''s own website links to (scripts/find-watch-handles.js), no Instagram calls'
         required: false
         default: ''
       posts:
@@ -78,17 +78,24 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Find handles on organisations' own sites
+        if: env.ONLY == '@find'
+        run: node scripts/find-watch-handles.js > found.json && echo "FOUND_JSON_BEGIN" && cat found.json && echo && echo "FOUND_JSON_END"
+
       - name: Test
+        if: env.ONLY != '@find'
         run: node scripts/test-peers-ig.js
 
       - name: Test opponent ads
+        if: env.ONLY != '@find'
         run: node scripts/test-ad-library.js
 
       - name: Test watch lists
+        if: env.ONLY != '@find'
         run: node scripts/test-watchlists.js
 
       - name: Allies
-        if: github.event_name == 'schedule' || env.LIST == 'allies'
+        if: env.ONLY != '@find' && (github.event_name == 'schedule' || env.LIST == 'allies')
         run: |
           FLAG=""
           if [ "$DRY_RUN" = "true" ]; then FLAG="--dry-run"; fi
@@ -98,7 +105,7 @@ jobs:
 
       # Opponents run even if the allies step failed: they are separate accounts.
       - name: Opponents (Instagram)
-        if: always() && (github.event_name == 'schedule' || env.LIST == 'opponents')
+        if: always() && env.ONLY != '@find' && (github.event_name == 'schedule' || env.LIST == 'opponents')
         run: |
           FLAG=""
           if [ "$DRY_RUN" = "true" ]; then FLAG="--dry-run"; fi
@@ -107,7 +114,7 @@ jobs:
           node collector/peers-ig.js $FLAG $ONLYARG --list opponents --posts "$POSTS"
 
       - name: Opponents (Ad Library)
-        if: always() && (github.event_name == 'schedule' || env.LIST == 'opponents')
+        if: always() && env.ONLY != '@find' && (github.event_name == 'schedule' || env.LIST == 'opponents')
         run: |
           FLAG=""
           if [ "$DRY_RUN" = "true" ]; then FLAG="--dry-run"; fi

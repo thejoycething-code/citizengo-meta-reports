@@ -2,22 +2,22 @@
   "country": "HU",
   "teams": ["hu"],
   "allies": [
-    {"handle": "csaladbaratmagyarorszag", "name": "Családbarát Magyarország", "group": "family", "match": ["csaladbarat"]},
-    {"handle": "kesz_hu", "name": "KÉSZ (Keresztény Értelmiségiek Szövetsége)", "group": "faith", "match": ["kesz"]},
-    {"handle": "alapjogokert", "name": "Alapjogokért Központ", "group": "policy", "match": ["alapjogokert"]},
-    {"handle": "nagycsaladosok", "name": "NOE (Nagycsaládosok Országos Egyesülete)", "group": "family", "match": ["nagycsaladosok"]},
+    {"handle": "csaladbaratmagyarorszag", "name": "Családbarát Magyarország", "group": "family", "match": ["csaladbarat"], "site": "csaladbarat.hu"},
+    {"handle": "kesz_hu", "name": "KÉSZ (Keresztény Értelmiségiek Szövetsége)", "group": "faith", "match": ["kesz"], "site": "kesz.hu"},
+    {"handle": "alapjogokert", "name": "Alapjogokért Központ", "group": "policy", "match": ["alapjogokert"], "site": "alapjogokert.hu"},
+    {"handle": "nagycsaladosok", "name": "NOE (Nagycsaládosok Országos Egyesülete)", "group": "family", "match": ["nagycsaladosok"], "site": "noe.hu"},
     {"handle": "eletmenet", "name": "Élet Menete / Pro Vita", "group": "pro-life", "match": ["elet"]},
-    {"handle": "magyarkurir", "name": "Magyar Kurír", "group": "faith", "match": ["magyar kurir"]},
-    {"handle": "mccinstitute", "name": "Mathias Corvinus Collegium", "group": "policy", "match": ["mathias corvinus", "mcc"]},
-    {"handle": "hungary_helps", "name": "Hungary Helps", "group": "persecution", "match": ["hungary helps"]}
+    {"handle": "magyarkurir", "name": "Magyar Kurír", "group": "faith", "match": ["magyar kurir"], "site": "magyarkurir.hu"},
+    {"handle": "mccinstitute", "name": "Mathias Corvinus Collegium", "group": "policy", "match": ["mathias corvinus", "mcc"], "site": "mcc.hu"},
+    {"handle": "hungary_helps", "name": "Hungary Helps", "group": "persecution", "match": ["hungary helps"], "site": "hungaryhelps.gov.hu"}
   ],
   "opponents": [
-    {"handle": "hatter_tarsasag", "name": "Háttér Társaság", "group": "gender", "match": ["hatter"]},
-    {"handle": "tasz_hu", "name": "TASZ", "group": "gender", "match": ["tasz"]},
-    {"handle": "budapestpride", "name": "Budapest Pride", "group": "gender", "match": ["budapest pride"]},
-    {"handle": "labrisz", "name": "Labrisz Leszbikus Egyesület", "group": "gender", "match": ["labrisz"]},
-    {"handle": "amnesty_hu", "name": "Amnesty International Magyarország", "group": "abortion", "match": ["amnesty"]},
-    {"handle": "patent_egyesulet", "name": "PATENT Egyesület", "group": "abortion", "match": ["patent"]},
-    {"handle": "transvanilla", "name": "Transvanilla Transgender Egyesület", "group": "gender", "match": ["transvanilla"]}
+    {"handle": "hatter_tarsasag", "name": "Háttér Társaság", "group": "gender", "match": ["hatter"], "site": "hatter.hu"},
+    {"handle": "tasz_hu", "name": "TASZ", "group": "gender", "match": ["tasz"], "site": "tasz.hu"},
+    {"handle": "budapestpride", "name": "Budapest Pride", "group": "gender", "match": ["budapest pride"], "site": "budapestpride.hu"},
+    {"handle": "labrisz", "name": "Labrisz Leszbikus Egyesület", "group": "gender", "match": ["labrisz"], "site": "labrisz.hu"},
+    {"handle": "amnesty_hu", "name": "Amnesty International Magyarország", "group": "abortion", "match": ["amnesty"], "site": "amnesty.hu"},
+    {"handle": "patent_egyesulet", "name": "PATENT Egyesület", "group": "abortion", "match": ["patent"], "site": "patent.org.hu"},
+    {"handle": "transvanilla", "name": "Transvanilla Transgender Egyesület", "group": "gender", "match": ["transvanilla"], "site": "transvanilla.hu"}
   ]
 }

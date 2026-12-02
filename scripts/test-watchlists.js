@@ -55,6 +55,11 @@ eq('country filter: none asked, none applied', W.countryFilter(''), null);
   eq('Ad Library: the UK every day, each other country once a week', [days.every((d) => d.some((p) => p.country === 'GB')), new Set(days.flatMap((d) => d.filter((p) => p.country !== 'GB').map((p) => p.country))).size === abroad.size, days.reduce((n, d) => n + d.filter((p) => p.country !== 'GB').length, 0) === pages.filter((p) => p.country !== 'GB').length], [true, true, true]);
   const { args } = require('../collector/peers-ig');
   eq('collector: --countries for the UK-only midday read', args(['--countries', 'uk,ie']).countries, ['UK', 'IE']);
+  const { sliceList } = require('../collector/peers-ig');
+  const all = loadList(LISTS.allies), abroadA = all.filter((p) => p.country !== 'UK');
+  const parts = [0, 1, 2, 3, 4, 5].map((k) => sliceList(all, args(['--abroad', '--slice', `${k}/6`])));
+  eq('collector: six slices abroad cover every account abroad once, no UK', [parts.reduce((n, p) => n + p.length, 0) === abroadA.length, new Set(parts.flat().map((p) => p.username)).size === abroadA.length, parts.flat().some((p) => p.country === 'UK')], [true, true, false]);
+  eq('collector: a slice stays inside the hourly limit (with spellings, under 120 calls a list)', parts.every((p) => p.reduce((n, x) => n + 1 + (x.candidates || []).length, 0) < 120), true);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

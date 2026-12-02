@@ -2,20 +2,20 @@
   "country": "SK",
   "teams": ["sk"],
   "allies": [
-    {"handle": "forumzivota", "name": "Fórum života", "group": "pro-life", "match": ["forum zivota"]},
-    {"handle": "narodnypochodzazivot", "name": "Národný pochod za život", "group": "pro-life", "match": ["pochod za zivot"]},
-    {"handle": "aliancazarodinu", "name": "Aliancia za rodinu", "group": "family", "match": ["aliancia za rodinu"]},
-    {"handle": "institutludskychprav", "name": "Inštitút ľudských práv a rodinnej politiky", "group": "family", "match": ["rodinnej politiky"]},
+    {"handle": "forumzivota", "name": "Fórum života", "group": "pro-life", "match": ["forum zivota"], "site": "forumzivota.sk"},
+    {"handle": "narodnypochodzazivot", "name": "Národný pochod za život", "group": "pro-life", "match": ["pochod za zivot"], "site": "pochodzazivot.sk"},
+    {"handle": "aliancazarodinu", "name": "Aliancia za rodinu", "group": "family", "match": ["aliancia za rodinu"], "site": "alianciazarodinu.sk"},
+    {"handle": "institutludskychprav", "name": "Inštitút ľudských práv a rodinnej politiky", "group": "family", "match": ["rodinnej politiky"], "site": "ludskeprava.sk"},
     {"handle": "mladiprozivot", "name": "Mladí pre život", "group": "pro-life", "match": ["mladi pre zivot"]},
-    {"handle": "kbs_sk", "name": "Konferencia biskupov Slovenska", "group": "faith", "match": ["konferencia biskupov", "kbs"]},
-    {"handle": "tvlux", "name": "TV LUX", "group": "faith", "match": ["lux"]},
-    {"handle": "postoy", "name": "Postoj", "group": "faith", "match": ["postoj"]}
+    {"handle": "kbs_sk", "name": "Konferencia biskupov Slovenska", "group": "faith", "match": ["konferencia biskupov", "kbs"], "site": "kbs.sk"},
+    {"handle": "tvlux", "name": "TV LUX", "group": "faith", "match": ["lux"], "site": "tvlux.sk"},
+    {"handle": "postoy", "name": "Postoj", "group": "faith", "match": ["postoj"], "site": "postoj.sk"}
   ],
   "opponents": [
-    {"handle": "inakost", "name": "Iniciatíva Inakosť", "group": "gender", "match": ["inakost"]},
-    {"handle": "freesk_lgbt", "name": "Saplinq", "group": "gender", "match": ["saplinq"]},
-    {"handle": "mozemesk", "name": "Možnosť voľby", "group": "abortion", "match": ["moznost volby"]},
-    {"handle": "amnesty_sk", "name": "Amnesty International Slovensko", "group": "abortion", "match": ["amnesty"]},
-    {"handle": "pride_bratislava", "name": "Dúhový Pride Bratislava", "group": "gender", "match": ["duhovy pride", "pride bratislava"]}
+    {"handle": "inakost", "name": "Iniciatíva Inakosť", "group": "gender", "match": ["inakost"], "site": "inakost.sk"},
+    {"handle": "freesk_lgbt", "name": "Saplinq", "group": "gender", "match": ["saplinq"], "site": "saplinq.org"},
+    {"handle": "mozemesk", "name": "Možnosť voľby", "group": "abortion", "match": ["moznost volby"], "site": "moznostvolby.sk"},
+    {"handle": "amnesty_sk", "name": "Amnesty International Slovensko", "group": "abortion", "match": ["amnesty"], "site": "amnesty.sk"},
+    {"handle": "pride_bratislava", "name": "Dúhový Pride Bratislava", "group": "gender", "match": ["duhovy pride", "pride bratislava"], "site": "pridebratislava.sk"}
   ]
 }

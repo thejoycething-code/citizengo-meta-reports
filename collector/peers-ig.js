@@ -48,6 +48,11 @@ function args(argv) {
     else if (argv[i] === '--list') out.list = LISTS[argv[i + 1]] ? argv[++i] : (() => { throw new Error(`--list must be one of ${Object.keys(LISTS).join(', ')}`); })();
     // --countries UK,IE: only those watch countries (the 13:00 run reads the UK only).
     else if (argv[i] === '--countries') out.countries = String(argv[++i] || '').split(',').map((c) => c.trim().toUpperCase()).filter(Boolean);
+    // --abroad: every country but the UK; --slice 2/6: the third of six interleaved
+    // parts of the list. Instagram allows our app ~200 calls an hour, so the
+    // countries abroad are read a slice at a time through the day (2 Dec 2026).
+    else if (argv[i] === '--abroad') out.abroad = true;
+    else if (argv[i] === '--slice') { const m = /^(\d+)\/(\d+)$/.exec(String(argv[++i] || '')); if (!m || +m[1] >= +m[2]) throw new Error('--slice is k/n with k < n'); out.slice = [+m[1], +m[2]]; }
     else if (argv[i] === '--posts') out.posts = Math.max(1, Math.min(100, Number(argv[++i]) || 50));
   }
   return out;
@@ -78,6 +83,17 @@ function loadList(file = LIST) {
       ...(more.length || r.match ? { candidates: more, match: (r.match || []).map(String) } : {}) });
   }
   return out;
+}
+
+// Pure: the accounts abroad (not UK), and one interleaved slice of them, so each
+// slice mixes countries and every account comes round once in n slices.
+function sliceList(list, opts) {
+  let l = opts.abroad ? list.filter((p) => String(p.country || 'UK').toUpperCase() !== 'UK') : list;
+  if (opts.slice) {
+    const [k, n] = opts.slice;
+    l = l.slice().sort((a, b) => a.username.localeCompare(b.username)).filter((p, i) => i % n === k);
+  }
+  return l;
 }
 
 // The opponents list stays a dry run until the data-protection sign-off turns
@@ -277,6 +293,7 @@ async function main() {
   let list = loadList(LISTS[opts.list]);
   if (opts.only) list = list.filter((p) => opts.only.includes(p.username));
   if (opts.countries) list = list.filter((p) => opts.countries.includes(String(p.country || '').toUpperCase()));
+  list = sliceList(list, opts);
   const pg = opts.dryRun ? {} : makePg();
   const counts = await run({ get: client.get, upsert: pg.upsert, purge: pg.purge, list, opts, via });
   // Every account failing means something is wrong with the token or route, not the peers.
@@ -318,4 +335,4 @@ if (require.main === module) {
   main().catch((e) => { console.error(`peer watch failed: ${e.message}`); process.exit(1); });
 }
 
-module.exports = { args, gate, norm, makePg, loadList, findVia, classify, discover, run, connect, nameMatches, LISTS };
+module.exports = { sliceList, args, gate, norm, makePg, loadList, findVia, classify, discover, run, connect, nameMatches, LISTS };

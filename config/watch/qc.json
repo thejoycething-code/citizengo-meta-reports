@@ -2,20 +2,20 @@
   "country": "QC",
   "teams": ["qc"],
   "allies": [
-    {"handle": "quebecvie", "name": "Québec-Vie", "group": "pro-life", "match": ["quebec-vie", "quebec vie"]},
-    {"handle": "campagnequebecvie", "name": "Campagne Québec-Vie", "group": "pro-life", "match": ["campagne quebec"]},
-    {"handle": "vivreetaiderlavie", "name": "Vivre dans la Dignité", "group": "end-of-life", "match": ["vivre dans la dignite"]},
-    {"handle": "collectifmedecins", "name": "Collectif des médecins contre l'euthanasie", "group": "end-of-life", "match": ["medecins contre"]},
-    {"handle": "eglisecatholiquequebec", "name": "Assemblée des évêques catholiques du Québec", "group": "faith", "match": ["eveques", "assemblee des eveques"]},
-    {"handle": "sel_et_lumiere", "name": "Sel + Lumière", "group": "faith", "match": ["sel + lumiere", "sel et lumiere"]}
+    {"handle": "quebecvie", "name": "Québec-Vie", "group": "pro-life", "match": ["quebec-vie", "quebec vie"], "site": "quebecvie.org"},
+    {"handle": "campagnequebecvie", "name": "Campagne Québec-Vie", "group": "pro-life", "match": ["campagne quebec"], "site": "cqv.qc.ca"},
+    {"handle": "vivreetaiderlavie", "name": "Vivre dans la Dignité", "group": "end-of-life", "match": ["vivre dans la dignite"], "site": "vivredignite.org"},
+    {"handle": "collectifmedecins", "name": "Collectif des médecins contre l'euthanasie", "group": "end-of-life", "match": ["medecins contre"], "site": "collectifmedecins.org"},
+    {"handle": "eglisecatholiquequebec", "name": "Assemblée des évêques catholiques du Québec", "group": "faith", "match": ["eveques", "assemblee des eveques"], "site": "eveques.qc.ca"},
+    {"handle": "sel_et_lumiere", "name": "Sel + Lumière", "group": "faith", "match": ["sel + lumiere", "sel et lumiere"], "site": "seletlumieremedia.org"}
   ],
   "opponents": [
-    {"handle": "fqpn", "name": "Fédération du Québec pour le planning des naissances", "group": "abortion", "match": ["planning des naissances"]},
-    {"handle": "aqdmd", "name": "AQDMD (Association québécoise pour le droit de mourir dans la dignité)", "group": "assisted-dying", "match": ["aqdmd", "droit de mourir"]},
-    {"handle": "conseilqclgbt", "name": "Conseil québécois LGBT", "group": "gender", "match": ["conseil quebecois lgbt"]},
-    {"handle": "grisquebec", "name": "GRIS-Montréal", "group": "sex-education", "match": ["gris"]},
-    {"handle": "federationdesfemmes", "name": "Fédération des femmes du Québec", "group": "abortion", "match": ["federation des femmes"]},
-    {"handle": "interligne", "name": "Interligne", "group": "gender", "match": ["interligne"]},
-    {"handle": "mouvementlaique", "name": "Mouvement laïque québécois", "group": "secularism", "match": ["mouvement laique"]}
+    {"handle": "fqpn", "name": "Fédération du Québec pour le planning des naissances", "group": "abortion", "match": ["planning des naissances"], "site": "fqpn.qc.ca"},
+    {"handle": "aqdmd", "name": "AQDMD (Association québécoise pour le droit de mourir dans la dignité)", "group": "assisted-dying", "match": ["aqdmd", "droit de mourir"], "site": "aqdmd.org"},
+    {"handle": "conseilqclgbt", "name": "Conseil québécois LGBT", "group": "gender", "match": ["conseil quebecois lgbt"], "site": "conseil-lgbt.ca"},
+    {"handle": "grisquebec", "name": "GRIS-Montréal", "group": "sex-education", "match": ["gris"], "site": "gris.ca"},
+    {"handle": "federationdesfemmes", "name": "Fédération des femmes du Québec", "group": "abortion", "match": ["federation des femmes"], "site": "ffq.qc.ca"},
+    {"handle": "interligne", "name": "Interligne", "group": "gender", "match": ["interligne"], "site": "interligne.co"},
+    {"handle": "mouvementlaique", "name": "Mouvement laïque québécois", "group": "secularism", "match": ["mouvement laique"], "site": "mlq.qc.ca"}
   ]
 }
