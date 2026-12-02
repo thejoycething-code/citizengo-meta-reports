@@ -47,6 +47,19 @@ eq('petition, short locale', B.parseDest('https://citizengo.org/pl/fm/18114-x').
 eq('other site', B.parseDest('https://example.org/en-gb/fr/1'), null);
 
 console.log('global series: petitions');
+
+// In-use check
+eq('parse a code', B.parseCode('EN_GB-2026_12_01-YE_Victories-FMA-MD_CLS-GL-OT-718-FB1'), { list: 'EN_GB', date: '2026_12_01', title: 'YE_Victories', owner: 'FMA', family: 'MD', id: '718', prefix: 'FB', n: 1 });
+eq('not a code', [B.parseCode('hello'), B.parseCode('EN_GB-2026-T-FMA-MD-GL-OT-718-X')], [null, null]);
+{
+  const planned = { title: 'Victories Carousel', links: [{ list: 'EN_GB', id: '718', outlet: 'fb', flow: 'FB1' }, { list: 'EN_US', id: '682', outlet: 'fb', flow: 'FB1' }, { list: 'EN_AU', id: '701', outlet: 'fb', flow: 'FB1' }] };
+  const used = [B.parseCode('EN_GB-2026_11_20-Advent-CJO-MD_CLS-GL-OT-718-FB1'), B.parseCode('EN_GB-2026_11_21-Advent2-CJO-MD_CLS-GL-OT-718-FB2'),
+    B.parseCode('EN_US-2026_12_01-Victories_Carousel-FMA-MD_CLS-GL-OT-682-FB2')];
+  const r = B.checkNumbers(planned, used);
+  eq('in use: bumped past every used number, this post keeps its own', r.cells.map((c) => [c.list, c.flow, c.status]), [['EN_GB', 'FB3', 'bumped'], ['EN_US', 'FB2', 'same'], ['EN_AU', 'FB1', 'free']]);
+  eq('numbers to send', r.numbers, { 'EN_GB|fb': 3, 'EN_US|fb': 2 });
+  eq('flag only, no bump', B.checkNumbers(planned, used, { auto: false }).cells.map((c) => c.status), ['used', 'free', 'free']);
+}
 const pet = (id, list, title, scope = 'GL', at = '2026-11-19', topic = 'FR') => ({ petitionId: id, title, createdAt: at, list: { code: list, displayName: list }, scope: { code: scope }, topic: { code: topic } });
 const seed = pet(20024, 'VLS_BE', 'EU Chat Control', 'GL', '2026-11-18');
 const found = [pet(20041, 'HU_HU', 'EU Chat Control', 'GL', '2026-11-20', 'OT'), pet(20040, 'DE_DE', 'EU Chat Control'), pet(18633, 'DE_DE', 'Chat Control Third Attempt', 'LO'),
@@ -164,6 +177,10 @@ eq('grid: countries with no page', g.no_page, [{ list: 'PL_PL', name: 'Polish' }
   eq('history, newest first, with who made it', hi.items.map((x) => [x.kind, x.post, x.made, x.made_by]), [['global', 'Victories Carousel', 4, 'filip'], ['one', 'Chat', 1, 'filip']]);
   const sl = await as({ action: 'series_list' });
   eq('series list', sl.series.map((s) => [s.key, s.label, s.posts]), [['MD:FR_MD_YearEnd_2026:GL', 'FR MD Year-End 2026', 1]]);
+  db.link_posts = [{ campaign_code: 'EN_GB-2026_11_20-Advent-CJO-MD_CLS-GL-OT-718-FB1' }];
+  db.link_signatures = [{ campaign_code: 'EN_GB-2026_11_20-Advent-CJO-MD_CLS-GL-OT-718-FB1', signatures: 12 }];
+  const ck = await as({ action: 'check', family: 'MD', key: mf.key, countries: mf.countries, post: 'Advent Reel', outlets: [{ platformCode: 'fb' }], lists: ['EN_GB', 'PT_BR'] });
+  eq('check flags FB1 in use and moves to the next free number', [ck.ok, ck.cells.map((c) => [c.list, c.flow, c.status, c.by && c.by.signatures]), ck.numbers], [true, [['EN_GB', 'FB2', 'bumped', 12], ['PT_BR', 'FB1', 'free', undefined]], { 'EN_GB|fb': 2 }]);
   eq('outsiders refused', (await T.handle({}, { action: 'history' }, { who: 'x', ctx: { maintainer: false, myTeams: {} }, teams: [] })).ok, false);
   global.fetch = realFetch;
   console.log(`\n${pass} passed, ${fail} failed`);
