@@ -30,4 +30,6 @@ const b = CO.briefFor({ id: 'it', name: 'Italia', flag: '🇮🇹', tz: 'Europe/
 eq('brief: language, count, destinations, top posts and their asks', [b.language, b.lang, b.drafts_today, b.destinations.map((x) => x.key), b.recent_top_posts.length, b.live_asks, b.news], ['Italian', 'it', CO.CFG.volume.weekday, ['it-fb', 'it-x'], 2, ['https://citizengo.org/it/fm/1', 'https://cgo.ac/x'], CO.CFG.news_approved ? CO.newsFor('it') : null]);
 eq('config: every team on the desk except UK, Scotland and test has a language', ['africa', 'ar', 'at', 'au', 'be', 'br', 'ca', 'ch', 'de', 'es', 'fr', 'global', 'hr', 'hu', 'ie', 'it', 'mx', 'nl', 'pl', 'qc', 'sk', 'us', 'uses'].filter((id) => !CO.CFG.teams[id]), []);
 eq('rule: tells the run to draft natively per team and report skips', [/natively in its language/.test(CO.RULE), /skipped/.test(CO.RULE), /news is null, do not read any other news/.test(CO.RULE)], [true, true, true]);
+eq('parliament: Italy reads its own monitor then the EU; Africa has none', [b.parliament && b.parliament.monitor, CO.parlFor('africa'), /get_edition/.test(CO.parlFor('de').how)], [['it', 'eu'], null, true]);
+eq('rule: one draft from the Parliamentary Monitor when given', /Parliamentary Monitor/.test(CO.RULE), true);
 console.log(`countries: ${n} passed`);
