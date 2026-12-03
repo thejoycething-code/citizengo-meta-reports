@@ -1,0 +1,14 @@
+{
+  "country": "USES",
+  "teams": ["uses"],
+  "allies": [
+    {"handle": "liveactionespanol", "name": "Live Action en Español", "group": "pro-life", "match": ["live action"], "site": "liveaction.org", "checked": "Instagram name \"Live Action Español\", 2918 followers (3 Dec 2026)"},
+    {"handle": "ewtnespanol", "name": "EWTN Español", "group": "faith", "match": ["ewtn"], "site": "ewtnespanol.com", "checked": "Instagram name \"EWTN\", 846643 followers (3 Dec 2026)"},
+    {"handle": "aciprensa", "name": "ACI Prensa", "group": "faith", "match": ["aci prensa", "ewtn news espanol"], "site": "aciprensa.com", "source": "linked from aciprensa.com (2 Dec 2026)"},
+    {"handle": "nhclc", "name": "National Hispanic Christian Leadership Conference", "group": "faith", "match": ["nhclc", "hispanic christian"], "site": "nhclc.org", "source": "linked from nhclc.org (2 Dec 2026)", "checked": "Instagram name \"NHCLC\", 9220 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "latinainstitute", "name": "National Latina Institute for Reproductive Justice", "group": "abortion", "match": ["latina institute"], "site": "latinainstitute.org", "source": "linked from latinainstitute.org (2 Dec 2026)", "checked": "Instagram name \"Latina Institute\", 10956 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Planned Parenthood en Español", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"}
+  ]
+}

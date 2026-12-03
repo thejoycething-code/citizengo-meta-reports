@@ -1,0 +1,34 @@
+{
+  "country": "FR",
+  "teams": ["fr"],
+  "allies": [
+    {"handle": "marchepourlavie", "name": "Marche pour la Vie", "group": "pro-life", "match": ["marche pour la vie"], "site": "enmarchepourlavie.fr", "checked": "Instagram name \"Marche pour la Vie\", 16572 followers (3 Dec 2026)"},
+    {"handle": "fondationlejeune", "name": "Fondation Jérôme Lejeune", "group": "pro-life", "match": ["lejeune"], "site": "fondationlejeune.org", "source": "linked from fondationlejeune.org (2 Dec 2026)", "checked": "Instagram name \"Fondation Jérôme Lejeune\", 13431 followers (3 Dec 2026)"},
+    {"handle": "juristespourlenfance", "name": "Juristes pour l'Enfance", "group": "family", "match": ["juristes pour l'enfance", "juristes pour lenfance"], "site": "juristespourlenfance.com", "checked": "Instagram name \"Juristes Pour l'Enfance\", 791 followers (3 Dec 2026)"},
+    {"handle": "choisirlavie_", "name": "Choisir la Vie", "group": "pro-life", "match": ["choisir la vie"], "site": "choisirlavie.fr", "source": "linked from choisirlavie.fr (2 Dec 2026)", "checked": "Instagram name \"Choisir la Vie\", 973 followers (3 Dec 2026)"},
+    {"handle": "eglisecatho", "name": "Conférence des évêques de France", "group": "faith", "match": ["eveques", "eglise catholique"], "site": "eglise.catholique.fr", "source": "linked from eglise.catholique.fr (2 Dec 2026)", "checked": "Instagram name \"Église catholique en France\", 71501 followers (3 Dec 2026)"},
+    {"handle": "ktotelevision", "name": "KTO", "group": "faith", "match": ["kto"], "site": "ktotv.com", "source": "linked from ktotv.com (2 Dec 2026)", "checked": "Instagram name \"KTOTV\", 178414 followers (3 Dec 2026)"},
+    {"handle": "famille.chretienne", "name": "Famille Chrétienne", "group": "faith", "match": ["famille chretienne"], "site": "famillechretienne.fr", "source": "linked from famillechretienne.fr (2 Dec 2026)", "checked": "Instagram name \"Famille Chrétienne\", 172090 followers (3 Dec 2026)"},
+    {"handle": "aleteiafr", "name": "Aleteia FR", "group": "faith", "match": ["aleteia"], "site": "fr.aleteia.org", "source": "linked from fr.aleteia.org (2 Dec 2026)", "checked": "Instagram name \"Aleteia\", 95425 followers (3 Dec 2026)"},
+    {"handle": "lessurvivants", "name": "Les Survivants", "group": "pro-life", "match": ["survivants"], "site": "survivants.fr", "checked": "Instagram name \"Les Survivants\", 1079 followers (3 Dec 2026)"},
+    {"handle": "oeuvredorient", "name": "L'Œuvre d'Orient", "group": "persecution", "match": ["orient"], "site": "oeuvre-orient.fr", "source": "linked from oeuvre-orient.fr (2 Dec 2026)", "checked": "Instagram name \"L'Œuvre d'Orient\", 25453 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "fondationdesfemmes", "name": "Fondation des Femmes", "group": "abortion", "match": ["fondation des femmes"], "site": "fondationdesfemmes.org", "source": "linked from fondationdesfemmes.org (2 Dec 2026)", "checked": "Instagram name \"Fondation des Femmes\", 286568 followers (3 Dec 2026)"},
+    {"handle": "noustoutesorg", "name": "NousToutes", "group": "abortion", "match": ["noustoutes"], "site": "noustoutes.org", "source": "linked from noustoutes.org (2 Dec 2026)", "checked": "Instagram name \"#NousToutes\", 573925 followers (3 Dec 2026)"},
+    {"handle": "osez_le_feminisme", "name": "Osez le Féminisme", "group": "abortion", "match": ["osez le feminisme"], "site": "osezlefeminisme.fr", "source": "linked from osezlefeminisme.fr (2 Dec 2026)", "checked": "Instagram name \"Osez le Féminisme\", 93201 followers (3 Dec 2026)"},
+    {"handle": "soshomophobie", "name": "SOS Homophobie", "group": "gender", "match": ["sos homophobie"], "site": "sos-homophobie.org", "source": "linked from sos-homophobie.org (2 Dec 2026)", "checked": "Instagram name \"SOS homophobie\", 23649 followers (3 Dec 2026)"},
+    {"handle": "interlgbt", "name": "Inter-LGBT", "group": "gender", "match": ["inter-lgbt", "inter lgbt"], "site": "inter-lgbt.org", "source": "linked from inter-lgbt.org (2 Dec 2026)", "checked": "Instagram name \"Inter-LGBT\", 22992 followers (3 Dec 2026)"},
+    {"handle": "association.outrans", "name": "OUTrans", "group": "gender", "match": ["outrans"], "site": "outrans.org", "source": "linked from outrans.org (2 Dec 2026)", "checked": "Instagram name \"Association OUTrans\", 9839 followers (3 Dec 2026)"},
+    {"handle": "acceptesst", "name": "Acceptess-T", "group": "gender", "match": ["acceptess"], "site": "acceptess-t.com", "source": "linked from acceptess-t.com (2 Dec 2026)", "checked": "Instagram name \"Acceptess-T\", 27124 followers (3 Dec 2026)"},
+    {"handle": "ldh_fr", "name": "Ligue des droits de l'Homme", "group": "gender", "match": ["droits de l'homme", "droits de lhomme"], "site": "ldh-france.org", "source": "linked from ldh-france.org (2 Dec 2026)", "checked": "Instagram name \"LDH (Ligue des droits de l’Homme / droits humains)\", 19648 followers (3 Dec 2026)"},
+    {"handle": "amnestyfrance", "name": "Amnesty International France", "group": "abortion", "match": ["amnesty"], "site": "amnesty.fr", "source": "linked from amnesty.fr (2 Dec 2026)", "checked": "Instagram name \"Amnesty International France\", 445052 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Planning Familial", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "planning-familial.org"},
+    {"handle": null, "name": "ADMD", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "admd.net"},
+    {"handle": null, "name": "MAG Jeunes LGBT+", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "mag-jeunes.com"},
+    {"handle": null, "name": "Libre Pensée", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "fnlp.fr"},
+    {"handle": null, "name": "Collectif Avortement en Europe", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "ANCIC", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "ancic.asso.fr"},
+    {"handle": null, "name": "Le Mouvement Ultime Liberté", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "ultimeliberte.net"}
+  ]
+}

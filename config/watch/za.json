@@ -1,0 +1,15 @@
+{
+  "country": "ZA",
+  "teams": ["africa"],
+  "allies": [
+    {"handle": "freedomofreligionsa", "name": "Freedom of Religion South Africa", "group": "religious-freedom", "match": ["freedom of religion"], "site": "forsa.org.za", "source": "linked from forsa.org.za (2 Dec 2026)", "checked": "Instagram name \"Freedom of Religion SA\", 38 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "triangleproject_za", "name": "Triangle Project", "group": "gender", "match": ["triangle project"], "site": "triangle.org.za", "source": "linked from triangle.org.za (2 Dec 2026)", "checked": "Instagram name \"Triangle Project\", 4017 followers (3 Dec 2026)"},
+    {"handle": "genderdynamix", "name": "Gender DynamiX", "group": "gender", "match": ["gender dynamix"], "site": "genderdynamix.org.za", "checked": "Instagram name \"Gender Dynamix\", 4579 followers (3 Dec 2026)"},
+    {"handle": null, "name": "SWEAT", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "sweat.org.za"},
+    {"handle": null, "name": "DignitySA", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "dignitysa.org"},
+    {"handle": null, "name": "loveLife", "group": "sex-education", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "lovelife.org.za"},
+    {"handle": null, "name": "MSI South Africa", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"}
+  ]
+}

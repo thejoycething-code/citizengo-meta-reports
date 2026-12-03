@@ -1,0 +1,21 @@
+{
+  "country": "CH",
+  "teams": ["ch"],
+  "allies": [
+    {"handle": "shmk.ch", "name": "Schweizerische Hilfe für Mutter und Kind (SHMK)", "group": "pro-life", "match": ["mutter und kind"], "site": "shmk.ch", "source": "linked from shmk.ch (2 Dec 2026)", "checked": "Instagram name \"SHMK - Für Mutter und Kind\", 2802 followers (3 Dec 2026)"},
+    {"handle": "zukunftch", "name": "Zukunft CH", "group": "family", "match": ["zukunft"], "site": "zukunft-ch.ch", "checked": "Instagram name \"Stiftung Zukunft CH🇨🇭\", 1097 followers (3 Dec 2026)"},
+    {"handle": "kathpunktch", "name": "kath.ch", "group": "faith", "match": ["kath.ch", "kath ch"], "site": "kath.ch", "source": "linked from kath.ch (2 Dec 2026)", "checked": "Instagram name \"kath.ch\", 3917 followers (3 Dec 2026)"},
+    {"handle": "each.ch", "name": "Evangelische Allianz Schweiz", "group": "faith", "match": ["evangelische allianz"], "site": "each.ch", "source": "linked from each.ch (2 Dec 2026)", "checked": "Instagram name \"Schweizerische Evangelische Allianz SEA\", 1334 followers (3 Dec 2026)"},
+    {"handle": "acn_schweiz", "name": "Kirche in Not Schweiz", "group": "persecution", "match": ["kirche in not"], "site": "kirche-in-not.ch", "source": "linked from kirche-in-not.ch (2 Dec 2026)", "checked": "Instagram name \"Kirche in Not (ACN) Schweiz/FL\", 1877 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "dignitas", "name": "Dignitas", "group": "assisted-dying", "match": ["dignitas"], "site": "dignitas.ch", "checked": "Instagram name \"Dignitas\", 105486 followers (3 Dec 2026)"},
+    {"handle": "sexuellegesundheitschweiz", "name": "Sexuelle Gesundheit Schweiz", "group": "sex-education", "match": ["sexuelle gesundheit"], "site": "sexuelle-gesundheit.ch", "source": "linked from sexuelle-gesundheit.ch (2 Dec 2026)", "checked": "Instagram name \"Sexuelle Gesundheit Schweiz\", 2095 followers (3 Dec 2026)"},
+    {"handle": "pinkcross_ch", "name": "Pink Cross", "group": "gender", "match": ["pink cross"], "site": "pinkcross.ch", "source": "linked from pinkcross.ch (2 Dec 2026)", "checked": "Instagram name \"Pink Cross\", 7132 followers (3 Dec 2026)"},
+    {"handle": "transgendernetwork_ch", "name": "Transgender Network Switzerland", "group": "gender", "match": ["transgender network"], "site": "tgns.ch", "source": "linked from tgns.ch (2 Dec 2026)", "checked": "Instagram name \"TGNS Transgender Network CH\", 7242 followers (3 Dec 2026)"},
+    {"handle": null, "name": "EXIT Schweiz", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "exit.ch"},
+    {"handle": null, "name": "Pegasos Swiss Association", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "pegasos-association.com"},
+    {"handle": null, "name": "Freidenker-Vereinigung der Schweiz", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "frei-denken.ch"},
+    {"handle": null, "name": "Amnesty Schweiz", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "amnesty.ch"}
+  ]
+}

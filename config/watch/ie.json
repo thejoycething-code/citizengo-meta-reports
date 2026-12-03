@@ -1,0 +1,24 @@
+{
+  "country": "IE",
+  "teams": ["ie"],
+  "allies": [
+    {"handle": "ionainstitute", "name": "The Iona Institute", "group": "family", "match": ["iona"], "site": "ionainstitute.ie", "checked": "Instagram name \"Iona Institute\", 438 followers (3 Dec 2026)"},
+    {"handle": "humanlifeireland", "name": "Human Life International Ireland", "group": "pro-life", "match": ["human life"], "checked": "Instagram name \"Human Life Int Ireland\", 646 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "togetherforsafety", "name": "Together for Safety", "group": "abortion", "match": ["together for safety"], "site": "togetherforsafety.ie", "source": "linked from togetherforsafety.ie (2 Dec 2026)", "checked": "Instagram name \"Together for Safety\", 1107 followers (3 Dec 2026)"},
+    {"handle": "belongtoyouthservices", "name": "BeLonG To", "group": "gender", "match": ["belong to"], "site": "belongto.org", "source": "linked from belongto.org (2 Dec 2026)", "checked": "Instagram name \"Belong To\", 13326 followers (3 Dec 2026)"},
+    {"handle": "tenipics", "name": "TENI", "group": "gender", "match": ["teni"], "site": "teni.ie", "source": "linked from teni.ie (2 Dec 2026)", "checked": "Instagram name \"TENI\", 8193 followers (3 Dec 2026)"},
+    {"handle": "humanistireland", "name": "Humanist Association of Ireland", "group": "secularism", "match": ["humanist"], "site": "humanism.ie", "checked": "Instagram name \"HumanistIreland\", 1262 followers (3 Dec 2026)"},
+    {"handle": "icclrights", "name": "Irish Council for Civil Liberties", "group": "gender", "match": ["civil liberties"], "site": "iccl.ie", "source": "linked from iccl.ie (2 Dec 2026)", "checked": "Instagram name \"Irish Council for Civil Liberties\", 4139 followers (3 Dec 2026)"},
+    {"handle": "amnestyireland", "name": "Amnesty International Ireland", "group": "abortion", "match": ["amnesty"], "site": "amnesty.ie", "source": "linked from amnesty.ie (2 Dec 2026)", "checked": "Instagram name \"Amnesty International Ireland\", 16814 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Abortion Rights Campaign", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "abortionrightscampaign.ie"},
+    {"handle": null, "name": "National Women's Council", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "nwci.ie"},
+    {"handle": null, "name": "Irish Family Planning Association", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "ifpa.ie"},
+    {"handle": null, "name": "LGBT Ireland", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "lgbt.ie"},
+    {"handle": null, "name": "Outhouse", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "outhouse.ie"},
+    {"handle": null, "name": "End of Life Ireland", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "endoflifeireland.ie"},
+    {"handle": null, "name": "Atheist Ireland", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "atheist.ie"},
+    {"handle": null, "name": "START Doctors", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "startdoctors.ie"}
+  ]
+}

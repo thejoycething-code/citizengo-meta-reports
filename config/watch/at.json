@@ -1,0 +1,17 @@
+{
+  "country": "AT",
+  "teams": ["at"],
+  "allies": [
+    {"handle": "jugendfuerdasleben.at", "name": "Jugend für das Leben Österreich", "group": "pro-life", "match": ["jugend fur das leben"], "site": "jugendfuerdasleben.at", "source": "linked from jugendfuerdasleben.at (2 Dec 2026)", "checked": "Instagram name \"Jugend für das Leben\", 1992 followers (3 Dec 2026)"},
+    {"handle": "kircheinnot.at", "name": "Kirche in Not Österreich", "group": "persecution", "match": ["kirche in not"], "site": "kircheinnot.at", "source": "linked from kircheinnot.at (2 Dec 2026)", "checked": "Instagram name \"KIRCHE IN NOT - Österreich\", 12014 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "oegf_familienplanung", "name": "Österreichische Gesellschaft für Familienplanung", "group": "abortion", "match": ["familienplanung"], "site": "oegf.at", "source": "linked from oegf.at (2 Dec 2026)", "checked": "Instagram name \"Österreichische Gesellschaft für Familienplanung\", 1145 followers (3 Dec 2026)"},
+    {"handle": "amnestyaustria", "name": "Amnesty Österreich", "group": "abortion", "match": ["amnesty"], "site": "amnesty.at", "source": "linked from amnesty.at (2 Dec 2026)", "checked": "Instagram name \"Amnesty Österreich\", 17825 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Gynmed Ambulatorium", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "gynmed.at"},
+    {"handle": null, "name": "HOSI Wien", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "hosiwien.at"},
+    {"handle": null, "name": "TransX", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "transx.at"},
+    {"handle": null, "name": "ÖGHL (Gesellschaft für ein humanes Lebensende)", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "oeghl.at"},
+    {"handle": null, "name": "Freidenkerbund Österreich", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "freidenker.at"}
+  ]
+}

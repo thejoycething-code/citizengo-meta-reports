@@ -1,0 +1,31 @@
+{
+  "country": "IT",
+  "teams": ["it"],
+  "allies": [
+    {"handle": "movimento_per_la_vita_italiano", "name": "Movimento per la Vita", "group": "pro-life", "match": ["movimento per la vita"], "site": "mpv.org", "source": "linked from mpv.org (2 Dec 2026)", "checked": "Instagram name \"Movimento Per la Vita Italiano\", 1332 followers (3 Dec 2026)"},
+    {"handle": "generazionefamiglia", "name": "Generazione Famiglia", "group": "family", "match": ["generazione famiglia"], "site": "generazionefamiglia.it", "checked": "Instagram name \"Generazione Famiglia\", 1402 followers (3 Dec 2026)"},
+    {"handle": "cav_mangiagalli", "name": "CAV Mangiagalli (Centro di Aiuto alla Vita, Milan)", "group": "pro-life", "match": ["cav mangiagalli"], "checked": "Instagram name \"CAV Mangiagalli\", 1602 followers (3 Dec 2026)"},
+    {"handle": "scienzaevita_", "name": "Scienza & Vita", "group": "end-of-life", "match": ["scienza"], "site": "scienzaevita.org", "source": "linked from scienzaevita.org (2 Dec 2026)", "checked": "Instagram name \"Centro Studi Scienza & Vita\", 173 followers (3 Dec 2026)"},
+    {"handle": "lanuovabq", "name": "La Nuova Bussola Quotidiana", "group": "faith", "match": ["bussola"], "site": "lanuovabq.it", "source": "linked from lanuovabq.it (2 Dec 2026)", "checked": "Instagram name \"La Nuova Bussola Quotidiana\", 2203 followers (3 Dec 2026)"},
+    {"handle": "avvenire.it", "name": "Avvenire", "group": "faith", "match": ["avvenire"], "site": "avvenire.it", "source": "linked from avvenire.it (2 Dec 2026)", "checked": "Instagram name \"Avvenire\", 110016 followers (3 Dec 2026)"},
+    {"handle": "tv2000it", "name": "TV2000", "group": "faith", "match": ["tv2000"], "site": "tv2000.it", "source": "linked from tv2000.it (2 Dec 2026)", "checked": "Instagram name \"Tv2000\", 278448 followers (3 Dec 2026)"},
+    {"handle": "acs_italia", "name": "Aiuto alla Chiesa che Soffre", "group": "persecution", "match": ["chiesa che soffre"], "site": "acs-italia.org", "source": "linked from acs-italia.org (2 Dec 2026)", "checked": "Instagram name \"Aiuto alla Chiesa che Soffre\", 3824 followers (3 Dec 2026)"},
+    {"handle": "porteaperteitalia", "name": "Porte Aperte Italia", "group": "persecution", "match": ["porte aperte"], "site": "porteaperteitalia.org", "source": "linked from porteaperteitalia.org (2 Dec 2026)", "checked": "Instagram name \"Porte Aperte/Open Doors\", 14578 followers (3 Dec 2026)"},
+    {"handle": "centrostudilivatino", "name": "Centro Studi Rosario Livatino", "group": "religious-freedom", "match": ["livatino"], "site": "centrostudilivatino.it", "checked": "Instagram name \"Centro Studi Livatino\", 180 followers (3 Dec 2026)"},
+    {"handle": "apg23_org", "name": "Associazione Papa Giovanni XXIII", "group": "pro-life", "match": ["papa giovanni"], "site": "apg23.org", "source": "linked from apg23.org (2 Dec 2026)", "checked": "Instagram name \"Comunità Papa Giovanni XXIII\", 9298 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "associazione_luca_coscioni", "name": "Associazione Luca Coscioni", "group": "assisted-dying", "match": ["coscioni"], "site": "associazionelucacoscioni.it", "source": "linked from associazionelucacoscioni.it (2 Dec 2026)", "checked": "Instagram name \"Associazione Luca Coscioni\", 83655 followers (3 Dec 2026)"},
+    {"handle": "nonunadimeno", "name": "Non Una di Meno", "group": "abortion", "match": ["non una di meno"], "site": "nonunadimeno.wordpress.com", "source": "linked from nonunadimeno.wordpress.com (2 Dec 2026)", "checked": "Instagram name \"Non Una Di Meno\", 214467 followers (3 Dec 2026)"},
+    {"handle": "aiedroma", "name": "AIED", "group": "abortion", "match": ["aied"], "site": "aied-roma.it", "source": "linked from aied-roma.it (2 Dec 2026)", "checked": "Instagram name \"Aied Roma\", 544 followers (3 Dec 2026)"},
+    {"handle": "laiga_194", "name": "LAIGA 194", "group": "abortion", "match": ["laiga"], "site": "laiga194.it", "source": "linked from laiga194.it (2 Dec 2026)", "checked": "Instagram name \"LAIGA\", 9865 followers (3 Dec 2026)"},
+    {"handle": "uaar_it", "name": "UAAR", "group": "secularism", "match": ["uaar"], "site": "uaar.it", "source": "linked from uaar.it (2 Dec 2026)", "checked": "Instagram name \"Uaar\", 25193 followers (3 Dec 2026)"},
+    {"handle": "arcigay", "name": "Arcigay", "group": "gender", "match": ["arcigay"], "site": "arcigay.it", "source": "linked from arcigay.it (2 Dec 2026)", "checked": "Instagram name \"Arcigay | Associazione LGBTQIA+\", 24706 followers (3 Dec 2026)"},
+    {"handle": "gaycenter.it", "name": "Gay Center", "group": "gender", "match": ["gay center"], "site": "gaycenter.it", "source": "linked from gaycenter.it (2 Dec 2026)", "checked": "Instagram name \"Gay Center\", 15210 followers (3 Dec 2026)"},
+    {"handle": "famiglie_arcobaleno_official", "name": "Famiglie Arcobaleno", "group": "gender", "match": ["famiglie arcobaleno"], "site": "famigliearcobaleno.org", "source": "linked from famigliearcobaleno.org (2 Dec 2026)", "checked": "Instagram name \"Famiglie Arcobaleno\", 26512 followers (3 Dec 2026)"},
+    {"handle": "obiezione.respinta", "name": "Obiezione Respinta", "group": "abortion", "match": ["obiezione respinta"], "site": "obiezionerespinta.info", "source": "linked from obiezionerespinta.info (2 Dec 2026)", "checked": "Instagram name \"Obiezione Respinta!\", 31467 followers (3 Dec 2026)"},
+    {"handle": "amnestyitalia", "name": "Amnesty International Italia", "group": "abortion", "match": ["amnesty"], "site": "amnesty.it", "source": "linked from amnesty.it (2 Dec 2026)", "checked": "Instagram name \"Amnesty Italia\", 443420 followers (3 Dec 2026)"},
+    {"handle": null, "name": "MIT (Movimento Identità Trans)", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "mit-italia.it"},
+    {"handle": null, "name": "Exit Italia", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "exit-italia.ch"}
+  ]
+}

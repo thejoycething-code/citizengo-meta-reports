@@ -1,0 +1,28 @@
+{
+  "country": "BR",
+  "teams": ["br"],
+  "allies": [
+    {"handle": "brasilsemaborto", "name": "Movimento Brasil Sem Aborto", "group": "pro-life", "match": ["brasil sem aborto"], "site": "brasilsemaborto.com.br", "checked": "Instagram name \"Movimento Brasil Sem Aborto\", 14228 followers (3 Dec 2026)"},
+    {"handle": "marchapelavida", "name": "Marcha pela Vida (Fortaleza)", "group": "pro-life", "match": ["marcha pela vida"], "checked": "Instagram name \"Marcha Pela Vida - Fortaleza\", 1496 followers (3 Dec 2026)"},
+    {"handle": "cnbbnacional", "name": "CNBB", "group": "faith", "match": ["cnbb", "bispos do brasil"], "site": "cnbb.org.br", "source": "linked from cnbb.org.br (2 Dec 2026)", "checked": "Instagram name \"Conferência Nacional dos Bispos do Brasil\", 493016 followers (3 Dec 2026)"},
+    {"handle": "cancaonova", "name": "Canção Nova", "group": "faith", "match": ["cancao nova"], "site": "cancaonova.com", "checked": "Instagram name \"Canção Nova\", 3544745 followers (3 Dec 2026)"},
+    {"handle": "institutovida", "name": "Instituto Vida", "group": "pro-life", "match": ["instituto vida"], "checked": "Instagram name \"Instituto Vida\", 2558 followers (3 Dec 2026)"},
+    {"handle": "portasabertasbrasil", "name": "Portas Abertas", "group": "persecution", "match": ["portas abertas"], "site": "portasabertas.org.br", "source": "linked from portasabertas.org.br (2 Dec 2026)", "checked": "Instagram name \"Portas Abertas Brasil\", 513883 followers (3 Dec 2026)"},
+    {"handle": "acn_br", "name": "ACN Brasil (Ajuda à Igreja que Sofre)", "group": "persecution", "match": ["igreja que sofre", "acn"], "site": "acn.org.br", "source": "linked from acn.org.br (2 Dec 2026)", "checked": "Instagram name \"ACN Brasil\", 51701 followers (3 Dec 2026)"},
+    {"handle": "mulherespelavida", "name": "Mulheres pela Vida", "group": "pro-life", "match": ["mulheres pela vida"], "checked": "Instagram name \"Mulheres Pela Vida\", 165 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "anisbioetica", "name": "Anis Instituto de Bioética", "group": "abortion", "match": ["anis"], "site": "anis.org.br", "source": "linked from anis.org.br (2 Dec 2026)", "checked": "Instagram name \"Anis - Instituto de Bioética\", 29677 followers (3 Dec 2026)"},
+    {"handle": "ascatolicas", "name": "Católicas pelo Direito de Decidir", "group": "abortion", "match": ["catolicas"], "site": "catolicas.org.br", "source": "linked from catolicas.org.br (2 Dec 2026)", "checked": "Instagram name \"Católicas pelo Direito de Decidir\", 43952 followers (3 Dec 2026)"},
+    {"handle": "cfemea_feminista", "name": "CFEMEA", "group": "abortion", "match": ["cfemea"], "site": "cfemea.org.br", "source": "linked from cfemea.org.br (2 Dec 2026)", "checked": "Instagram name \"Cfemea\", 10371 followers (3 Dec 2026)"},
+    {"handle": "nempresanemmorta", "name": "Nem Presa Nem Morta", "group": "abortion", "match": ["nem presa nem morta"], "site": "nempresanemmorta.org", "source": "linked from nempresanemmorta.org (2 Dec 2026)", "checked": "Instagram name \"Nem Presa Nem Morta\", 105278 followers (3 Dec 2026)"},
+    {"handle": "aliancalgbti", "name": "Aliança Nacional LGBTI+", "group": "gender", "match": ["alianca nacional lgbti"], "site": "aliancalgbti.org.br", "checked": "Instagram name \"Aliança Nacional LGBTI 🇧🇷\", 40801 followers (3 Dec 2026)"},
+    {"handle": "grupogaydabahia", "name": "Grupo Gay da Bahia", "group": "gender", "match": ["grupo gay"], "site": "grupogaydabahia.com.br", "source": "linked from grupogaydabahia.com.br (2 Dec 2026)", "checked": "Instagram name \"Grupo Gay da Bahia (GGB)\", 19388 followers (3 Dec 2026)"},
+    {"handle": "casa1", "name": "Casa 1", "group": "gender", "match": ["casa 1"], "site": "casaum.org", "source": "linked from casaum.org (2 Dec 2026)", "checked": "Instagram name \"Casa 1\", 155140 followers (3 Dec 2026)"},
+    {"handle": "redefeministadesaude", "name": "Rede Feminista de Saúde", "group": "abortion", "match": ["feminista de saude"], "site": "redesaude.org.br", "source": "linked from redesaude.org.br (2 Dec 2026)"},
+    {"handle": null, "name": "Frente Nacional contra a Criminalização das Mulheres", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "ANTRA", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "antrabrasil.org"},
+    {"handle": null, "name": "ABGLT", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "abglt.org"},
+    {"handle": null, "name": "Anistia Internacional Brasil", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "anistia.org.br"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "country": "QC",
+  "teams": ["qc"],
+  "allies": [
+    {"handle": "campagnequebecvie", "name": "Campagne Québec-Vie", "group": "pro-life", "match": ["campagne quebec"], "site": "cqv.qc.ca", "checked": "Instagram name \"Campagne Québec-Vie\", 224 followers (3 Dec 2026)"},
+    {"handle": "sel_et_lumiere", "name": "Sel + Lumière", "group": "faith", "match": ["sel + lumiere", "sel et lumiere"], "site": "seletlumieremedia.org", "checked": "Instagram name \"Sel et Lumière\", 861 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "fqpn.qc", "name": "Fédération du Québec pour le planning des naissances", "group": "abortion", "match": ["planning des naissances"], "site": "fqpn.qc.ca", "source": "linked from fqpn.qc.ca (2 Dec 2026)", "checked": "Instagram name \"Fédération du Québec pour le planning des naissances\", 4251 followers (3 Dec 2026)"},
+    {"handle": "conseilquebecoislgbt", "name": "Conseil québécois LGBT", "group": "gender", "match": ["conseil quebecois lgbt"], "site": "conseil-lgbt.ca", "source": "linked from conseil-lgbt.ca (2 Dec 2026)", "checked": "Instagram name \"Conseil québecois LGBT\", 6156 followers (3 Dec 2026)"},
+    {"handle": "gris_montreal", "name": "GRIS-Montréal", "group": "sex-education", "match": ["gris"], "site": "gris.ca", "source": "linked from gris.ca (2 Dec 2026)", "checked": "Instagram name \"GRIS-Montréal\", 6173 followers (3 Dec 2026)"},
+    {"handle": "ffq_officiel", "name": "Fédération des femmes du Québec", "group": "abortion", "match": ["federation des femmes"], "site": "ffq.qc.ca", "source": "linked from ffq.qc.ca (2 Dec 2026)", "checked": "Instagram name \"Fédération des femmes du Québec\", 2816 followers (3 Dec 2026)"},
+    {"handle": null, "name": "AQDMD (Association québécoise pour le droit de mourir dans la dignité)", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "aqdmd.org"},
+    {"handle": null, "name": "Interligne", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "interligne.co"},
+    {"handle": null, "name": "Mouvement laïque québécois", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "mlq.qc.ca"}
+  ]
+}

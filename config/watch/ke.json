@@ -1,0 +1,17 @@
+{
+  "country": "KE",
+  "teams": ["africa"],
+  "allies": [
+
+  ],
+  "opponents": [
+    {"handle": "reproductivehealthnetwork", "name": "Reproductive Health Network Kenya", "group": "abortion", "match": ["reproductive health network"], "site": "rhnk.org", "source": "linked from rhnk.org (2 Dec 2026)", "checked": "Instagram name \"Reproductive Health Network\", 3032 followers (3 Dec 2026)"},
+    {"handle": "kelinkenya", "name": "KELIN", "group": "abortion", "match": ["kelin"], "site": "kelinkenya.org", "source": "linked from kelinkenya.org (2 Dec 2026)", "checked": "Instagram name \"Kelin Kenya\", 2348 followers (3 Dec 2026)"},
+    {"handle": "galck_ke", "name": "GALCK+", "group": "gender", "match": ["galck"], "site": "galck.org", "source": "linked from galck.org (2 Dec 2026)", "checked": "Instagram name \"galck+\", 11372 followers (3 Dec 2026)"},
+    {"handle": "creawkenya", "name": "CREAW", "group": "abortion", "match": ["creaw"], "site": "creawkenya.org", "source": "linked from creawkenya.org (2 Dec 2026)", "checked": "Instagram name \"CREAW Kenya\", 3258 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Ipas Africa Alliance", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "ipasafricaalliance.org"},
+    {"handle": null, "name": "Family Health Options Kenya", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "fhok.org"},
+    {"handle": null, "name": "MSI Kenya", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "msikenya.org"},
+    {"handle": null, "name": "National Gay and Lesbian Human Rights Commission", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "nglhrc.com"}
+  ]
+}

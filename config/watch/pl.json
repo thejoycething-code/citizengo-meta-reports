@@ -1,0 +1,25 @@
+{
+  "country": "PL",
+  "teams": ["pl"],
+  "allies": [
+    {"handle": "stopaborcji", "name": "Fundacja Pro – Prawo do Życia", "group": "pro-life", "match": ["prawo do zycia"], "site": "stopaborcji.pl", "source": "linked from stopaborcji.pl (2 Dec 2026)", "checked": "Instagram name \"Fundacja Pro - Prawo do życia\", 15595 followers (3 Dec 2026)"},
+    {"handle": "marszdlazycia", "name": "Marsz dla Życia i Rodziny", "group": "pro-life", "match": ["marsz dla zycia"], "site": "marszdlazycia.pl", "checked": "Instagram name \"Marsz dla Życia\", 575 followers (3 Dec 2026)"},
+    {"handle": "stowarzyszenieksskargi", "name": "Stowarzyszenie Ks. Piotra Skargi", "group": "family", "match": ["skargi"], "site": "piotrskarga.pl", "source": "linked from piotrskarga.pl (2 Dec 2026)", "checked": "Instagram name \"SKCh ks. Piotra Skargi\", 445 followers (3 Dec 2026)"},
+    {"handle": "aleteiapl", "name": "Aleteia Polska", "group": "faith", "match": ["aleteia"], "site": "pl.aleteia.org", "source": "linked from pl.aleteia.org (2 Dec 2026)", "checked": "Instagram name \"Aleteia PL - Duchowość i lifestyle\", 25671 followers (3 Dec 2026)"},
+    {"handle": "deon_pl", "name": "Deon.pl", "group": "faith", "match": ["deon"], "site": "deon.pl", "source": "linked from deon.pl (2 Dec 2026)", "checked": "Instagram name \"DEON.pl\", 58607 followers (3 Dec 2026)"},
+    {"handle": "goscniedzielny", "name": "Gość Niedzielny", "group": "faith", "match": ["gosc niedzielny"], "site": "gosc.pl", "source": "linked from gosc.pl (2 Dec 2026)", "checked": "Instagram name \"Gość Niedzielny\", 11955 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "aborcyjnydream", "name": "Aborcyjny Dream Team", "group": "abortion", "match": ["aborcyjny dream team"], "site": "aborcyjnydreamteam.pl", "source": "linked from aborcyjnydreamteam.pl (2 Dec 2026)", "checked": "Instagram name \"Aborcyjny Dream Team\", 126419 followers (3 Dec 2026)"},
+    {"handle": "federapl", "name": "FEDERA", "group": "abortion", "match": ["federa"], "site": "federa.org.pl", "source": "linked from federa.org.pl (2 Dec 2026)", "checked": "Instagram name \"Fundacja FEDERA\", 31827 followers (3 Dec 2026)"},
+    {"handle": "strajk_kobiet", "name": "Ogólnopolski Strajk Kobiet", "group": "abortion", "match": ["strajk kobiet"], "site": "strajkkobiet.eu", "source": "linked from strajkkobiet.eu (2 Dec 2026)", "checked": "Instagram name \"Ogólnopolski Strajk Kobiet\", 329936 followers (3 Dec 2026)"},
+    {"handle": "kph_official", "name": "Kampania Przeciw Homofobii", "group": "gender", "match": ["homofobii"], "site": "kph.org.pl", "source": "linked from kph.org.pl (2 Dec 2026)", "checked": "Instagram name \"Kampania Przeciw Homofobii\", 71733 followers (3 Dec 2026)"},
+    {"handle": "lambdawarszawa", "name": "Lambda Warszawa", "group": "gender", "match": ["lambda"], "site": "lambdawarszawa.org", "source": "linked from lambdawarszawa.org (2 Dec 2026)", "checked": "Instagram name \"Lambda Warszawa\", 8507 followers (3 Dec 2026)"},
+    {"handle": "amnesty_international_polska", "name": "Amnesty International Polska", "group": "abortion", "match": ["amnesty"], "site": "amnesty.org.pl", "source": "linked from amnesty.org.pl (2 Dec 2026)", "checked": "Instagram name \"Amnesty Polska\", 50014 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Aborcja Bez Granic", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "aborcjabezgranic.info"},
+    {"handle": null, "name": "Miłość Nie Wyklucza", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "mnw.org.pl"},
+    {"handle": null, "name": "Trans-Fuzja", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "transfuzja.org"},
+    {"handle": null, "name": "Grupa Ponton", "group": "sex-education", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "ponton.org.pl"},
+    {"handle": null, "name": "Fundacja Wolność od Religii", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "wolnoscodreligii.pl"}
+  ]
+}

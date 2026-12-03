@@ -1,0 +1,12 @@
+{
+  "country": "UG",
+  "teams": ["africa"],
+  "allies": [
+
+  ],
+  "opponents": [
+    {"handle": null, "name": "Reproductive Health Uganda", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "reproductivehealthuganda.org"},
+    {"handle": null, "name": "Sexual Minorities Uganda", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "sexualminoritiesuganda.com"},
+    {"handle": null, "name": "Chapter Four Uganda", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "chapterfouruganda.org"}
+  ]
+}

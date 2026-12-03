@@ -66,11 +66,13 @@ async function main() {
   const base = String(process.env.SUPABASE_URL || '').trim().replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
   const key = process.env.SUPABASE_SERVICE_KEY;
   const H = { apikey: key, Authorization: `Bearer ${key}` };
-  const read = async (table, q) => { const r = await fetch(`${base}/rest/v1/${table}?${q}`, { headers: H }); if (!r.ok) throw new Error(`read ${table} HTTP ${r.status}`); return r.json(); };
+  const read1 = async (table, q) => { const r = await fetch(`${base}/rest/v1/${table}?${q}`, { headers: H }); if (!r.ok) throw new Error(`read ${table} HTTP ${r.status}`); return r.json(); };
+  // Paged: every country's lists (2 Dec 2026) pass the 1,000 rows one read returns.
+  const read = async (table, q) => { const out = []; for (let o = 0; ; o += 1000) { const b = await read1(table, `${q}&limit=1000&offset=${o}`); out.push(...b); if (b.length < 1000) return out; } };
   const pg = dryRun ? null : makePg();
   const manual = (() => { try { return require('../config/listen-bluesky.json'); } catch (e) { return {}; } })();
-  const watched = await read('peer_ig_accounts', 'select=username,label,stance,country&limit=1000');
-  const known = Object.fromEntries((await read('listen_bsky_accounts', 'select=*&limit=1000').catch(() => [])).map((a) => [a.ig_username, a]));
+  const watched = await read('peer_ig_accounts', 'select=username,label,stance,country&order=username.asc');
+  const known = Object.fromEntries((await read('listen_bsky_accounts', 'select=*&order=ig_username.asc').catch(() => [])).map((a) => [a.ig_username, a]));
   const now = Date.now();
   let found = 0, posts = 0, failed = 0;
   const accounts = [];

@@ -1,0 +1,34 @@
+{
+  "country": "ES",
+  "teams": ["es"],
+  "allies": [
+    {"handle": "derechoavivir", "name": "Derecho a Vivir", "group": "pro-life", "match": ["derecho a vivir"], "checked": "Instagram name \"Derecho a Vivir / SALVANDO VIDAS\", 4465 followers (3 Dec 2026)"},
+    {"handle": "fundacion_redmadre", "name": "Fundación RedMadre", "group": "pro-life", "match": ["redmadre"], "site": "redmadre.es", "source": "linked from redmadre.es (2 Dec 2026)", "checked": "Instagram name \"Fundación REDMADRE\", 14478 followers (3 Dec 2026)"},
+    {"handle": "abogadoscrist", "name": "Abogados Cristianos", "group": "religious-freedom", "match": ["abogados cristianos"], "site": "abogadoscristianos.es", "source": "linked from abogadoscristianos.es (2 Dec 2026)", "checked": "Instagram name \"Abogados Cristianos\", 63012 followers (3 Dec 2026)"},
+    {"handle": "acdp_es", "name": "Asociación Católica de Propagandistas", "group": "faith", "match": ["propagandistas"], "site": "acdp.es", "source": "linked from acdp.es (2 Dec 2026)", "checked": "Instagram name \"Asociación Católica de Propagandistas\", 36007 followers (3 Dec 2026)"},
+    {"handle": "prensacee", "name": "Conferencia Episcopal Española", "group": "faith", "match": ["episcopal"], "site": "conferenciaepiscopal.es", "source": "linked from conferenciaepiscopal.es (2 Dec 2026)", "checked": "Instagram name \"Conferencia Episcopal Española\", 25444 followers (3 Dec 2026)"},
+    {"handle": "fundacionlejeune_es", "name": "Fundación Jérôme Lejeune España", "group": "pro-life", "match": ["lejeune"], "site": "fundacionlejeune.es", "source": "linked from fundacionlejeune.es (2 Dec 2026)", "checked": "Instagram name \"Fundación Jérôme Lejeune España\", 6507 followers (3 Dec 2026)"},
+    {"handle": "profesionalesporlaetica", "name": "Profesionales por la Ética", "group": "family", "match": ["profesionales por la etica"], "site": "profesionalesetica.org", "source": "linked from profesionalesetica.org (2 Dec 2026)", "checked": "Instagram name \"Profesionales por la Ética\", 653 followers (3 Dec 2026)"},
+    {"handle": "cope_es", "name": "COPE", "group": "faith", "match": ["cope"], "site": "cope.es", "source": "linked from cope.es (2 Dec 2026)", "checked": "Instagram name \"COPE\", 878691 followers (3 Dec 2026)"},
+    {"handle": "infovaticana", "name": "InfoVaticana", "group": "faith", "match": ["infovaticana"], "checked": "Instagram name \"INFOVATICANA\", 14648 followers (3 Dec 2026)"},
+    {"handle": "religionenlibertad", "name": "Religión en Libertad", "group": "faith", "match": ["religion en libertad"], "checked": "Instagram name \"Religion en Libertad\", 13225 followers (3 Dec 2026)"},
+    {"handle": "eldebate_com", "name": "El Debate", "group": "policy", "match": ["el debate"], "site": "eldebate.com", "source": "linked from eldebate.com (2 Dec 2026)", "checked": "Instagram name \"El Debate\", 695573 followers (3 Dec 2026)"},
+    {"handle": "ayudaiglesianecesitada", "name": "Ayuda a la Iglesia Necesitada", "group": "persecution", "match": ["ayuda a la iglesia"], "site": "ayudaalaiglesianecesitada.org", "source": "linked from ayudaalaiglesianecesitada.org (2 Dec 2026)", "checked": "Instagram name \"Ayuda a la Iglesia Necesitada\", 26899 followers (3 Dec 2026)"},
+    {"handle": "puertasabiertas_es", "name": "Puertas Abiertas España", "group": "persecution", "match": ["puertas abiertas"], "site": "puertasabiertas.org", "checked": "Instagram name \"Puertas Abiertas España\", 44170 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "derechoamorir", "name": "Derecho a Morir Dignamente", "group": "assisted-dying", "match": ["morir dignamente"], "site": "derechoamorir.org", "source": "linked from derechoamorir.org (2 Dec 2026)", "checked": "Instagram name \"Derecho a Morir Dignamente | Derechos al final de la vida\", 4913 followers (3 Dec 2026)"},
+    {"handle": "felgtbi", "name": "FELGTBI+", "group": "gender", "match": ["felgtb", "federacion estatal lgtbi"], "site": "felgtbi.org", "source": "linked from felgtbi.org (2 Dec 2026)"},
+    {"handle": "cogam_lgtbi", "name": "COGAM", "group": "gender", "match": ["cogam"], "site": "cogam.es", "source": "linked from cogam.es (2 Dec 2026)", "checked": "Instagram name \"COGAM Colectivo LGTBI+ Madrid\", 29832 followers (3 Dec 2026)"},
+    {"handle": "fundaciontriangulo", "name": "Fundación Triángulo", "group": "gender", "match": ["triangulo"], "site": "fundaciontriangulo.org", "source": "linked from fundaciontriangulo.org (2 Dec 2026)", "checked": "Instagram name \"Fundación Triángulo\", 9598 followers (3 Dec 2026)"},
+    {"handle": "plataformatrans", "name": "Plataforma Trans", "group": "gender", "match": ["plataforma trans"], "site": "plataformatrans.org", "checked": "Instagram name \"Federación Plataforma Trans\", 8300 followers (3 Dec 2026)"},
+    {"handle": "europalaica", "name": "Europa Laica", "group": "secularism", "match": ["europa laica"], "site": "laicismo.org", "checked": "Instagram name \"Europa Laica\", 126 followers (3 Dec 2026)"},
+    {"handle": "amnistiaespana", "name": "Amnistía Internacional España", "group": "abortion", "match": ["amnistia"], "site": "es.amnesty.org", "source": "linked from es.amnesty.org (2 Dec 2026)", "checked": "Instagram name \"Amnistía Internacional España\", 157244 followers (3 Dec 2026)"},
+    {"handle": null, "name": "ACAI (clínicas acreditadas para la interrupción del embarazo)", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "acaive.com"},
+    {"handle": null, "name": "Federación de Planificación Familiar Estatal", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "fpfe.org"},
+    {"handle": null, "name": "Chrysallis", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "chrysallis.org.es"},
+    {"handle": null, "name": "Comisión 8M", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Católicas por el Derecho a Decidir España", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "catolicasporelderechoadecidir.net"},
+    {"handle": null, "name": "Orgullo Madrid (MADO)", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "madridorgullo.com"}
+  ]
+}

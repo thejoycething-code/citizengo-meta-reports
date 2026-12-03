@@ -1,0 +1,20 @@
+{
+  "country": "HU",
+  "teams": ["hu"],
+  "allies": [
+    {"handle": "keszgroup", "name": "KÉSZ (Keresztény Értelmiségiek Szövetsége)", "group": "faith", "match": ["kesz"], "site": "kesz.hu", "source": "linked from kesz.hu (2 Dec 2026)", "checked": "Instagram name \"KÉSZ Group\", 5108 followers (3 Dec 2026)"},
+    {"handle": "alapjogokert_kozpont", "name": "Alapjogokért Központ", "group": "policy", "match": ["alapjogokert"], "site": "alapjogokert.hu", "source": "linked from alapjogokert.hu (2 Dec 2026)", "checked": "Instagram name \"Alapjogokért Központ\", 4160 followers (3 Dec 2026)"},
+    {"handle": "magyarkurir", "name": "Magyar Kurír", "group": "faith", "match": ["magyar kurir"], "site": "magyarkurir.hu", "source": "linked from magyarkurir.hu (2 Dec 2026)", "checked": "Instagram name \"Magyar Kurír\", 3845 followers (3 Dec 2026)"},
+    {"handle": "mathiascorvinuscollegium_mcc", "name": "Mathias Corvinus Collegium", "group": "policy", "match": ["mathias corvinus", "mcc"], "site": "mcc.hu", "source": "linked from mcc.hu (2 Dec 2026)", "checked": "Instagram name \"Mathias Corvinus Collegium\", 5851 followers (3 Dec 2026)"},
+    {"handle": "hungaryhelps", "name": "Hungary Helps", "group": "persecution", "match": ["hungary helps"], "site": "hungaryhelps.gov.hu", "source": "linked from hungaryhelps.gov.hu (2 Dec 2026)", "checked": "Instagram name \"Hungary Helps\", 2059 followers (3 Dec 2026)"}
+  ],
+  "opponents": [
+    {"handle": "hattertarsasag", "name": "Háttér Társaság", "group": "gender", "match": ["hatter"], "site": "hatter.hu", "source": "linked from hatter.hu (2 Dec 2026)", "checked": "Instagram name \"Háttér Társaság\", 23615 followers (3 Dec 2026)"},
+    {"handle": "ataszjelenti", "name": "TASZ", "group": "gender", "match": ["tasz", "szabadsagjogokert"], "site": "tasz.hu", "candidates": ["tasz_hu"], "source": "linked from tasz.hu (2 Dec 2026)"},
+    {"handle": "budapestpride", "name": "Budapest Pride", "group": "gender", "match": ["budapest pride"], "site": "budapestpride.hu", "checked": "Instagram name \"Budapest Pride\", 41449 followers (3 Dec 2026)"},
+    {"handle": "labrisz_egyesulet", "name": "Labrisz Leszbikus Egyesület", "group": "gender", "match": ["labrisz"], "site": "labrisz.hu", "source": "linked from labrisz.hu (2 Dec 2026)", "checked": "Instagram name \"Labrisz Egyesület\", 3760 followers (3 Dec 2026)"},
+    {"handle": "amnesty_hungary", "name": "Amnesty International Magyarország", "group": "abortion", "match": ["amnesty"], "site": "amnesty.hu", "source": "linked from amnesty.hu (2 Dec 2026)", "checked": "Instagram name \"Amnesty Magyarország\", 32294 followers (3 Dec 2026)"},
+    {"handle": null, "name": "PATENT Egyesület", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "patent.org.hu"},
+    {"handle": null, "name": "Transvanilla Transgender Egyesület", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "transvanilla.hu"}
+  ]
+}

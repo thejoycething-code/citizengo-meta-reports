@@ -1,0 +1,12 @@
+{
+  "country": "NG",
+  "teams": ["africa"],
+  "allies": [
+
+  ],
+  "opponents": [
+    {"handle": "msinigeria", "name": "MSI Nigeria", "group": "abortion", "match": ["msi"], "site": "msinigeria.org", "checked": "Instagram name \"MSI Store\", 36 followers (3 Dec 2026)"},
+    {"handle": "ppfnigeria", "name": "Planned Parenthood Federation of Nigeria", "group": "abortion", "match": ["planned parenthood"], "site": "ppfn.org", "source": "linked from ppfn.org (2 Dec 2026)", "checked": "Instagram name \"Planned Parenthood Federation of Nigeria\", 2005 followers (3 Dec 2026)"},
+    {"handle": "tiersnigeria", "name": "The Initiative for Equal Rights (TIERs)", "group": "gender", "match": ["equal rights", "tiers"], "site": "theinitiativeforequalrights.org", "source": "linked from theinitiativeforequalrights.org (2 Dec 2026)", "checked": "Instagram name \"The Initiative 4 Equal Rights\", 8346 followers (3 Dec 2026)"}
+  ]
+}
