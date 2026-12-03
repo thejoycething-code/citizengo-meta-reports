@@ -12,23 +12,20 @@
 // Nothing is published anywhere.
 
 const fs = require('fs');
-const { execFileSync } = require('child_process');
 const os = require('os');
 const path = require('path');
 const { loadEnv } = require('../lib/graph');
 const { supabaseStore } = require('../lib/store');
 const D = require('../lib/desk');
+const V = require('../lib/video');
 
 const MAX = 25 * 1024 * 1024;
 
-function smaller(file) {
-  let ff = null;
-  for (const p of ['/opt/homebrew/bin/ffmpeg', '/usr/local/bin/ffmpeg', '/usr/bin/ffmpeg']) if (fs.existsSync(p)) ff = p;
-  if (!ff) try { ff = execFileSync('python3', ['-c', 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())']).toString().trim(); } catch (e) { ff = null; }
+function smaller(file, out = path.join(os.tmpdir(), `clip-${process.pid}.mp4`)) {
+  const ff = V.findFfmpeg();
   if (!ff) throw new Error('The clip is over 25 MB and ffmpeg is not here to make it smaller.');
-  const out = path.join(os.tmpdir(), `clip-${process.pid}.mp4`);
-  execFileSync(ff, ['-loglevel', 'error', '-y', '-i', file, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28', '-maxrate', '2500k', '-bufsize', '5000k', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', out]);
-  return out;
+  return V.reencode(ff, file, out, ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28', '-maxrate', '2500k', '-bufsize', '5000k'],
+    ['-c:a', 'aac', '-b:a', '96k']);
 }
 
 const clipPath = (team, id, version) => `${team}/clips/${id}/${version}.mp4`;
@@ -54,4 +51,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { clipPath };
+module.exports = { clipPath, smaller };
