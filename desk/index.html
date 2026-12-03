@@ -4999,7 +4999,7 @@ function lkReq(extra){const F=LK.fam&&LK.fam.ok?LK.fam:null;const cs=lkCountries
 /* Title builder: the code as it will read, for the first country. */
 function lkCodePreview(){const f=LK.f,c=lkCountries()[0];const o=lkOutlets()[0];const t=String(f.title||"").trim().replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"Title";
   const flow=!o?"FB1":o.channel==="offline"?"OF1":o.channel==="partner"?"PN1":o.way==="source"?"P1":String(o.platformCode).toUpperCase()+"1";const d=new Date().toISOString().slice(0,10).replace(/-/g,"_");
-  return `<span class="lkcode"><i>${esc(c?c.list:"LIST")}</i>-${d}-<i>${esc(t)}</i>-${esc((LK.st&&LK.st.copilot&&LK.st.copilot.owner)||"YOU")}-${esc(f.family)}_NA-${esc(c?c.scope||"GL":f.scopeCode)}-${esc(c?c.topic||"OT":f.topicCode)}-<i>${esc(c?c.id:"ID")}</i>-<i>${f.num==="auto"?flow.replace(/\d$/,"?"):flow.replace(/\d$/,f.num)}</i></span>`}
+  return `<span class="lkcode"><i>${esc(c?c.list:"LIST")}</i>-${d}-<i>${esc(t)}</i>-${esc((LK.st&&LK.st.copilot&&LK.st.copilot.owner)||"YOU")}-${esc(f.family)}_NA-${esc(c?c.scope||"GL":f.scopeCode)}-${esc(c?c.topic||"OT":f.topicCode)}-<i>${esc(c?c.id:"ID")}</i>-<i>${f.num==="auto"?flow.replace(/\d+$/,"?"):flow.replace(/\d+$/,f.num)}</i></span>`}
 function lkWhere(){const f=LK.f,src=LK_SRC[f.utmSource],gift=f.family!=="AA";
   const seg=lkSeg("way",[["social",`${lkIco("fb",14)} Social`],["offline",`${lkIco("off",14)} Offline`],["partner",`${lkIco("pn",14)} Partner or custom code`],["source",`${lkIco("src",14)} Source and medium`]],f.way);
   if(f.way==="social")return seg+`<div class="lknets" role="group" aria-label="Networks">${LK_PLAT.map(([k,l])=>`<button type="button" class="lknet${f.nets[k]?" on":""}" aria-pressed="${!!f.nets[k]}" data-lk-net="${k}">${lkIco(k)}<span>${l}</span></button>`).join("")}</div>
@@ -5026,7 +5026,7 @@ function lkForm(){const f=LK.f,F=LK.fam;const pet=f.family==="AA";const found=F&
     <label class="wsf">Campaign title <small id="lkLen">(${String(f.title||"").length}/60, goes in the code)</small><input data-lk-f="title" id="lkTitle" value="${esc(f.title)}" maxlength="60" placeholder="YE2026 SM Advent Reel"></label>
     <div class="lkcodewrap" id="lkCode">${lkCodePreview()}</div>
     <fieldset class="wsf"><legend>Where it's shared</legend>${lkWhere()}</fieldset>
-    <label class="wsf">Post number<select data-lk-f="num">${lkOpt([["auto","Next free number (recommended)"],...[1,2,3,4,5].map(x=>[String(x),String(x)])],f.num)}</select></label>
+    <div class="tlrow"><label class="wsf">Post number<select data-lk-f="num">${lkOpt([["auto","Next free number (recommended)"],["pick","I'll choose the number"]],f.num==="auto"?"auto":"pick")}</select></label>${f.num==="auto"?"":`<label class="wsf">Number <small>(1-99)</small><input type="number" min="1" max="99" inputmode="numeric" data-lk-f="numv" value="${esc(f.num)}" style="width:7em"></label>`}</div>
     <div class="tpacts"><button class="btn small${LK.prev?"":" primary"}" data-lk-check${LK.busy||!lkOn()||!n?" disabled":""}>Check ${n} link${n===1?"":"s"}</button>${LK.prev?`<button class="btn small primary" data-lk-gomake${LK.busy||!lkOn()?" disabled":""}>${LK.busy?esc(LK.prog||"Making…"):`Make ${LK.prev.links} link${LK.prev.links===1?"":"s"}`}</button>`:""}</div>
     ${LK.prev?lkPreview():""}
     <span class="src">The same options as Campaign Copilot's link maker, with your own sign-in. The check looks for each code's post number among Looker's codes, our posts' links and everything made here.</span></section>`}
@@ -5093,9 +5093,11 @@ document.addEventListener("click",async ev=>{const t=ev.target;if(!t.closest||!t
     F.countries.push({list,id:v.id,topic:F.topic,scope:F.scope,added:true,name});F.rows.push({list,id:v.id,name,added:true,cells:(F.posts||[]).map(p=>({links:[],errors:[],missing:(p.outlets||[]).map(o=>o.flow)}))});F.no_page=F.no_page.filter(x=>x.list!==list);(F.posts||[]).forEach(p=>p.gaps++);renderTools();toast("Added. Use Fill gaps to make its links.");return}
 });
 document.addEventListener("change",ev=>{const t=ev.target;const k=t.dataset&&t.dataset.lkF;if(!k)return;
+  if(k==="numv"){const n=Math.min(99,Math.max(1,parseInt(t.value,10)||1));LK.f.num=String(n);t.value=n;lkReset();const c=$("#lkCode");if(c)c.innerHTML=lkCodePreview();return}
+  if(k==="num"&&t.value==="pick"){LK.f.num="1";lkReset();renderTools();return}
   if(t.tagName==="INPUT"&&t.type!=="checkbox"){LK.f[k]=t.value;return}
   LK.f[k]=t.type==="checkbox"?t.checked:t.value;if(k==="utmSource"&&LK_SRC[t.value]&&!LK_SRC[t.value].includes(LK.f.utmMedium))LK.f.utmMedium=LK_SRC[t.value][0];if(k==="utmSource"&&t.value==="_entity")LK.f.utmMedium="referral";lkReset();renderTools()});
-document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset&&t.dataset.lkF&&t.tagName==="INPUT"&&t.type!=="checkbox"){const k=t.dataset.lkF;LK.f[k]=k==="partnerCode"?t.value.toLowerCase():t.value;if(LK.prev){LK.prev=null;const b=$("[data-lk-gomake]");if(b)b.remove()}
+document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset&&t.dataset.lkF&&t.tagName==="INPUT"&&t.type!=="checkbox"){const k=t.dataset.lkF;if(k==="numv"){const n=parseInt(t.value,10);if(n>=1&&n<=99){LK.f.num=String(n);if(LK.prev){LK.prev=null;const g=$("[data-lk-gomake]");if(g)g.remove()}const c=$("#lkCode");if(c)c.innerHTML=lkCodePreview()}return}LK.f[k]=k==="partnerCode"?t.value.toLowerCase():t.value;if(LK.prev){LK.prev=null;const b=$("[data-lk-gomake]");if(b)b.remove()}
     if(k==="title"){const l=$("#lkLen");if(l)l.textContent=`(${t.value.length}/60, goes in the code)`}const c=$("#lkCode");if(c)c.innerHTML=lkCodePreview();return}
   if(t.id==="lkQ"){LK.q=t.value;const pos=t.selectionStart;renderTools();const n=$("#lkQ");if(n){n.focus();n.setSelectionRange(pos,pos)}}});
 window.addEventListener("focus",()=>{if(TL.tab==="links"&&LK.st&&!lkOn()){LK.st=null;lkLoad()}});

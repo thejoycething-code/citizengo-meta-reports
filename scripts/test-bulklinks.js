@@ -60,6 +60,14 @@ eq('not a code', [B.parseCode('hello'), B.parseCode('EN_GB-2026-T-FMA-MD-GL-OT-7
   eq('numbers to send', r.numbers, { 'EN_GB|fb': 3, 'EN_US|fb': 2 });
   eq('flag only, no bump', B.checkNumbers(planned, used, { auto: false }).cells.map((c) => c.status), ['used', 'free', 'free']);
 }
+{
+  // Post numbers beyond 5 [3 Dec 2026, Chris: up to 99].
+  eq('code with a two-digit post number', B.parseCode('EN_GB-2026_12_01-Advent-FMA-MD_CLS-GL-OT-718-FB12'), { list: 'EN_GB', date: '2026_12_01', title: 'Advent', owner: 'FMA', family: 'MD', id: '718', prefix: 'FB', n: 12 });
+  const used = [1, 2, 3, 4, 5, 6].map((n) => B.parseCode(`EN_GB-2026_11_20-P${n}-CJO-MD_CLS-GL-OT-718-FB${n}`));
+  const r = B.checkNumbers({ title: 'Advent Day 7', links: [{ list: 'EN_GB', id: '718', outlet: 'fb', flow: 'FB1' }] }, used);
+  eq('next free number goes past 5', [r.cells[0].flow, r.cells[0].status, r.numbers], ['FB7', 'bumped', { 'EN_GB|fb': 7 }]);
+  eq('a chosen number up to 99 is kept', [B.outletArgs({ platformCode: 'fb', flow: 42 }).flow, B.outletArgs({ platformCode: 'fb', flow: 100 }).flow], ['FB42', 'FB1']);
+}
 const pet = (id, list, title, scope = 'GL', at = '2026-11-19', topic = 'FR') => ({ petitionId: id, title, createdAt: at, list: { code: list, displayName: list }, scope: { code: scope }, topic: { code: topic } });
 const seed = pet(20024, 'VLS_BE', 'EU Chat Control', 'GL', '2026-11-18');
 const found = [pet(20041, 'HU_HU', 'EU Chat Control', 'GL', '2026-11-20', 'OT'), pet(20040, 'DE_DE', 'EU Chat Control'), pet(18633, 'DE_DE', 'Chat Control Third Attempt', 'LO'),
