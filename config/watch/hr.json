@@ -2,19 +2,14 @@
   "country": "HR",
   "teams": ["hr"],
   "allies": [
-    {"handle": "uime_obitelji", "name": "U ime obitelji", "group": "family", "match": ["u ime obitelji"], "site": "uimeobitelji.net"},
-    {"handle": "hodzazivot", "name": "Hod za život", "group": "pro-life", "match": ["hod za zivot"], "site": "hodzazivot.hr", "source": "linked from hodzazivot.hr (2 Dec 2026)"},
-    {"handle": "40danazazivot", "name": "40 dana za život", "group": "pro-life", "match": ["40 dana"], "site": "40danazazivot.hr"},
-    {"handle": "vigilare_ngo", "name": "Vigilare", "group": "family", "match": ["vigilare"], "site": "vigilare.org", "candidates": ["vigilare_hr"], "source": "linked from vigilare.org (2 Dec 2026)"},
-    {"handle": "grozd_hr", "name": "GROZD", "group": "family", "match": ["grozd"], "site": "grozd.hr"},
-    {"handle": "hkr_hkm", "name": "Hrvatska katolička mreža", "group": "faith", "match": ["katolicka mreza"], "site": "hkm.hr", "candidates": ["hkm_hr"], "source": "linked from hkm.hr (2 Dec 2026)"},
-    {"handle": "bitno_net", "name": "Bitno.net", "group": "faith", "match": ["bitno"], "site": "bitno.net"}
+    {"handle": "hodzazivot", "name": "Hod za život", "group": "pro-life", "match": ["hod za zivot"], "site": "hodzazivot.hr", "source": "linked from hodzazivot.hr (2 Dec 2026)", "checked": "Instagram name \"Hod za život Hrvatska\", 10815 followers (3 Dec 2026)"},
+    {"handle": "vigilare_ngo", "name": "Vigilare", "group": "family", "match": ["vigilare"], "site": "vigilare.org", "source": "linked from vigilare.org (2 Dec 2026)", "checked": "Instagram name \"Vigilare\", 328 followers (3 Dec 2026)"}
   ],
   "opponents": [
-    {"handle": "zagrebpride", "name": "Zagreb Pride", "group": "gender", "match": ["zagreb pride"], "site": "zagreb-pride.net", "candidates": ["zagreb_pride"], "source": "linked from zagreb-pride.net (2 Dec 2026)"},
-    {"handle": "centar.cesi", "name": "CESI", "group": "abortion", "match": ["cesi"], "site": "cesi.hr", "candidates": ["cesi_hr"], "source": "linked from cesi.hr (2 Dec 2026)"},
-    {"handle": "kontra_hr", "name": "Kontra", "group": "gender", "match": ["kontra"], "site": "kontra.hr"},
-    {"handle": "transaid_hr", "name": "Trans Aid", "group": "gender", "match": ["trans aid"], "site": "transaid.hr"},
-    {"handle": "amnesty_hr", "name": "Amnesty International Hrvatska", "group": "abortion", "match": ["amnesty"], "site": "amnesty.hr"}
+    {"handle": "zagrebpride", "name": "Zagreb Pride", "group": "gender", "match": ["zagreb pride"], "site": "zagreb-pride.net", "source": "linked from zagreb-pride.net (2 Dec 2026)", "checked": "Instagram name \"Zagreb Pride\", 9184 followers (3 Dec 2026)"},
+    {"handle": "centar.cesi", "name": "CESI", "group": "abortion", "match": ["cesi"], "site": "cesi.hr", "source": "linked from cesi.hr (2 Dec 2026)", "checked": "Instagram name \"CESI\", 1614 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Kontra", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "kontra.hr"},
+    {"handle": null, "name": "Trans Aid", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "transaid.hr"},
+    {"handle": null, "name": "Amnesty International Hrvatska", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "amnesty.hr"}
   ]
 }

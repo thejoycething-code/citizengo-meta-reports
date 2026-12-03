@@ -2,20 +2,16 @@
   "country": "SK",
   "teams": ["sk"],
   "allies": [
-    {"handle": "forumzivota", "name": "Fórum života", "group": "pro-life", "match": ["forum zivota"], "site": "forumzivota.sk", "source": "linked from forumzivota.sk (2 Dec 2026)"},
-    {"handle": "pochodzazivot", "name": "Národný pochod za život", "group": "pro-life", "match": ["pochod za zivot"], "site": "pochodzazivot.sk", "candidates": ["narodnypochodzazivot"], "source": "linked from pochodzazivot.sk (2 Dec 2026)"},
-    {"handle": "aliancazarodinu", "name": "Aliancia za rodinu", "group": "family", "match": ["aliancia za rodinu"], "site": "alianciazarodinu.sk"},
-    {"handle": "institutludskychprav", "name": "Inštitút ľudských práv a rodinnej politiky", "group": "family", "match": ["rodinnej politiky"], "site": "ludskeprava.sk"},
-    {"handle": "mladiprozivot", "name": "Mladí pre život", "group": "pro-life", "match": ["mladi pre zivot"]},
-    {"handle": "kbs_sk", "name": "Konferencia biskupov Slovenska", "group": "faith", "match": ["konferencia biskupov", "kbs"], "site": "kbs.sk"},
-    {"handle": "televizia_lux", "name": "TV LUX", "group": "faith", "match": ["lux"], "site": "tvlux.sk", "candidates": ["tvlux"], "source": "linked from tvlux.sk (2 Dec 2026)"},
-    {"handle": "dennikpostoj", "name": "Postoj", "group": "faith", "match": ["postoj"], "site": "postoj.sk", "candidates": ["postoy"], "source": "linked from postoj.sk (2 Dec 2026)"}
+    {"handle": "forumzivota", "name": "Fórum života", "group": "pro-life", "match": ["forum zivota"], "site": "forumzivota.sk", "source": "linked from forumzivota.sk (2 Dec 2026)", "checked": "Instagram name \"Fórum života\", 1379 followers (3 Dec 2026)"},
+    {"handle": "pochodzazivot", "name": "Národný pochod za život", "group": "pro-life", "match": ["pochod za zivot"], "site": "pochodzazivot.sk", "source": "linked from pochodzazivot.sk (2 Dec 2026)", "checked": "Instagram name \"Národný pochod za život\", 4391 followers (3 Dec 2026)"},
+    {"handle": "televizia_lux", "name": "TV LUX", "group": "faith", "match": ["lux"], "site": "tvlux.sk", "source": "linked from tvlux.sk (2 Dec 2026)", "checked": "Instagram name \"TV LUX\", 18327 followers (3 Dec 2026)"},
+    {"handle": "dennikpostoj", "name": "Postoj", "group": "faith", "match": ["postoj"], "site": "postoj.sk", "source": "linked from postoj.sk (2 Dec 2026)", "checked": "Instagram name \"Konzervatívny denník Postoj\", 14289 followers (3 Dec 2026)"}
   ],
   "opponents": [
-    {"handle": "iniciativa.inakost", "name": "Iniciatíva Inakosť", "group": "gender", "match": ["inakost"], "site": "inakost.sk", "candidates": ["inakost"], "source": "linked from inakost.sk (2 Dec 2026)"},
-    {"handle": "saplinq_oz", "name": "Saplinq", "group": "gender", "match": ["saplinq"], "site": "saplinq.org", "candidates": ["freesk_lgbt"], "source": "linked from saplinq.org (2 Dec 2026)"},
-    {"handle": "moznost_volby", "name": "Možnosť voľby", "group": "abortion", "match": ["moznost volby"], "site": "moznostvolby.sk", "candidates": ["mozemesk"], "source": "linked from moznostvolby.sk (2 Dec 2026)"},
-    {"handle": "amnesty_international_slovakia", "name": "Amnesty International Slovensko", "group": "abortion", "match": ["amnesty"], "site": "amnesty.sk", "candidates": ["amnesty_sk"], "source": "linked from amnesty.sk (2 Dec 2026)"},
-    {"handle": "pride_bratislava", "name": "Dúhový Pride Bratislava", "group": "gender", "match": ["duhovy pride", "pride bratislava"], "site": "pridebratislava.sk"}
+    {"handle": "iniciativa.inakost", "name": "Iniciatíva Inakosť", "group": "gender", "match": ["inakost"], "site": "inakost.sk", "source": "linked from inakost.sk (2 Dec 2026)", "checked": "Instagram name \"Iniciatíva Inakosť\", 9955 followers (3 Dec 2026)"},
+    {"handle": "saplinq_oz", "name": "Saplinq", "group": "gender", "match": ["saplinq"], "site": "saplinq.org", "source": "linked from saplinq.org (2 Dec 2026)", "checked": "Instagram name \"Saplinq\", 1914 followers (3 Dec 2026)"},
+    {"handle": "moznost_volby", "name": "Možnosť voľby", "group": "abortion", "match": ["moznost volby"], "site": "moznostvolby.sk", "source": "linked from moznostvolby.sk (2 Dec 2026)", "checked": "Instagram name \"Možnost voľby\", 4275 followers (3 Dec 2026)"},
+    {"handle": "amnesty_international_slovakia", "name": "Amnesty International Slovensko", "group": "abortion", "match": ["amnesty"], "site": "amnesty.sk", "source": "linked from amnesty.sk (2 Dec 2026)", "checked": "Instagram name \"Amnesty_International_Slovakia\", 9230 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Dúhový Pride Bratislava", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "pridebratislava.sk"}
   ]
 }

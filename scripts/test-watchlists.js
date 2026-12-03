@@ -23,8 +23,8 @@ for (const side of ['allies', 'opponents']) {
   for (const [c, n] of Object.entries(by)) if (n > W.MAX_PER_SIDE) over.push(`${c} ${side} ${n}`);
 }
 eq('every country: at most 50 a side (UK counts its first lists too)', over, []);
-eq('every country file entry has a handle, a name, a topic and words its account name must match',
-  files.flatMap((f) => [...f.allies, ...f.opponents].filter((r) => !r.handle || !r.name || !r.group || !(r.match || []).length).map((r) => `${f.country} ${r.name}`)), []);
+eq('every country file entry has a name, a topic, and a handle with words its account name must match (or is an Ad Library-only opponent)',
+  files.flatMap((f) => [...f.allies.map((r) => ({ ...r, ally: true })), ...f.opponents].filter((r) => !r.name || !r.group || (r.handle ? !(r.match || []).length : (r.ally || !r.instagram))).map((r) => `${f.country} ${r.name}`)), []);
 const a = new Set(allies.map((r) => norm(r.handle)).filter(Boolean));
 eq('no account is both an ally and an opponent', opponents.map((r) => norm(r.handle)).filter((h) => h && a.has(h)), []);
 const seen = {}, dup = [];
@@ -40,7 +40,7 @@ eq('a team no file names sees every country', W.teamCountries('test'), null);
 eq('Ad Library countries', ['UK', 'INT', 'USES', 'QC', 'ES', 'KE'].map(W.adCountry), ['GB', null, 'US', 'CA', 'ES', 'KE']);
 
 const f = W.countryFilter('KE,NG');
-eq('country filter: by stored country, then by list name; old UK rows count as UK', [f('x', 'KE'), f('x', 'UK'), f('Pro-Life Nigeria'), f('Some old UK name'), W.countryFilter('UK')('Some old UK name')], [true, false, true, false, true]);
+eq('country filter: by stored country, then by list name; old UK rows count as UK', [f('x', 'KE'), f('x', 'UK'), f('MSI Nigeria'), f('Some old UK name'), W.countryFilter('UK')('Some old UK name')], [true, false, true, false, true]);
 eq('country filter: none asked, none applied', W.countryFilter(''), null);
 
 {

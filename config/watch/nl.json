@@ -2,27 +2,23 @@
   "country": "NL",
   "teams": ["nl"],
   "allies": [
-    {"handle": "schreeuwomleven", "name": "Schreeuw om Leven", "group": "pro-life", "match": ["schreeuw om leven"], "site": "schreeuwomleven.nl"},
-    {"handle": "vboknl", "name": "Stichting Vrouw en Bescherming", "group": "pro-life", "match": ["vbok", "vrouw en bescherming"], "candidates": ["stichtingvbo", "vbok_nl"], "site": "vbok.nl", "source": "linked from vbok.nl (2 Dec 2026)"},
-    {"handle": "npvzorg", "name": "Nederlandse Patiëntenvereniging (NPV)", "group": "end-of-life", "match": ["npv", "patientenvereniging"], "candidates": ["nprlnl"], "site": "npvzorg.nl", "source": "linked from npvzorg.nl (2 Dec 2026)"},
-    {"handle": "cultuurvanhetleven", "name": "Cultuur van het Leven", "group": "pro-life", "match": ["cultuur van het leven"], "site": "cultuurvanhetleven.nl"},
-    {"handle": "mars_voor_het_leven", "name": "Mars voor het Leven NL", "group": "pro-life", "match": ["mars voor het leven"], "site": "marsvoorhetleven.nl"},
-    {"handle": "siriznl", "name": "Siriz", "group": "pro-life", "match": ["siriz"], "site": "siriz.nl", "candidates": ["siriz_nl"], "source": "linked from siriz.nl (2 Dec 2026)"},
-    {"handle": "kerkinnood", "name": "Kerk in Nood", "group": "persecution", "match": ["kerk in nood"], "site": "kerkinnood.nl"},
-    {"handle": "opendoorsnl", "name": "Open Doors Nederland", "group": "persecution", "match": ["open doors"], "site": "opendoors.nl", "source": "linked from opendoors.nl (2 Dec 2026)"},
-    {"handle": "rkkerk", "name": "Rooms-Katholieke Kerk Nederland", "group": "faith", "match": ["katholiek"], "site": "rkkerk.nl"},
-    {"handle": "katholiekleven", "name": "Katholiek Leven", "group": "faith", "match": ["katholiek leven"], "site": "katholiekleven.nl"}
+    {"handle": "schreeuwomleven", "name": "Schreeuw om Leven", "group": "pro-life", "match": ["schreeuw om leven"], "site": "schreeuwomleven.nl", "checked": "Instagram name \"Schreeuw om leven\", 6031 followers (3 Dec 2026)"},
+    {"handle": "vboknl", "name": "Stichting Vrouw en Bescherming", "group": "pro-life", "match": ["vbok", "vrouw en bescherming"], "site": "vbok.nl", "source": "linked from vbok.nl (2 Dec 2026)", "checked": "Instagram name \"VBOK\", 316 followers (3 Dec 2026)"},
+    {"handle": "npvzorg", "name": "Nederlandse Patiëntenvereniging (NPV)", "group": "end-of-life", "match": ["npv", "patientenvereniging"], "site": "npvzorg.nl", "source": "linked from npvzorg.nl (2 Dec 2026)", "checked": "Instagram name \"NPV - Zorg voor het leven\", 1357 followers (3 Dec 2026)"},
+    {"handle": "siriznl", "name": "Siriz", "group": "pro-life", "match": ["siriz"], "site": "siriz.nl", "source": "linked from siriz.nl (2 Dec 2026)", "checked": "Instagram name \"Stichting Siriz\", 773 followers (3 Dec 2026)"},
+    {"handle": "kerkinnood", "name": "Kerk in Nood", "group": "persecution", "match": ["kerk in nood"], "site": "kerkinnood.nl", "checked": "Instagram name \"ACN - Kerk in Nood (NL)\", 1345 followers (3 Dec 2026)"},
+    {"handle": "opendoorsnl", "name": "Open Doors Nederland", "group": "persecution", "match": ["open doors"], "site": "opendoors.nl", "source": "linked from opendoors.nl (2 Dec 2026)", "checked": "Instagram name \"Open Doors\", 27489 followers (3 Dec 2026)"}
   ],
   "opponents": [
-    {"handle": "rutgersnl", "name": "Rutgers", "group": "sex-education", "match": ["rutgers"], "site": "rutgers.nl", "candidates": ["rutgers_nl"], "source": "linked from rutgers.nl (2 Dec 2026)"},
-    {"handle": "nvve", "name": "NVVE (Nederlandse Vereniging voor een Vrijwillig Levenseinde)", "group": "assisted-dying", "match": ["nvve"], "site": "nvve.nl"},
-    {"handle": "cocnederland", "name": "COC Nederland", "group": "gender", "match": ["coc"], "site": "coc.nl"},
-    {"handle": "transgendernetwerknl", "name": "Transgender Netwerk Nederland", "group": "gender", "match": ["transgender netwerk"], "site": "transgendernetwerk.nl", "candidates": ["transgendernetwerk"], "source": "linked from transgendernetwerk.nl (2 Dec 2026)"},
-    {"handle": "humanistischverbond", "name": "Humanistisch Verbond", "group": "secularism", "match": ["humanistisch verbond"], "site": "humanistischverbond.nl", "source": "linked from humanistischverbond.nl (2 Dec 2026)"},
-    {"handle": "fiom", "name": "Fiom", "group": "abortion", "match": ["fiom"], "site": "fiom.nl"},
-    {"handle": "abortuskliniek", "name": "Beahuis & Bloemenhove Kliniek", "group": "abortion", "match": ["bloemenhove", "beahuis"], "site": "bloemenhove.nl"},
-    {"handle": "womenonwaves_nl", "name": "Women on Waves NL", "group": "abortion", "match": ["women on waves"]},
-    {"handle": "coalitie_waardig_sterven", "name": "Coöperatie Laatste Wil", "group": "assisted-dying", "match": ["laatste wil"], "site": "laatstewil.nu"},
-    {"handle": "amnestynl", "name": "Amnesty Nederland", "group": "abortion", "match": ["amnesty"], "site": "amnesty.nl", "candidates": ["amnesty_nl"], "source": "linked from amnesty.nl (2 Dec 2026)"}
+    {"handle": "transgendernetwerknl", "name": "Transgender Netwerk Nederland", "group": "gender", "match": ["transgender netwerk"], "site": "transgendernetwerk.nl", "source": "linked from transgendernetwerk.nl (2 Dec 2026)", "checked": "Instagram name \"Transgender Netwerk\", 12408 followers (3 Dec 2026)"},
+    {"handle": "humanistischverbond", "name": "Humanistisch Verbond", "group": "secularism", "match": ["humanistisch verbond"], "site": "humanistischverbond.nl", "source": "linked from humanistischverbond.nl (2 Dec 2026)", "checked": "Instagram name \"Humanistisch Verbond\", 27153 followers (3 Dec 2026)"},
+    {"handle": "amnestynl", "name": "Amnesty Nederland", "group": "abortion", "match": ["amnesty"], "site": "amnesty.nl", "source": "linked from amnesty.nl (2 Dec 2026)", "checked": "Instagram name \"Amnesty International NL\", 98003 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Rutgers", "group": "sex-education", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "rutgers.nl"},
+    {"handle": null, "name": "NVVE (Nederlandse Vereniging voor een Vrijwillig Levenseinde)", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "nvve.nl"},
+    {"handle": null, "name": "COC Nederland", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "coc.nl"},
+    {"handle": null, "name": "Fiom", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "fiom.nl"},
+    {"handle": null, "name": "Beahuis & Bloemenhove Kliniek", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "bloemenhove.nl"},
+    {"handle": null, "name": "Women on Waves NL", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Coöperatie Laatste Wil", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "laatstewil.nu"}
   ]
 }

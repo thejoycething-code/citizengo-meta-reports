@@ -2,24 +2,20 @@
   "country": "BE",
   "teams": ["be"],
   "allies": [
-    {"handle": "prolifebelgium", "name": "Pro Life Belgium", "group": "pro-life", "match": ["pro life"], "site": "prolifebelgium.be"},
-    {"handle": "marchforlifebrussels", "name": "Mars voor het Leven", "group": "pro-life", "match": ["mars voor het leven", "mars voor het leven"], "site": "marchforlife.be", "candidates": ["marsvoorhetleven"], "source": "linked from marchforlife.be (2 Dec 2026)"},
-    {"handle": "yes2life", "name": "Yes2Life", "group": "pro-life", "match": ["yes2life"], "site": "yes2life.be"},
-    {"handle": "cathobel", "name": "Cathobel", "group": "faith", "match": ["cathobel"], "site": "cathobel.be"},
-    {"handle": "kerknet", "name": "Kerknet", "group": "faith", "match": ["kerknet"], "site": "kerknet.be"},
-    {"handle": "ieb.bioethique", "name": "Institut Européen de Bioéthique", "group": "end-of-life", "match": ["bioethique", "bioethics"], "candidates": ["ieb_eib", "ieb.eib"], "site": "ieb-eib.org", "source": "linked from ieb-eib.org (2 Dec 2026)"},
-    {"handle": "gezinsbond", "name": "Gezinsbond", "group": "family", "match": ["gezinsbond"], "site": "gezinsbond.be", "source": "linked from gezinsbond.be (2 Dec 2026)"}
+    {"handle": "cathobel", "name": "Cathobel", "group": "faith", "match": ["cathobel"], "site": "cathobel.be", "checked": "Instagram name \"CathoBel\", 3268 followers (3 Dec 2026)"},
+    {"handle": "ieb.bioethique", "name": "Institut Européen de Bioéthique", "group": "end-of-life", "match": ["bioethique", "bioethics"], "site": "ieb-eib.org", "source": "linked from ieb-eib.org (2 Dec 2026)", "checked": "Instagram name \"Institut Européen de Bioéthique\", 921 followers (3 Dec 2026)"},
+    {"handle": "gezinsbond", "name": "Gezinsbond", "group": "family", "match": ["gezinsbond"], "site": "gezinsbond.be", "source": "linked from gezinsbond.be (2 Dec 2026)", "checked": "Instagram name \"Gezinsbond\", 9192 followers (3 Dec 2026)"}
   ],
   "opponents": [
-    {"handle": "luna_vzw", "name": "LUNA vzw (abortuscentra)", "group": "abortion", "match": ["luna"], "site": "lunavzw.be"},
-    {"handle": "sensoa_vzw", "name": "Sensoa", "group": "sex-education", "match": ["sensoa"], "site": "sensoa.be", "candidates": ["sensoa"], "source": "linked from sensoa.be (2 Dec 2026)"},
-    {"handle": "recht_op_waardig_sterven", "name": "Recht op Waardig Sterven (RWS)", "group": "assisted-dying", "match": ["waardig sterven"], "site": "rws.be"},
-    {"handle": "admd_be", "name": "ADMD Belgique", "group": "assisted-dying", "match": ["admd"], "site": "admd.be"},
-    {"handle": "cavaria", "name": "çavaria", "group": "gender", "match": ["cavaria"], "site": "cavaria.be"},
-    {"handle": "demens.nu", "name": "deMens.nu", "group": "secularism", "match": ["demens"], "site": "demens.nu", "candidates": ["embed.js", "demens_nu"], "source": "linked from demens.nu (2 Dec 2026)"},
-    {"handle": "actionlaique", "name": "Centre d'Action Laïque", "group": "secularism", "match": ["action laique"], "site": "laicite.be", "candidates": ["centredactionlaique"], "source": "linked from laicite.be (2 Dec 2026)"},
-    {"handle": "flcpf.asbl", "name": "Fédération Laïque de Centres de Planning Familial", "group": "abortion", "match": ["planning familial"], "site": "planningfamilial.net", "candidates": ["embed.js", "planningfamilial_be"], "source": "linked from planningfamilial.net (2 Dec 2026)"},
-    {"handle": "genres_pluriels", "name": "Genres Pluriels", "group": "gender", "match": ["genres pluriels"], "site": "genrespluriels.be"},
-    {"handle": "amnestyvlaanderen", "name": "Amnesty International Vlaanderen", "group": "abortion", "match": ["amnesty"], "site": "amnesty-international.be", "source": "linked from amnesty-international.be (2 Dec 2026)"}
+    {"handle": "sensoa_vzw", "name": "Sensoa", "group": "sex-education", "match": ["sensoa"], "site": "sensoa.be", "source": "linked from sensoa.be (2 Dec 2026)", "checked": "Instagram name \"Sensoa\", 3288 followers (3 Dec 2026)"},
+    {"handle": "demens.nu", "name": "deMens.nu", "group": "secularism", "match": ["demens"], "site": "demens.nu", "source": "linked from demens.nu (2 Dec 2026)", "checked": "Instagram name \"deMens.nu\", 19349 followers (3 Dec 2026)"},
+    {"handle": "actionlaique", "name": "Centre d'Action Laïque", "group": "secularism", "match": ["action laique"], "site": "laicite.be", "source": "linked from laicite.be (2 Dec 2026)", "checked": "Instagram name \"Centre d'Action Laïque\", 3745 followers (3 Dec 2026)"},
+    {"handle": "amnestyvlaanderen", "name": "Amnesty International Vlaanderen", "group": "abortion", "match": ["amnesty"], "site": "amnesty-international.be", "source": "linked from amnesty-international.be (2 Dec 2026)", "checked": "Instagram name \"Amnesty International Vlaanderen\", 20083 followers (3 Dec 2026)"},
+    {"handle": null, "name": "LUNA vzw (abortuscentra)", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "lunavzw.be"},
+    {"handle": null, "name": "Recht op Waardig Sterven (RWS)", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "rws.be"},
+    {"handle": null, "name": "ADMD Belgique", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "admd.be"},
+    {"handle": null, "name": "çavaria", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "cavaria.be"},
+    {"handle": null, "name": "Fédération Laïque de Centres de Planning Familial", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "planningfamilial.net"},
+    {"handle": null, "name": "Genres Pluriels", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "genrespluriels.be"}
   ]
 }

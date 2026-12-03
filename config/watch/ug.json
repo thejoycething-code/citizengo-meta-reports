@@ -2,12 +2,11 @@
   "country": "UG",
   "teams": ["africa"],
   "allies": [
-    {"handle": "familylifenetwork", "name": "Family Life Network Uganda", "group": "family", "match": ["family life network"], "site": "familylifenetwork.org", "candidates": ["familylifenetworkug"], "source": "linked from familylifenetwork.org (2 Dec 2026)"},
-    {"handle": "ugandajointchristiancouncil", "name": "Uganda Joint Christian Council", "group": "faith", "match": ["christian council"], "site": "ujcc.co.ug"}
+
   ],
   "opponents": [
-    {"handle": "rhu_uganda", "name": "Reproductive Health Uganda", "group": "abortion", "match": ["reproductive health uganda"], "site": "reproductivehealthuganda.org"},
-    {"handle": "sexualminoritiesuganda", "name": "Sexual Minorities Uganda", "group": "gender", "match": ["sexual minorities"], "site": "sexualminoritiesuganda.com"},
-    {"handle": "chapter_four_ug", "name": "Chapter Four Uganda", "group": "gender", "match": ["chapter four"], "site": "chapterfouruganda.org"}
+    {"handle": null, "name": "Reproductive Health Uganda", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "reproductivehealthuganda.org"},
+    {"handle": null, "name": "Sexual Minorities Uganda", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "sexualminoritiesuganda.com"},
+    {"handle": null, "name": "Chapter Four Uganda", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "chapterfouruganda.org"}
   ]
 }

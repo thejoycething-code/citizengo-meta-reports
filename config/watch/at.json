@@ -2,22 +2,16 @@
   "country": "AT",
   "teams": ["at"],
   "allies": [
-    {"handle": "jugendfuerdasleben.at", "name": "Jugend für das Leben Österreich", "group": "pro-life", "match": ["jugend fur das leben"], "site": "jugendfuerdasleben.at", "candidates": ["jugendfuerdaslebenat"], "source": "linked from jugendfuerdasleben.at (2 Dec 2026)"},
-    {"handle": "aktion_leben", "name": "aktion leben österreich", "group": "pro-life", "match": ["aktion leben"], "site": "aktionleben.at"},
-    {"handle": "marschfuersleben", "name": "Marsch fürs Leben Österreich", "group": "pro-life", "match": ["marsch furs leben", "marsch fuers leben"], "site": "marschfuersleben.at"},
-    {"handle": "imabe_institut", "name": "IMABE", "group": "end-of-life", "match": ["imabe"], "site": "imabe.org"},
-    {"handle": "hli_oesterreich", "name": "HLI Österreich", "group": "pro-life", "match": ["hli", "human life"], "site": "hli.at"},
-    {"handle": "familienbund", "name": "Katholischer Familienverband", "group": "family", "match": ["familienverband"], "site": "familie.at"},
-    {"handle": "kathpress", "name": "Kathpress", "group": "faith", "match": ["kathpress"], "site": "kathpress.at"},
-    {"handle": "kircheinnot.at", "name": "Kirche in Not Österreich", "group": "persecution", "match": ["kirche in not"], "site": "kircheinnot.at", "candidates": ["kirche_in_not_at"], "source": "linked from kircheinnot.at (2 Dec 2026)"}
+    {"handle": "jugendfuerdasleben.at", "name": "Jugend für das Leben Österreich", "group": "pro-life", "match": ["jugend fur das leben"], "site": "jugendfuerdasleben.at", "source": "linked from jugendfuerdasleben.at (2 Dec 2026)", "checked": "Instagram name \"Jugend für das Leben\", 1992 followers (3 Dec 2026)"},
+    {"handle": "kircheinnot.at", "name": "Kirche in Not Österreich", "group": "persecution", "match": ["kirche in not"], "site": "kircheinnot.at", "source": "linked from kircheinnot.at (2 Dec 2026)", "checked": "Instagram name \"KIRCHE IN NOT - Österreich\", 12014 followers (3 Dec 2026)"}
   ],
   "opponents": [
-    {"handle": "oegf_familienplanung", "name": "Österreichische Gesellschaft für Familienplanung", "group": "abortion", "match": ["familienplanung"], "site": "oegf.at", "candidates": ["oegf"], "source": "linked from oegf.at (2 Dec 2026)"},
-    {"handle": "gynmed", "name": "Gynmed Ambulatorium", "group": "abortion", "match": ["gynmed"], "site": "gynmed.at"},
-    {"handle": "hosi_wien", "name": "HOSI Wien", "group": "gender", "match": ["hosi"], "site": "hosiwien.at"},
-    {"handle": "transx.at", "name": "TransX", "group": "gender", "match": ["transx"], "site": "transx.at", "candidates": ["transx_at"], "source": "linked from transx.at (2 Dec 2026)"},
-    {"handle": "oegfhs", "name": "ÖGHL (Gesellschaft für ein humanes Lebensende)", "group": "assisted-dying", "match": ["humanes lebensende"], "site": "oeghl.at"},
-    {"handle": "humanismus.at", "name": "Freidenkerbund Österreich", "group": "secularism", "match": ["freidenker"], "site": "freidenker.at", "candidates": ["freidenkerbund"], "source": "linked from freidenker.at (2 Dec 2026)"},
-    {"handle": "amnestyaustria", "name": "Amnesty Österreich", "group": "abortion", "match": ["amnesty"], "site": "amnesty.at", "candidates": ["amnesty_at"], "source": "linked from amnesty.at (2 Dec 2026)"}
+    {"handle": "oegf_familienplanung", "name": "Österreichische Gesellschaft für Familienplanung", "group": "abortion", "match": ["familienplanung"], "site": "oegf.at", "source": "linked from oegf.at (2 Dec 2026)", "checked": "Instagram name \"Österreichische Gesellschaft für Familienplanung\", 1145 followers (3 Dec 2026)"},
+    {"handle": "amnestyaustria", "name": "Amnesty Österreich", "group": "abortion", "match": ["amnesty"], "site": "amnesty.at", "source": "linked from amnesty.at (2 Dec 2026)", "checked": "Instagram name \"Amnesty Österreich\", 17825 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Gynmed Ambulatorium", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "gynmed.at"},
+    {"handle": null, "name": "HOSI Wien", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "hosiwien.at"},
+    {"handle": null, "name": "TransX", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "transx.at"},
+    {"handle": null, "name": "ÖGHL (Gesellschaft für ein humanes Lebensende)", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "oeghl.at"},
+    {"handle": null, "name": "Freidenkerbund Österreich", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "freidenker.at"}
   ]
 }

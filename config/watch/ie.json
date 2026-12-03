@@ -2,32 +2,23 @@
   "country": "IE",
   "teams": ["ie"],
   "allies": [
-    {"handle": "ionainstitute", "name": "The Iona Institute", "group": "family", "match": ["iona"], "site": "ionainstitute.ie"},
-    {"handle": "everylifecounts", "name": "Every Life Counts", "group": "pro-life", "match": ["every life counts"], "site": "everylifecounts.ie"},
-    {"handle": "youthdefence", "name": "Youth Defence", "group": "pro-life", "match": ["youth defence"], "site": "youthdefence.ie"},
-    {"handle": "prolifecampaignyouth", "name": "Pro Life Campaign Youth", "group": "pro-life", "match": ["pro life campaign"]},
-    {"handle": "catholicbishops", "name": "Irish Catholic Bishops' Conference", "group": "faith", "match": ["catholic bishops"], "candidates": ["irishcatholicbishops", "catholicbishopsie"], "site": "catholicbishops.ie", "source": "linked from catholicbishops.ie (2 Dec 2026)"},
-    {"handle": "theirishcatholic", "name": "The Irish Catholic", "group": "faith", "match": ["irish catholic"], "site": "irishcatholic.com"},
-    {"handle": "gripireland", "name": "Gript", "group": "policy", "match": ["gript"], "candidates": ["gript_media"], "site": "gript.ie"},
-    {"handle": "mothersandfathersmatter", "name": "Mothers and Fathers Matter", "group": "family", "match": ["mothers and fathers"]},
-    {"handle": "irelandsaysno", "name": "Women's Space Ireland", "group": "gender", "match": ["womens space"]},
-    {"handle": "helplineireland", "name": "Gianna Care", "group": "pro-life", "match": ["gianna"], "site": "giannacare.ie"},
-    {"handle": "humanlifeireland", "name": "Human Life International Ireland", "group": "pro-life", "match": ["human life"]}
+    {"handle": "ionainstitute", "name": "The Iona Institute", "group": "family", "match": ["iona"], "site": "ionainstitute.ie", "checked": "Instagram name \"Iona Institute\", 438 followers (3 Dec 2026)"},
+    {"handle": "humanlifeireland", "name": "Human Life International Ireland", "group": "pro-life", "match": ["human life"], "checked": "Instagram name \"Human Life Int Ireland\", 646 followers (3 Dec 2026)"}
   ],
   "opponents": [
-    {"handle": "abortionrightscampaign", "name": "Abortion Rights Campaign", "group": "abortion", "match": ["abortion rights campaign"], "site": "abortionrightscampaign.ie"},
-    {"handle": "togetherforsafety", "name": "Together for Safety", "group": "abortion", "match": ["together for safety"], "site": "togetherforsafety.ie", "source": "linked from togetherforsafety.ie (2 Dec 2026)"},
-    {"handle": "womens_council_ireland", "name": "National Women's Council", "group": "abortion", "match": ["womens council", "women's council"], "site": "nwci.ie", "candidates": ["nwci_ie"], "source": "linked from nwci.ie (2 Dec 2026)"},
-    {"handle": "irishfamilyplanning", "name": "Irish Family Planning Association", "group": "abortion", "match": ["family planning"], "site": "ifpa.ie", "candidates": ["ifpa_ie"], "source": "linked from ifpa.ie (2 Dec 2026)"},
-    {"handle": "belongtoyouthservices", "name": "BeLonG To", "group": "gender", "match": ["belong to"], "site": "belongto.org", "candidates": ["belongto"], "source": "linked from belongto.org (2 Dec 2026)"},
-    {"handle": "tenipics", "name": "TENI", "group": "gender", "match": ["teni"], "site": "teni.ie", "candidates": ["teni_ireland"], "source": "linked from teni.ie (2 Dec 2026)"},
-    {"handle": "lgbtireland", "name": "LGBT Ireland", "group": "gender", "match": ["lgbt ireland"], "site": "lgbt.ie"},
-    {"handle": "glen_ireland", "name": "Outhouse", "group": "gender", "match": ["outhouse"], "site": "outhouse.ie"},
-    {"handle": "exitireland", "name": "End of Life Ireland", "group": "assisted-dying", "match": ["end of life"], "site": "endoflifeireland.ie"},
-    {"handle": "atheistireland", "name": "Atheist Ireland", "group": "secularism", "match": ["atheist ireland"], "site": "atheist.ie", "source": "linked from atheist.ie (2 Dec 2026)"},
-    {"handle": "humanistireland", "name": "Humanist Association of Ireland", "group": "secularism", "match": ["humanist"], "site": "humanism.ie"},
-    {"handle": "icclrights", "name": "Irish Council for Civil Liberties", "group": "gender", "match": ["civil liberties"], "site": "iccl.ie", "candidates": ["iccl"], "source": "linked from iccl.ie (2 Dec 2026)"},
-    {"handle": "amnestyireland", "name": "Amnesty International Ireland", "group": "abortion", "match": ["amnesty"], "site": "amnesty.ie", "source": "linked from amnesty.ie (2 Dec 2026)"},
-    {"handle": "startireland", "name": "START Doctors", "group": "abortion", "match": ["start"], "site": "startdoctors.ie"}
+    {"handle": "togetherforsafety", "name": "Together for Safety", "group": "abortion", "match": ["together for safety"], "site": "togetherforsafety.ie", "source": "linked from togetherforsafety.ie (2 Dec 2026)", "checked": "Instagram name \"Together for Safety\", 1107 followers (3 Dec 2026)"},
+    {"handle": "belongtoyouthservices", "name": "BeLonG To", "group": "gender", "match": ["belong to"], "site": "belongto.org", "source": "linked from belongto.org (2 Dec 2026)", "checked": "Instagram name \"Belong To\", 13326 followers (3 Dec 2026)"},
+    {"handle": "tenipics", "name": "TENI", "group": "gender", "match": ["teni"], "site": "teni.ie", "source": "linked from teni.ie (2 Dec 2026)", "checked": "Instagram name \"TENI\", 8193 followers (3 Dec 2026)"},
+    {"handle": "humanistireland", "name": "Humanist Association of Ireland", "group": "secularism", "match": ["humanist"], "site": "humanism.ie", "checked": "Instagram name \"HumanistIreland\", 1262 followers (3 Dec 2026)"},
+    {"handle": "icclrights", "name": "Irish Council for Civil Liberties", "group": "gender", "match": ["civil liberties"], "site": "iccl.ie", "source": "linked from iccl.ie (2 Dec 2026)", "checked": "Instagram name \"Irish Council for Civil Liberties\", 4139 followers (3 Dec 2026)"},
+    {"handle": "amnestyireland", "name": "Amnesty International Ireland", "group": "abortion", "match": ["amnesty"], "site": "amnesty.ie", "source": "linked from amnesty.ie (2 Dec 2026)", "checked": "Instagram name \"Amnesty International Ireland\", 16814 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Abortion Rights Campaign", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "abortionrightscampaign.ie"},
+    {"handle": null, "name": "National Women's Council", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "nwci.ie"},
+    {"handle": null, "name": "Irish Family Planning Association", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "ifpa.ie"},
+    {"handle": null, "name": "LGBT Ireland", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "lgbt.ie"},
+    {"handle": null, "name": "Outhouse", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "outhouse.ie"},
+    {"handle": null, "name": "End of Life Ireland", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "endoflifeireland.ie"},
+    {"handle": null, "name": "Atheist Ireland", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "atheist.ie"},
+    {"handle": null, "name": "START Doctors", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "startdoctors.ie"}
   ]
 }
