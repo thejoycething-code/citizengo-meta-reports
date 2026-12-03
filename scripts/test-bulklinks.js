@@ -40,9 +40,9 @@ eq('missing id', B.linkArgs({ ctaFamilyCode: 'AA', listCode: 'EN_GB', topicCode:
 eq('missing list', !!B.linkArgs({ ctaFamilyCode: 'AA', petitionId: 1, topicCode: 'FR', scopeCode: 'GL', campaignTitle: 'x' }).error, true);
 
 console.log('pages');
-eq('monthly page', B.parseDest('https://donate.citizengo.org/en-us/md/?fundraising_id=682&utm_source=fb'), { family: 'MD', id: '682' });
-eq('one-off page', B.parseDest('donate.citizengo.org/en-row/?fundraising_id=607'), { family: 'OTD', id: '607' });
-eq('petition', B.parseDest('https://www.citizengo.org/vls-be/fr/20024-blijf'), { family: 'AA', id: '20024', topic: 'FR' });
+eq('monthly page', B.parseDest('https://donate.citizengo.org/en-us/md/?fundraising_id=682&utm_source=fb'), { family: 'MD', id: '682', list: 'EN_US' });
+eq('one-off page', B.parseDest('donate.citizengo.org/en-row/?fundraising_id=607'), { family: 'OTD', id: '607', list: 'EN_ROW' });
+eq('petition', B.parseDest('https://www.citizengo.org/vls-be/fr/20024-blijf'), { family: 'AA', id: '20024', topic: 'FR', list: 'VLS_BE' });
 eq('petition, short locale', B.parseDest('https://citizengo.org/pl/fm/18114-x').id, '18114');
 eq('other site', B.parseDest('https://example.org/en-gb/fr/1'), null);
 
@@ -73,6 +73,25 @@ const seed = pet(20024, 'VLS_BE', 'EU Chat Control', 'GL', '2026-11-18');
 const found = [pet(20041, 'HU_HU', 'EU Chat Control', 'GL', '2026-11-20', 'OT'), pet(20040, 'DE_DE', 'EU Chat Control'), pet(18633, 'DE_DE', 'Chat Control Third Attempt', 'LO'),
   pet(17839, 'DE_DE', 'EU Chat Control', 'LO'), pet(20024, 'VLS_BE', 'EU Chat Control'), pet(19999, 'DE_DE', 'EU Chat Control', 'GL', '2026-10-01')];
 eq('same title and scope, one per list, newest', B.petitionFamily(seed, found).map((c) => [c.list, c.id, c.topic]), [['DE_DE', '20040', 'FR'], ['HU_HU', '20041', 'OT'], ['VLS_BE', '20024', 'FR']]);
+
+{
+  // Netflix "The Body" [3 Dec 2026]: titles and scopes differ by country.
+  const N = (id, list, title, scope, at, topic = 'FR') => pet(id, list, title, scope, at, topic);
+  const s0 = N(19960, 'EN_GB', 'Netflix_Cancel_The_Body', 'LO', '2026-11-10');
+  const rows = [N(20107, 'PL_PL', 'PL_Netflix_Cancel_The_Body', 'IN', '2026-12-02'), N(20117, 'NL_NL', 'Netflix_Schrap_The_Body', 'IN', '2026-12-02', 'FM'),
+    N(20069, 'SK_SK', 'Netflix_The_Body', 'IN', '2026-12-01'), N(20025, 'DE_AT', 'Netflix_TheBody', 'IN', '2026-11-19'), N(20001, 'PT_PT', 'Netflix_Cancelem_The_Body', 'IN', '2026-11-16'),
+    N(19966, 'ES_US', 'Netflix_Cancel_The_Body', 'IN', '2026-11-10'), N(20000, 'EN_CA', 'Neflix_Cancel_The_Body', 'IN', '2026-11-16'), N(19942, 'EN_US', 'Netflix_Cancel_The_Body', 'LO', '2026-11-05'), N(19963, 'EN_GB', 'TEST_Netflix_Cancel_The_Body', 'IN', '2026-11-10'),
+    N(19964, 'ES_ROW', 'TEST_Netflix_Cancel_The_Body', 'IN', '2026-11-10'), N(19965, 'ES_ROW', 'Netflix_Cancel_The_Body', 'IN', '2026-11-10'),
+    N(17931, 'DE_DE', 'Stop Netflix insult', 'IN', '2026-04-25'), N(17886, 'PT_PT', 'Netflix insulta al Papa', 'IN', '2026-04-09'), N(17879, 'ES_US', 'Netflix Insults Pope', 'IN', '2026-04-07')];
+  const f = B.petitionFamily(s0, rows);
+  eq('every Netflix country, whatever its title or scope', f.map((c) => [c.list, c.id]), [['DE_AT', '20025'], ['EN_CA', '20000'], ['EN_GB', '19960'], ['EN_US', '19942'], ['ES_ROW', '19965'], ['ES_US', '19966'], ['NL_NL', '20117'], ['PL_PL', '20107'], ['PT_PT', '20001'], ['SK_SK', '20069']]);
+  eq('series title and scope are the commonest', [f.title, f.scope], ['Netflix_Cancel_The_Body', 'IN']);
+  eq('the same series from another country', [B.petitionFamily(rows[1], [s0, ...rows]).title, B.petitionFamily(rows[1], [s0, ...rows]).length], ['Netflix_Cancel_The_Body', 10]);
+  eq('close titles are flagged', f.filter((c) => c.close).map((c) => c.list), ['DE_AT', 'EN_CA', 'NL_NL', 'PL_PL', 'PT_PT', 'SK_SK']);
+  eq('NL keeps its own topic', f.find((c) => c.list === 'NL_NL').topic, 'FM');
+  eq('search words', B.searchWords('Netflix_Cancel_The_Body'), ['netflix', 'cancel', 'body']);
+  eq('pasted links give the list', [B.parseDest('citizengo.org/pl-pl/fr/20107').list, B.parseDest('https://citizengo.org/nl-nl/fm/20117').list, B.parseDest('https://citizengo.org/pl/fm/1').list], ['PL_PL', 'NL_NL', 'PL_PL']);
+}
 
 console.log('global series: donation pages');
 const camp = (name, extra = {}) => ({ marketoName: name, campaignTitle: 'FR MD Year-End 2026', createdAt: name.split('-')[1], isTest: false, status: 'created', ...extra });
