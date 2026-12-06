@@ -92,6 +92,8 @@ jobs:
 
       - name: Test watch lists
         if: env.ONLY != '@find'
+        # A dry run may check names still marked pending; a real run never reads them unchecked.
+        continue-on-error: ${{ env.DRY_RUN == 'true' }}
         run: node scripts/test-watchlists.js
 
       - name: Allies
