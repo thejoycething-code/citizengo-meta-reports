@@ -3,18 +3,8 @@
   "teams": ["africa"],
   "allies": [
     {"handle": "freedomofreligionsa", "name": "Freedom of Religion South Africa", "group": "religious-freedom", "match": ["freedom of religion"], "site": "forsa.org.za", "source": "linked from forsa.org.za (2 Dec 2026)", "checked": "Instagram name \"Freedom of Religion SA\", 38 followers (3 Dec 2026)"},
-    {"handle": "doctorsforlifeinternational", "name": "Doctors for Life International", "group": "medical", "match": ["doctors for life international"], "site": "doctorsforlifeinternational.com", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "family_policy_institute", "name": "Family Policy Institute", "group": "family", "match": ["family policy institute"], "site": "familypolicyinstitute.com", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "causeforjustice", "name": "Cause for Justice", "group": "legal", "match": ["cause for justice"], "site": "causeforjustice.org", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "christianaction", "name": "Africa Christian Action", "group": "family", "match": ["africa christian action"], "site": "christianaction.org.za", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "sacbc", "name": "Southern African Catholic Bishops' Conference", "group": "church", "match": ["southern african catholic bishops' conference"], "site": "sacbc.org.za", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "sacc", "name": "South African Council of Churches", "group": "church", "match": ["south african council of churches"], "site": "sacc.org.za", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "christianview", "name": "Christian View Network", "group": "media", "match": ["christian view network"], "site": "christianview.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "acdpza", "name": "African Christian Democratic Party", "group": "party", "match": ["african christian democratic party"], "site": "acdp.org.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "open_doors_sa", "name": "Open Doors South Africa", "group": "persecution", "match": ["open doors south africa"], "site": "opendoors.org.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "radioveritas", "name": "Radio Veritas South Africa", "group": "media", "match": ["radio veritas south africa"], "site": "radioveritas.co.za", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "scross_za", "name": "The Southern Cross", "group": "media", "match": ["the southern cross"], "site": "scross.co.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "gatewaynews", "name": "Gateway News", "group": "media", "match": ["gateway news"], "site": "gatewaynews.co.za", "pending": "6 Dec 2026", "source": "guessed from site address"}
+    {"handle": "family_policy_institute", "name": "Family Policy Institute", "group": "family", "match": ["family policy institute"], "site": "familypolicyinstitute.com", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Family Policy Institute\""},
+    {"handle": "causeforjustice", "name": "Cause for Justice", "group": "legal", "match": ["cause for justice"], "site": "causeforjustice.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"CauseforJustice\""}
   ],
   "opponents": [
     {"handle": "triangleproject_za", "name": "Triangle Project", "group": "gender", "match": ["triangle project"], "site": "triangle.org.za", "source": "linked from triangle.org.za (2 Dec 2026)", "checked": "Instagram name \"Triangle Project\", 4017 followers (3 Dec 2026)"},
@@ -23,17 +13,17 @@
     {"handle": null, "name": "DignitySA", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "dignitysa.org"},
     {"handle": null, "name": "loveLife", "group": "sex-education", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "lovelife.org.za"},
     {"handle": null, "name": "MSI South Africa", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"},
-    {"handle": "srjc", "name": "Sexual and Reproductive Justice Coalition", "group": "abortion", "match": ["sexual and reproductive justice coalition"], "site": "srjc.org.za", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "wlc_capetown", "name": "Women's Legal Centre", "group": "legal", "match": ["women's legal centre"], "site": "wlce.co.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "section27", "name": "Section27", "group": "legal", "match": ["section27"], "site": "section27.org.za", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "lrcsouthafrica", "name": "Legal Resources Centre", "group": "legal", "match": ["legal resources centre"], "site": "lrc.org.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "out_lgbt_wellbeing", "name": "OUT LGBT Well-being", "group": "LGBT", "match": ["out lgbt well-being"], "site": "out.org.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "irantiorg", "name": "Iranti", "group": "LGBT", "match": ["iranti"], "site": "iranti.org.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "theotherfoundation", "name": "The Other Foundation", "group": "LGBT", "match": ["the other foundation"], "site": "theotherfoundation.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "capetownpride", "name": "Cape Town Pride", "group": "LGBT", "match": ["cape town pride"], "site": "capetownpride.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "rapecrisis_capetown", "name": "Rape Crisis Cape Town", "group": "feminist", "match": ["rape crisis cape town"], "site": "rapecrisis.org.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "sonkegenderjustice", "name": "Sonke Gender Justice", "group": "feminist", "match": ["sonke gender justice"], "site": "genderjustice.org.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "amnestysafrica", "name": "Amnesty International South Africa", "group": "human rights", "match": ["amnesty international south africa"], "site": "amnesty.org.za", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "witsrhi", "name": "Wits Reproductive Health and HIV Institute", "group": "medical", "match": ["wits reproductive health and hiv institute"], "site": "wrhi.ac.za", "pending": "6 Dec 2026", "source": "linked from site"}
+    {"handle": null, "name": "Sexual and Reproductive Justice Coalition", "group": "abortion", "match": ["sexual and reproductive justice coalition"], "site": "srjc.org.za", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "wlc_capetown", "name": "Women's Legal Centre", "group": "legal", "match": ["women's legal centre"], "site": "wlce.co.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Women's Legal Centre\""},
+    {"handle": null, "name": "Section27", "group": "legal", "match": ["section27"], "site": "section27.org.za", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "lrcsouthafrica", "name": "Legal Resources Centre", "group": "legal", "match": ["legal resources centre"], "site": "lrc.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Legal Resources Centre\""},
+    {"handle": "out_lgbt_wellbeing", "name": "OUT LGBT Well-being", "group": "LGBT", "match": ["out lgbt well-being"], "site": "out.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"OUT LGBT Well-being\""},
+    {"handle": "irantiorg", "name": "Iranti", "group": "LGBT", "match": ["iranti"], "site": "iranti.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Iranti\""},
+    {"handle": "theotherfoundation", "name": "The Other Foundation", "group": "LGBT", "match": ["the other foundation"], "site": "theotherfoundation.org", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"The Other Foundation\""},
+    {"handle": "capetownpride", "name": "Cape Town Pride", "group": "LGBT", "match": ["cape town pride"], "site": "capetownpride.org", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"Cape Town Pride\""},
+    {"handle": "rapecrisis_capetown", "name": "Rape Crisis Cape Town", "group": "feminist", "match": ["rape crisis cape town"], "site": "rapecrisis.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Rape Crisis Cape Town Trust\""},
+    {"handle": "sonkegenderjustice", "name": "Sonke Gender Justice", "group": "feminist", "match": ["sonke gender justice"], "site": "genderjustice.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Sonke Gender Justice\""},
+    {"handle": "amnestysafrica", "name": "Amnesty International South Africa", "group": "human rights", "match": ["amnesty international south africa"], "site": "amnesty.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Amnesty International South Africa\""},
+    {"handle": null, "name": "Wits Reproductive Health and HIV Institute", "group": "medical", "match": ["wits reproductive health and hiv institute"], "site": "wrhi.ac.za", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"}
   ]
 }

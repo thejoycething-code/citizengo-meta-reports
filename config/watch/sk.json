@@ -6,14 +6,10 @@
     {"handle": "pochodzazivot", "name": "Národný pochod za život", "group": "pro-life", "match": ["pochod za zivot"], "site": "pochodzazivot.sk", "source": "linked from pochodzazivot.sk (2 Dec 2026)", "checked": "Instagram name \"Národný pochod za život\", 4391 followers (3 Dec 2026)"},
     {"handle": "televizia_lux", "name": "TV LUX", "group": "faith", "match": ["lux"], "site": "tvlux.sk", "source": "linked from tvlux.sk (2 Dec 2026)", "checked": "Instagram name \"TV LUX\", 18327 followers (3 Dec 2026)"},
     {"handle": "dennikpostoj", "name": "Postoj", "group": "faith", "match": ["postoj"], "site": "postoj.sk", "source": "linked from postoj.sk (2 Dec 2026)", "checked": "Instagram name \"Konzervatívny denník Postoj\", 14289 followers (3 Dec 2026)"},
-    {"handle": "alianciazarodinu", "name": "Aliancia za rodinu", "group": "family", "match": ["aliancia za rodinu"], "site": "alianciazarodinu.sk", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "kbs", "name": "Konferencia biskupov Slovenska", "group": "church", "match": ["konferencia biskupov slovenska"], "site": "kbs.sk", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "caritas_slovakia", "name": "Slovenská katolícka charita", "group": "charity", "match": ["slovenská katolícka charita"], "site": "charita.sk", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "radio_lumen", "name": "Rádio Lumen", "group": "media", "match": ["rádio lumen"], "site": "lumen.sk", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "katolickenoviny", "name": "Katolícke noviny", "group": "media", "match": ["katolícke noviny"], "site": "katolickenoviny.sk", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "anoprezivot", "name": "Áno pre život", "group": "pro-life", "match": ["áno pre život"], "site": "anoprezivot.sk", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "institute", "name": "Konzervatívny inštitút M. R. Štefánika", "group": "think tank", "match": ["konzervatívny inštitút m. r. štefánika"], "site": "institute.sk", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "kdh_sk", "name": "KDH", "group": "party", "match": ["kdh"], "site": "kdh.sk", "pending": "6 Dec 2026", "source": "linked from site"}
+    {"handle": "caritas_slovakia", "name": "Slovenská katolícka charita", "group": "charity", "match": ["slovenská katolícka charita"], "site": "charita.sk", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Slovenská katolícka charita\""},
+    {"handle": "radio_lumen", "name": "Rádio Lumen", "group": "media", "match": ["rádio lumen"], "site": "lumen.sk", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Rádio LUMEN\""},
+    {"handle": "anoprezivot", "name": "Áno pre život", "group": "pro-life", "match": ["áno pre život"], "site": "anoprezivot.sk", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"Áno pre život, n.o.\""},
+    {"handle": "kdh_sk", "name": "KDH", "group": "party", "match": ["kdh"], "site": "kdh.sk", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"KDH\""}
   ],
   "opponents": [
     {"handle": "iniciativa.inakost", "name": "Iniciatíva Inakosť", "group": "gender", "match": ["inakost"], "site": "inakost.sk", "source": "linked from inakost.sk (2 Dec 2026)", "checked": "Instagram name \"Iniciatíva Inakosť\", 9955 followers (3 Dec 2026)"},
@@ -21,11 +17,11 @@
     {"handle": "moznost_volby", "name": "Možnosť voľby", "group": "abortion", "match": ["moznost volby"], "site": "moznostvolby.sk", "source": "linked from moznostvolby.sk (2 Dec 2026)", "checked": "Instagram name \"Možnost voľby\", 4275 followers (3 Dec 2026)"},
     {"handle": "amnesty_international_slovakia", "name": "Amnesty International Slovensko", "group": "abortion", "match": ["amnesty"], "site": "amnesty.sk", "source": "linked from amnesty.sk (2 Dec 2026)", "checked": "Instagram name \"Amnesty_International_Slovakia\", 9230 followers (3 Dec 2026)"},
     {"handle": null, "name": "Dúhový Pride Bratislava", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "pridebratislava.sk"},
-    {"handle": "odz", "name": "Občan, demokracia a zodpovednosť", "group": "human rights", "match": ["občan, demokracia a zodpovednosť"], "site": "odz.sk", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "qlf", "name": "Queer Leaders Forum", "group": "LGBT", "match": ["queer leaders forum"], "site": "qlf.sk", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "transfuzia", "name": "TransFúzia", "group": "LGBT", "match": ["transfúzia"], "site": "transfuzia.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "zenske_kruhy", "name": "Ženské kruhy", "group": "feminist", "match": ["ženské kruhy"], "site": "zenskekruhy.sk", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "aspekt", "name": "Aspekt", "group": "feminist", "match": ["aspekt"], "site": "aspekt.sk", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "progresivne_sk", "name": "Progresívne Slovensko", "group": "party", "match": ["progresívne slovensko"], "site": "progresivne.sk", "pending": "6 Dec 2026", "source": "linked from site"}
+    {"handle": null, "name": "Občan, demokracia a zodpovednosť", "group": "human rights", "match": ["občan, demokracia a zodpovednosť"], "site": "odz.sk", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Queer Leaders Forum", "group": "LGBT", "match": ["queer leaders forum"], "site": "qlf.sk", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "TransFúzia", "group": "LGBT", "match": ["transfúzia"], "site": "transfuzia.org", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "zenske_kruhy", "name": "Ženské kruhy", "group": "feminist", "match": ["ženské kruhy"], "site": "zenskekruhy.sk", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Ženské kruhy\""},
+    {"handle": null, "name": "Aspekt", "group": "feminist", "match": ["aspekt"], "site": "aspekt.sk", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "progresivne_sk", "name": "Progresívne Slovensko", "group": "party", "match": ["progresívne slovensko"], "site": "progresivne.sk", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Progresívne Slovensko\""}
   ]
 }

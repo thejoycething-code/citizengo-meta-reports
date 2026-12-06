@@ -7,19 +7,10 @@
     {"handle": "magyarkurir", "name": "Magyar Kurír", "group": "faith", "match": ["magyar kurir"], "site": "magyarkurir.hu", "source": "linked from magyarkurir.hu (2 Dec 2026)", "checked": "Instagram name \"Magyar Kurír\", 3845 followers (3 Dec 2026)"},
     {"handle": "mathiascorvinuscollegium_mcc", "name": "Mathias Corvinus Collegium", "group": "policy", "match": ["mathias corvinus", "mcc"], "site": "mcc.hu", "source": "linked from mcc.hu (2 Dec 2026)", "checked": "Instagram name \"Mathias Corvinus Collegium\", 5851 followers (3 Dec 2026)"},
     {"handle": "hungaryhelps", "name": "Hungary Helps", "group": "persecution", "match": ["hungary helps"], "site": "hungaryhelps.gov.hu", "source": "linked from hungaryhelps.gov.hu (2 Dec 2026)", "checked": "Instagram name \"Hungary Helps\", 2059 followers (3 Dec 2026)"},
-    {"handle": "katolikus.official", "name": "Magyar Katolikus Püspöki Konferencia", "group": "church", "match": ["magyar katolikus püspöki konferencia"], "site": "katolikus.hu", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "nagycsaladosok_egyesulete", "name": "Nagycsaládosok Országos Egyesülete", "group": "family", "match": ["nagycsaládosok országos egyesülete"], "site": "noe.hu", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "haromkiralyok", "name": "Három Királyok Mozgalom", "group": "family", "match": ["három királyok mozgalom"], "site": "haromkiralyok.hu", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "alfaszovetseg", "name": "Alfa Szövetség", "group": "pro-life", "match": ["alfa szövetség"], "site": "alfaszovetseg.hu", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "mandiner.hu", "name": "Mandiner", "group": "media", "match": ["mandiner"], "site": "mandiner.hu", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "magyarnemzet.hu", "name": "Magyar Nemzet", "group": "media", "match": ["magyar nemzet"], "site": "magyarnemzet.hu", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "hungarianconservative", "name": "Hungarian Conservative", "group": "media", "match": ["hungarian conservative"], "site": "hungarianconservative.com", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "danubeinstitute", "name": "Danube Institute", "group": "think tank", "match": ["danube institute"], "site": "danubeinstitute.hu", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "szazadvegkonjunktura", "name": "Századvég", "group": "think tank", "match": ["századvég"], "site": "szazadveg.hu", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "nezopont", "name": "Nézőpont Intézet", "group": "think tank", "match": ["nézőpont intézet"], "site": "nezopont.hu", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "kopp_maria_intezet", "name": "Kopp Mária Intézet", "group": "family", "match": ["kopp mária intézet"], "site": "koppmariaintezet.hu", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "mariaradio", "name": "Mária Rádió", "group": "media", "match": ["mária rádió"], "site": "mariaradio.hu", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "keresztenydemokrata", "name": "Keresztény Demokrata Néppárt", "group": "party", "match": ["keresztény demokrata néppárt"], "site": "kdnp.hu", "pending": "6 Dec 2026", "source": "linked from site"}
+    {"handle": "alfaszovetseg", "name": "Alfa Szövetség", "group": "pro-life", "match": ["alfa szövetség"], "site": "alfaszovetseg.hu", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"Alfa Szövetség\""},
+    {"handle": "mandiner.hu", "name": "Mandiner", "group": "media", "match": ["mandiner"], "site": "mandiner.hu", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Mandiner\""},
+    {"handle": "szazadvegkonjunktura", "name": "Századvég", "group": "think tank", "match": ["századvég"], "site": "szazadveg.hu", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Századvég Konjunktúrakutató\""},
+    {"handle": "kopp_maria_intezet", "name": "Kopp Mária Intézet", "group": "family", "match": ["kopp mária intézet"], "site": "koppmariaintezet.hu", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Kopp Mária Intézet a Népesedésért és a Családokért (KINCS)\""}
   ],
   "opponents": [
     {"handle": "hattertarsasag", "name": "Háttér Társaság", "group": "gender", "match": ["hatter"], "site": "hatter.hu", "source": "linked from hatter.hu (2 Dec 2026)", "checked": "Instagram name \"Háttér Társaság\", 23615 followers (3 Dec 2026)"},
@@ -29,9 +20,9 @@
     {"handle": "amnesty_hungary", "name": "Amnesty International Magyarország", "group": "abortion", "match": ["amnesty"], "site": "amnesty.hu", "source": "linked from amnesty.hu (2 Dec 2026)", "checked": "Instagram name \"Amnesty Magyarország\", 32294 followers (3 Dec 2026)"},
     {"handle": null, "name": "PATENT Egyesület", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "patent.org.hu"},
     {"handle": null, "name": "Transvanilla Transgender Egyesület", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "transvanilla.hu"},
-    {"handle": "magyar_helsinki_bizottsag", "name": "Magyar Helsinki Bizottság", "group": "human rights", "match": ["magyar helsinki bizottság"], "site": "helsinki.hu", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "naneegyesulet", "name": "NANE Egyesület", "group": "feminist", "match": ["nane egyesület"], "site": "nane.hu", "pending": "6 Dec 2026", "source": "linked from site"},
-    {"handle": "lmbtszovetseg", "name": "Magyar LMBT Szövetség", "group": "LGBT", "match": ["magyar lmbt szövetség"], "site": "lmbtszovetseg.hu", "pending": "6 Dec 2026", "source": "guessed from site address"},
-    {"handle": "momentum", "name": "Momentum Mozgalom", "group": "party", "match": ["momentum mozgalom"], "site": "momentum.hu", "pending": "6 Dec 2026", "source": "guessed from site address"}
+    {"handle": "magyar_helsinki_bizottsag", "name": "Magyar Helsinki Bizottság", "group": "human rights", "match": ["magyar helsinki bizottság"], "site": "helsinki.hu", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Magyar Helsinki Bizottság\""},
+    {"handle": "naneegyesulet", "name": "NANE Egyesület", "group": "feminist", "match": ["nane egyesület"], "site": "nane.hu", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"NANE Egyesület\""},
+    {"handle": null, "name": "Magyar LMBT Szövetség", "group": "LGBT", "match": ["magyar lmbt szövetség"], "site": "lmbtszovetseg.hu", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Momentum Mozgalom", "group": "party", "match": ["momentum mozgalom"], "site": "momentum.hu", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"}
   ]
 }
