@@ -1075,7 +1075,7 @@ async function engineSources(store, args, ctx0) {
   try {
     const since = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
     keyClips = (await D.docsList('videoRequests', { team: teamId, limit: 500 })).map((r) => r.data || {})
-      .filter((c) => c.kind === 'suggestion' && c.team === teamId && c.status === 'suggested' && String(c.dated || '') >= since)
+      .filter((c) => c.kind === 'suggestion' && c.team === teamId && c.status === 'suggested' && c.start && c.end && String(c.dated || '') >= since)
       .map((c) => ({ url: c.url, from: c.start, to: c.end, who: c.who || null, party: c.party || null, title: c.title || null, quote: c.quote || null, dated: c.dated || null, place: c.place || null }))
       .slice(0, 20);
   } catch (e) { keyClips = []; }

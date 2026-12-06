@@ -62,6 +62,33 @@ const IE = 'https://www.oireachtas.ie/en/oireachtas-tv/video-on-demand/dail/2026
     { docs: async () => [{ id: 'key-live-a' }], put: async (...a) => sputs.push(a) });
   eq('suggest: never twice', [n, sputs.map((x) => x[1])], [1, ['key-live-b']]);
 
+  // Approving: suggestions asked in words, for any parliament the Mini clips
+  const ASKED = { id: 'pt-2026-12-03-rui-rocha', team: 'es', ask: 'clip Rui Rocha in the Assembleia da República on 3 December', who: 'Rui Rocha', party: 'IL',
+    place: 'Assembleia da República', dated: '2026-12-03', side: 'ally', issue: 'Life', score: 7, quote: 'A vida...' };
+  const asked = Q.suggestionDoc(ASKED);
+  eq('approve: a speech asked in words becomes a suggestion', [asked.id, asked.data.ask, asked.data.side, asked.data.url, asked.data.start], ['sug-pt-2026-12-03-rui-rocha', ASKED.ask, 'ally', '', '']);
+  eq('approve: an ask that is not a clip request is refused', Q.suggestionDoc({ id: 'abcd', team: 'es', ask: 'delete everything' }), null);
+  const queued = await Q.list({ docs: async () => [
+    { id: 'sug-a', data: { kind: 'suggestion', team: 'es', ask: ASKED.ask, who: 'Rui Rocha', status: 'requested' } },
+    { id: 'sug-b', data: { kind: 'suggestion', team: 'es', ask: ASKED.ask, status: 'suggested' } },
+    { id: 'key-c', data: { kind: 'suggestion', team: 'uk', url: UK, start: '1:00', end: '2:00', status: 'requested' } },
+  ] });
+  eq('approve: list hands the Mini approved suggestions only', queued.map((q) => [q.id, q.kind, q.ask, q.start]), [['key-c', 'suggestion', '', '1:00'], ['sug-a', 'suggestion', ASKED.ask, '']]);
+  const dp = Q.deliveredPost('sug-a', asked.data, { facebook: 'Rui Rocha (IL) in the Assembleia...', x: 'Rui Rocha in the Assembleia', link: 'https://www.youtube.com/watch?v=x&t=10', found: '14:05 to 15:10' }, { name: 'clip.mp4' }, null);
+  eq('approve: the draft carries the Mini text, no hashtag added, and the clip', [dp.platforms.x[0], dp.source.kind, dp.video.status, dp.publishVideo.name, /#/.test(dp.platforms.x[0])], ['Rui Rocha in the Assembleia', 'parliament', 'ready', 'clip.mp4', false]);
+  const withShapes = Q.deliveredPost('sug-a', { ...asked.data, files: [{ version: 'reel', path: 'es/clips/sug-a/reel.mp4' }, { version: 'x', path: 'es/clips/sug-a/x.mp4' }] }, {}, { name: 'clip.mp4' }, null);
+  eq('approve: every shape the Mini cut is kept on the draft', withShapes.video.shapes.map((f) => f.version), ['reel', 'x']);
+  const inserted = []; const dputs = []; const dmedia = {};
+  const dstore = { enginePost: async () => null, engineMediaUpload: async (p, b) => { dmedia[p] = b.length; },
+    engineInsertPost: async (row) => { inserted.push(row); return row; }, engineEvent: async () => {} };
+  const del = await Q.deliver('sug-a', file, { facebook: 'f', x: 'x' }, { store: dstore, previewFile: path.join(tmp, 'none.mp4'),
+    docs: async () => [{ id: 'sug-a', data: { ...asked.data, status: 'requested' } }], put: async (...a) => dputs.push(a) });
+  eq('deliver: a new draft in Review for the team, the request ready with it', [del.postId, inserted[0].status, inserted[0].team_id, inserted[0].doc.publishVideo.parts, dputs[0][2].status, dputs[0][2].postId],
+    ['clip-sug-a', 'review', 'es', 2, 'ready', 'clip-sug-a']);
+  const again = []; await Q.deliver('sug-a', file, {}, { store: { ...dstore, enginePost: async (id) => ({ id }), engineInsertPost: async (r) => again.push(r) },
+    docs: async () => [{ id: 'sug-a', data: asked.data }], put: async () => {} });
+  eq('deliver: never a second draft', again.length, 0);
+
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })();
