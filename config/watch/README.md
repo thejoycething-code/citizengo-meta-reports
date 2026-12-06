@@ -16,4 +16,5 @@ spellings tried in turn. Organisations only, in their public role; opponent
 posts and ads are deleted after 120 days. Free, official sources only
 (Instagram business_discovery, Meta Ad Library, Bluesky's public API).
 
-Keep each side of a country at 50 or fewer (scripts/test-watchlists.js checks).
+Chris, 6 Dec 2026: "don't limit to 50, go up to 150, even 200 per list".
+Keep each side of a country at 200 or fewer (scripts/test-watchlists.js checks).

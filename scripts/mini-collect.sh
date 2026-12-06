@@ -93,14 +93,13 @@ run_job() {
       enabled PEER_IG_ENABLED || { echo "PEER_IG_ENABLED is not true - nothing to do"; return 0; }
       node scripts/test-peers-ig.js && node scripts/test-ad-library.js && node scripts/test-watchlists.js || return 1
       local rc=0 hr=$(date +%H)
-      # Every country since 2 Dec 2026 (~650 accounts abroad). Instagram allows
+      # Every country (2 Dec 2026), up to 200 a list (6 Dec). Instagram allows
       # our app about 200 calls an hour, so 06:10 and 13:00 read the UK lists
-      # as before, and six more runs through the day each read one sixth of
-      # the lists abroad (net.citizengo.meta.peers.plist): every country daily.
-      local -A slot=( 07 0 09 1 11 2 15 3 18 4 21 5 )
-      if [ -n "${slot[$hr]}" ]; then
-        node collector/peers-ig.js --list allies --posts 50 --abroad --slice "${slot[$hr]}/6" || rc=1
-        node collector/peers-ig.js --list opponents --posts 50 --abroad --slice "${slot[$hr]}/6" || rc=1
+      # as before, and every other hour reads the next slice of the lists
+      # abroad, about 70 calls a list (net.citizengo.meta.peers.plist).
+      if [ "$hr" != 06 ] && [ "$hr" != 13 ]; then
+        node collector/peers-ig.js --list allies --posts 50 --abroad --per-run 70 || rc=1
+        node collector/peers-ig.js --list opponents --posts 50 --abroad --per-run 70 || rc=1
         return $rc
       fi
       node collector/peers-ig.js --list allies --posts 50 --countries UK || rc=1

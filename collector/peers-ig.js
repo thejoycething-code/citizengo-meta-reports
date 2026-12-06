@@ -52,6 +52,9 @@ function args(argv) {
     // parts of the list. Instagram allows our app ~200 calls an hour, so the
     // countries abroad are read a slice at a time through the day (2 Dec 2026).
     else if (argv[i] === '--abroad') out.abroad = true;
+    // --per-run 70: read the lists abroad in turn, about this many calls a run
+    // (Chris, 6 Dec 2026: up to 200 a list). Each hourly run takes the next slice.
+    else if (argv[i] === '--per-run') out.perRun = Math.max(10, Number(argv[++i]) || 70);
     else if (argv[i] === '--slice') { const m = /^(\d+)\/(\d+)$/.exec(String(argv[++i] || '')); if (!m || +m[1] >= +m[2]) throw new Error('--slice is k/n with k < n'); out.slice = [+m[1], +m[2]]; }
     else if (argv[i] === '--posts') out.posts = Math.max(1, Math.min(100, Number(argv[++i]) || 50));
   }
@@ -87,8 +90,23 @@ function loadList(file = LIST) {
 
 // Pure: the accounts abroad (not UK), and one interleaved slice of them, so each
 // slice mixes countries and every account comes round once in n slices.
+// Which slice this hour's run reads: runs happen every hour but the UK ones
+// (06 and 13 London), so run k of the day counts on from yesterday's last and
+// every slice comes round in turn whatever the number of slices.
+const SKIP_HOURS = [6, 13];
+function autoSlice(n, now = new Date()) {
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', hourCycle: 'h23' }).format(now));
+  const perDay = 24 - SKIP_HOURS.length;
+  const run = Math.floor(now.getTime() / 864e5) * perDay + (hour - SKIP_HOURS.filter((h) => h < hour).length);
+  return [((run % n) + n) % n, n];
+}
+
 function sliceList(list, opts) {
   let l = opts.abroad ? list.filter((p) => String(p.country || 'UK').toUpperCase() !== 'UK') : list;
+  if (opts.perRun && !opts.slice) {
+    const calls = l.reduce((t, p) => t + 1 + (p.candidates || []).length, 0);
+    opts = { ...opts, slice: autoSlice(Math.max(1, Math.ceil(calls / opts.perRun)), opts.now || new Date()) };
+  }
   if (opts.slice) {
     const [k, n] = opts.slice;
     l = l.slice().sort((a, b) => a.username.localeCompare(b.username)).filter((p, i) => i % n === k);
@@ -335,4 +353,4 @@ if (require.main === module) {
   main().catch((e) => { console.error(`peer watch failed: ${e.message}`); process.exit(1); });
 }
 
-module.exports = { sliceList, args, gate, norm, makePg, loadList, findVia, classify, discover, run, connect, nameMatches, LISTS };
+module.exports = { sliceList, autoSlice, args, gate, norm, makePg, loadList, findVia, classify, discover, run, connect, nameMatches, LISTS };

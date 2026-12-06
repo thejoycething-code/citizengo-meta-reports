@@ -22,7 +22,7 @@ for (const side of ['allies', 'opponents']) {
   for (const r of W.rows(side)) by[r.country || 'UK'] = (by[r.country || 'UK'] || 0) + 1;
   for (const [c, n] of Object.entries(by)) if (n > W.MAX_PER_SIDE) over.push(`${c} ${side} ${n}`);
 }
-eq('every country: at most 50 a side (UK counts its first lists too)', over, []);
+eq('every country: at most 200 a side (UK counts its first lists too)', over, []);
 eq('every country file entry has a name, a topic, and a handle with words its account name must match (or is an Ad Library-only opponent)',
   files.flatMap((f) => [...f.allies.map((r) => ({ ...r, ally: true })), ...f.opponents].filter((r) => !r.name || !r.group || (r.handle ? !(r.match || []).length : (r.ally || !r.instagram))).map((r) => `${f.country} ${r.name}`)), []);
 const a = new Set(allies.map((r) => norm(r.handle)).filter(Boolean));
@@ -59,7 +59,12 @@ eq('country filter: none asked, none applied', W.countryFilter(''), null);
   const all = loadList(LISTS.allies), abroadA = all.filter((p) => p.country !== 'UK');
   const parts = [0, 1, 2, 3, 4, 5].map((k) => sliceList(all, args(['--abroad', '--slice', `${k}/6`])));
   eq('collector: six slices abroad cover every account abroad once, no UK', [parts.reduce((n, p) => n + p.length, 0) === abroadA.length, new Set(parts.flat().map((p) => p.username)).size === abroadA.length, parts.flat().some((p) => p.country === 'UK')], [true, true, false]);
-  eq('collector: a slice stays inside the hourly limit (with spellings, under 120 calls a list)', parts.every((p) => p.reduce((n, x) => n + 1 + (x.candidates || []).length, 0) < 120), true);
+  const { autoSlice } = require('../collector/peers-ig');
+  const seenK = new Set();
+  for (let h = 0; h < 24 * 3; h++) { const d = new Date(Date.UTC(2026, 11, 7, 0, 40) + h * 3600e3); const hr = d.getUTCHours(); if (hr !== 6 && hr !== 13) seenK.add(autoSlice(31, d)[0]); }
+  eq('collector: hourly slices come round in turn (31 slices over three days)', seenK.size, 31);
+  const auto = sliceList(all, { abroad: true, perRun: 70, now: new Date('2026-12-07T09:40:00Z') });
+  eq('collector: an hourly run stays near 70 calls a list', auto.reduce((n, x) => n + 1 + (x.candidates || []).length, 0) <= 80, true);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
