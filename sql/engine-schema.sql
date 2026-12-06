@@ -498,3 +498,22 @@ create unique index if not exists engine_people_google_email_key on public.engin
 alter table public.engine_desk_invites add column if not exists email text;
 alter table public.engine_desk_invites add column if not exists used_google_email text;
 create index if not exists engine_desk_invites_email_idx on public.engine_desk_invites (email) where email is not null and used_at is null;
+
+-- Bulk tracked links [2 Dec 2026, Chris picked option E]. Each person's own
+-- Campaign Copilot sign-in (so codes carry their initials, not the engine's),
+-- with the pending sign-in kept here between start and callback; and every
+-- batch of links made from the desk or the connector, with who made it.
+create table if not exists public.engine_copilot_people (
+  who text primary key, client_id text, access_token text, refresh_token text, expires_at timestamptz, owner text,
+  pending_state text, pending_verifier text, pending_client_id text, pending_redirect text, pending_at timestamptz,
+  signed_in_at timestamptz, updated_at timestamptz not null default now()
+);
+alter table public.engine_copilot_people enable row level security;
+create index if not exists engine_copilot_people_state_idx on public.engine_copilot_people (pending_state) where pending_state is not null;
+create table if not exists public.engine_link_batches (
+  id text primary key, series text not null, post text not null, settings jsonb not null default '{}'::jsonb,
+  rows jsonb not null default '[]'::jsonb, links jsonb not null default '[]'::jsonb,
+  made_by text not null, made_via text not null default 'desk', owner text, created_at timestamptz not null default now()
+);
+alter table public.engine_link_batches enable row level security;
+create index if not exists engine_link_batches_series_idx on public.engine_link_batches (lower(series), created_at desc);

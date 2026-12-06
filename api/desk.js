@@ -25,7 +25,7 @@ const { deskNameFor } = require('../lib/identity');
 const DESK_TOOLS = new Set(['engine_me', 'engine_posts', 'engine_save', 'engine_status', 'engine_calendar', 'engine_requests', 'engine_request',
   'engine_evergreen', 'engine_evergreen_update', 'engine_connect', 'engine_media', 'engine_pause', 'engine_video', 'engine_inbox', 'engine_inbox_act',
   'engine_inbox_undo', 'engine_inbox_history', 'engine_inbox_team', 'engine_ig_grid', 'engine_bio', 'engine_parliament', 'engine_inbox_person', 'engine_inbox_posts', 'engine_inbox_rules', 'engine_inbox_rule', 'engine_inbox_alert',
-  'engine_inbox_bulk', 'engine_analytics', 'engine_listening', 'engine_automations', 'engine_automation', 'engine_access', 'page_inviter_usage', 'engine_inviter', 'engine_links', 'engine_health', 'engine_preview', 'engine_trash',
+  'engine_inbox_bulk', 'engine_analytics', 'engine_listening', 'engine_automations', 'engine_automation', 'engine_access', 'page_inviter_usage', 'engine_inviter', 'engine_links', 'engine_bulk_links', 'engine_health', 'engine_preview', 'engine_trash',
   'engine_create', 'engine_inbox_check', 'engine_prefs', 'engine_bell', 'engine_inbox_post', 'engine_inbox_similar', 'engine_benchmark', 'engine_house_rules', 'engine_report', 'engine_signups', 'engine_sources', 'engine_preview_link']);
 
 function send(res, status, body, cookie) {
@@ -86,6 +86,20 @@ module.exports = async (req, res) => {
   // A planned post's preview page [13 Nov 2026]: public, read-only, gated by its signed link.
   if (op === 'preview' && req.method === 'GET') return previewPage(req, res, url.searchParams.get('t'));
 
+  // Campaign Copilot sign-in for bulk links comes back here (2 Dec 2026). It
+  // finds the person by the one-off state, so it works from the connector too.
+  if (op === 'copilot_cb' && req.method === 'GET') {
+    let out;
+    try { out = await require('../lib/bulklinks-tool').finishSignIn({ state: url.searchParams.get('state'), code: url.searchParams.get('code'), error: url.searchParams.get('error') }); }
+    catch (e) { out = { ok: false, error: 'The desk database is not reachable. Try again in a minute.' }; }
+    res.statusCode = out.ok ? 200 : 400;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    const msg = out.ok ? 'Signed in to Campaign Copilot. Your tracked links will carry your own initials.' : String(out.error || 'Sign-in failed.').replace(/[<>&"]/g, '');
+    return res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campaign Copilot</title><body style="font:16px/1.5 system-ui,sans-serif;max-width:32em;margin:15vh auto;padding:0 16px"><h1 style="font-size:22px">${out.ok ? 'Done' : 'Not signed in'}</h1><p>${msg}</p><p><a href="/desk/">Back to the desk</a> or close this tab.</p></body>`);
+  }
+
   let session;
   try { session = await D.readSession(req); } catch (e) { return send(res, 503, { error: 'The desk database is not reachable.' }); }
   if (op === 'logout' && req.method === 'POST') { const out = await D.endSession(req); return send(res, 200, { ok: true }, out.cookie); }
@@ -107,6 +121,7 @@ module.exports = async (req, res) => {
         // New post (3 Nov): the desk only starts a blank post in Review for one of the person's
         // teams; it never picks the id or claims to be a copy of another post.
         if (tool === 'engine_create') input = { team: input.team, doc: input.doc };
+        if (tool === 'engine_bulk_links') input = { ...input, via: 'desk' };
         const out = await callTool(store(), tool, input, { who });
         console.log(JSON.stringify({ at: new Date().toISOString(), who, tool, ms: Date.now() - t0, event: 'desk/call' }));
         let payload = out.text;

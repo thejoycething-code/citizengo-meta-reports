@@ -76,6 +76,7 @@
     "publish": "node collector/publish.js",
     "publish:dry": "node collector/publish.js --dry-run",
     "test:adspend": "node scripts/test-adspend.js",
-    "test:clip-queue": "node scripts/test-clip-queue.js"
+    "test:clip-queue": "node scripts/test-clip-queue.js",
+    "test:av-sync": "node scripts/test-av-sync.js"
   }
 }

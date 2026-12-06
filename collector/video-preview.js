@@ -16,25 +16,18 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
-const { execFileSync } = require('child_process');
 const { loadEnv } = require('../lib/graph');
 const { supabaseStore } = require('../lib/store');
 const E = require('../lib/engine');
+const V = require('../lib/video');
 
 const MAX = 25 * 1024 * 1024;
 
-function ffmpeg() {
-  for (const p of ['/opt/homebrew/bin/ffmpeg', '/usr/local/bin/ffmpeg', '/usr/bin/ffmpeg']) if (fs.existsSync(p)) return p;
-  try { return execFileSync('python3', ['-c', 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())']).toString().trim(); } catch (e) { return null; }
-}
-
-function encode(file) {
-  const ff = ffmpeg();
+function encode(file, out = path.join(os.tmpdir(), `preview-${process.pid}.mp4`)) {
+  const ff = V.findFfmpeg();
   if (!ff) throw new Error('ffmpeg not found: install it, or make the preview yourself and run without --encode');
-  const out = path.join(os.tmpdir(), `preview-${process.pid}.mp4`);
-  execFileSync(ff, ['-loglevel', 'error', '-y', '-i', file, '-vf', "scale='min(640,iw)':-2", '-c:v', 'libx264', '-preset', 'veryfast',
-    '-b:v', '900k', '-maxrate', '1200k', '-bufsize', '2400k', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', out]);
-  return out;
+  return V.reencode(ff, file, out, ['-vf', "scale='min(640,iw)':-2", '-c:v', 'libx264', '-preset', 'veryfast',
+    '-b:v', '900k', '-maxrate', '1200k', '-bufsize', '2400k'], ['-c:a', 'aac', '-b:a', '64k']);
 }
 
 // Where the preview's path goes in the post: the cut video, or one suggestion.
