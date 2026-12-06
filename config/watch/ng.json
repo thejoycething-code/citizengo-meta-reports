@@ -2,20 +2,20 @@
   "country": "NG",
   "teams": ["africa"],
   "allies": [
-    {"handle": null, "name": "Catholic Bishops Conference of Nigeria", "group": "church", "match": ["catholic bishops conference of nigeria"], "site": "cbcn-ng.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "International Society for Civil Liberties and Rule of Law", "group": "human rights", "match": ["international society for civil liberties and rule of law"], "site": "intersociety-ng.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Redeemed Christian Church of God", "group": "church", "match": ["redeemed christian church of god"], "site": "rccg.org", "pending": "6 Dec 2026"}
+    {"handle": "cbcnng", "name": "Catholic Bishops Conference of Nigeria", "group": "church", "match": ["catholic bishops conference of nigeria"], "site": "cbcn-ng.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "intersociety7", "name": "International Society for Civil Liberties and Rule of Law", "group": "human rights", "match": ["international society for civil liberties and rule of law"], "site": "intersociety-ng.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "rccg", "name": "Redeemed Christian Church of God", "group": "church", "match": ["redeemed christian church of god"], "site": "rccg.org", "pending": "6 Dec 2026", "source": "guessed from site address"}
   ],
   "opponents": [
     {"handle": "msinigeria", "name": "MSI Nigeria", "group": "abortion", "match": ["msi"], "site": "msinigeria.org", "checked": "Instagram name \"MSI Store\", 36 followers (3 Dec 2026)"},
     {"handle": "ppfnigeria", "name": "Planned Parenthood Federation of Nigeria", "group": "abortion", "match": ["planned parenthood"], "site": "ppfn.org", "source": "linked from ppfn.org (2 Dec 2026)", "checked": "Instagram name \"Planned Parenthood Federation of Nigeria\", 2005 followers (3 Dec 2026)"},
     {"handle": "tiersnigeria", "name": "The Initiative for Equal Rights (TIERs)", "group": "gender", "match": ["equal rights", "tiers"], "site": "theinitiativeforequalrights.org", "source": "linked from theinitiativeforequalrights.org (2 Dec 2026)", "checked": "Instagram name \"The Initiative 4 Equal Rights\", 8346 followers (3 Dec 2026)"},
-    {"handle": null, "name": "Women's Rights Advancement and Protection Alternative", "group": "feminist", "match": ["women's rights advancement and protection alternative"], "site": "wrapa.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Society for Family Health Nigeria", "group": "abortion", "match": ["society for family health nigeria"], "site": "sfhnigeria.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Action Health Incorporated", "group": "education", "match": ["action health incorporated"], "site": "actionhealthinc.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Education as a Vaccine", "group": "education", "match": ["education as a vaccine"], "site": "evanigeria.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Women Advocates Research and Documentation Center", "group": "feminist", "match": ["women advocates research and documentation center"], "site": "wardc.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Feminist Coalition", "group": "feminist", "match": ["feminist coalition"], "site": "feministcoalition2020.com", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Amnesty International Nigeria", "group": "human rights", "match": ["amnesty international nigeria"], "site": "amnesty.org.ng", "pending": "6 Dec 2026"}
+    {"handle": "wrapa", "name": "Women's Rights Advancement and Protection Alternative", "group": "feminist", "match": ["women's rights advancement and protection alternative"], "site": "wrapa.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "sfhnigeria", "name": "Society for Family Health Nigeria", "group": "abortion", "match": ["society for family health nigeria"], "site": "sfhnigeria.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "actionhealthinc", "name": "Action Health Incorporated", "group": "education", "match": ["action health incorporated"], "site": "actionhealthinc.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "evanigeria", "name": "Education as a Vaccine", "group": "education", "match": ["education as a vaccine"], "site": "evanigeria.org", "pending": "6 Dec 2026", "source": "linked from site", "candidates": ["eva_nigeria"]},
+    {"handle": "wardc", "name": "Women Advocates Research and Documentation Center", "group": "feminist", "match": ["women advocates research and documentation center"], "site": "wardc.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "feministcoalition2020", "name": "Feminist Coalition", "group": "feminist", "match": ["feminist coalition"], "site": "feministcoalition2020.com", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "amnesty.international.nigeria", "name": "Amnesty International Nigeria", "group": "human rights", "match": ["amnesty international nigeria"], "site": "amnesty.org.ng", "pending": "6 Dec 2026", "source": "linked from site", "candidates": ["ainigeria"]}
   ]
 }

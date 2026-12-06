@@ -6,23 +6,21 @@
     {"handle": "ewtnespanol", "name": "EWTN Español", "group": "faith", "match": ["ewtn"], "site": "ewtnespanol.com", "checked": "Instagram name \"EWTN\", 846643 followers (3 Dec 2026)"},
     {"handle": "aciprensa", "name": "ACI Prensa", "group": "faith", "match": ["aci prensa", "ewtn news espanol"], "site": "aciprensa.com", "source": "linked from aciprensa.com (2 Dec 2026)"},
     {"handle": "nhclc", "name": "National Hispanic Christian Leadership Conference", "group": "faith", "match": ["nhclc", "hispanic christian"], "site": "nhclc.org", "source": "linked from nhclc.org (2 Dec 2026)", "checked": "Instagram name \"NHCLC\", 9220 followers (3 Dec 2026)"},
-    {"handle": null, "name": "Vida Nueva Digital", "group": "media", "match": ["vida nueva digital"], "site": "vidanuevadigital.com", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "LIBRE Initiative", "group": "think tank", "match": ["libre initiative"], "site": "thelibreinitiative.com", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Esperanza", "group": "church", "match": ["esperanza"], "site": "esperanza.us", "pending": "6 Dec 2026"}
+    {"handle": "wearelibre", "name": "LIBRE Initiative", "group": "think tank", "match": ["libre initiative"], "site": "thelibreinitiative.com", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "esperanza_us", "name": "Esperanza", "group": "church", "match": ["esperanza"], "site": "esperanza.us", "pending": "6 Dec 2026", "source": "linked from site"}
   ],
   "opponents": [
     {"handle": "latinainstitute", "name": "National Latina Institute for Reproductive Justice", "group": "abortion", "match": ["latina institute"], "site": "latinainstitute.org", "source": "linked from latinainstitute.org (2 Dec 2026)", "checked": "Instagram name \"Latina Institute\", 10956 followers (3 Dec 2026)"},
     {"handle": null, "name": "Planned Parenthood en Español", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"},
-    {"handle": null, "name": "Latino Victory Fund", "group": "party", "match": ["latino victory fund"], "site": "latinovictory.us", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Voto Latino", "group": "activist", "match": ["voto latino"], "site": "votolatino.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "UnidosUS", "group": "activist", "match": ["unidosus"], "site": "unidosus.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "LULAC", "group": "activist", "match": ["lulac"], "site": "lulac.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Mi Familia Vota", "group": "activist", "match": ["mi familia vota"], "site": "mifamiliavota.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "TransLatin@ Coalition", "group": "LGBT", "match": ["translatin@ coalition"], "site": "translatinacoalition.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Latino Equality Alliance", "group": "LGBT", "match": ["latino equality alliance"], "site": "latinoequalityalliance.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "California Latinas for Reproductive Justice", "group": "abortion", "match": ["california latinas for reproductive justice"], "site": "californialatinas.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Colorado Organization for Latina Opportunity and Reproductive Rights", "group": "abortion", "match": ["colorado organization for latina opportunity and reproductive rights"], "site": "colorlatina.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Jane's Due Process", "group": "abortion", "match": ["jane's due process"], "site": "janesdueprocess.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Frontera Fund", "group": "abortion", "match": ["frontera fund"], "site": "fronterafundrgv.org", "pending": "6 Dec 2026"}
+    {"handle": "latinovictoryus", "name": "Latino Victory Fund", "group": "party", "match": ["latino victory fund"], "site": "latinovictory.us", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "votolatino", "name": "Voto Latino", "group": "activist", "match": ["voto latino"], "site": "votolatino.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "weareunidosus", "name": "UnidosUS", "group": "activist", "match": ["unidosus"], "site": "unidosus.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "lulac", "name": "LULAC", "group": "activist", "match": ["lulac"], "site": "lulac.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "mifamiliavota", "name": "Mi Familia Vota", "group": "activist", "match": ["mi familia vota"], "site": "mifamiliavota.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "translatinacoalition", "name": "TransLatin@ Coalition", "group": "LGBT", "match": ["translatin@ coalition"], "site": "translatinacoalition.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "latinoequalityalliance", "name": "Latino Equality Alliance", "group": "LGBT", "match": ["latino equality alliance"], "site": "latinoequalityalliance.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "californialatinas", "name": "California Latinas for Reproductive Justice", "group": "abortion", "match": ["california latinas for reproductive justice"], "site": "californialatinas.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "color_latina", "name": "Colorado Organization for Latina Opportunity and Reproductive Rights", "group": "abortion", "match": ["colorado organization for latina opportunity and reproductive rights"], "site": "colorlatina.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "fronterafundrgv", "name": "Frontera Fund", "group": "abortion", "match": ["frontera fund"], "site": "fronterafundrgv.org", "pending": "6 Dec 2026", "source": "linked from site"}
   ]
 }

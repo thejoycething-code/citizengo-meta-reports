@@ -2,22 +2,22 @@
   "country": "UG",
   "teams": ["africa"],
   "allies": [
-    {"handle": null, "name": "Uganda Episcopal Conference", "group": "church", "match": ["uganda episcopal conference"], "site": "ugandacatholics.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Inter-Religious Council of Uganda", "group": "church", "match": ["inter-religious council of uganda"], "site": "irc.or.ug", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Family Life Network Uganda", "group": "family", "match": ["family life network uganda"], "site": "familylifenetwork.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Uganda Catholic Medical Bureau", "group": "medical", "match": ["uganda catholic medical bureau"], "site": "ucmb.co.ug", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Church of Uganda", "group": "church", "match": ["church of uganda"], "site": "churchofuganda.org", "pending": "6 Dec 2026"}
+    {"handle": "ugandacatholics", "name": "Uganda Episcopal Conference", "group": "church", "match": ["uganda episcopal conference"], "site": "ugandacatholics.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "irc", "name": "Inter-Religious Council of Uganda", "group": "church", "match": ["inter-religious council of uganda"], "site": "irc.or.ug", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "familylifenetwork", "name": "Family Life Network Uganda", "group": "family", "match": ["family life network uganda"], "site": "familylifenetwork.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "ucmb", "name": "Uganda Catholic Medical Bureau", "group": "medical", "match": ["uganda catholic medical bureau"], "site": "ucmb.co.ug", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "churchofuganda", "name": "Church of Uganda", "group": "church", "match": ["church of uganda"], "site": "churchofuganda.org", "pending": "6 Dec 2026", "source": "guessed from site address"}
   ],
   "opponents": [
     {"handle": null, "name": "Reproductive Health Uganda", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "reproductivehealthuganda.org"},
     {"handle": null, "name": "Sexual Minorities Uganda", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "sexualminoritiesuganda.com"},
     {"handle": null, "name": "Chapter Four Uganda", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "chapterfouruganda.org"},
-    {"handle": null, "name": "Center for Health Human Rights and Development", "group": "abortion", "match": ["center for health human rights and development"], "site": "cehurd.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Human Rights Awareness and Promotion Forum", "group": "legal", "match": ["human rights awareness and promotion forum"], "site": "hrapf.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "FIDA Uganda", "group": "legal", "match": ["fida uganda"], "site": "fidauganda.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Action for Development", "group": "feminist", "match": ["action for development"], "site": "acfode.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Marie Stopes Uganda", "group": "abortion", "match": ["marie stopes uganda"], "site": "mariestopes.or.ug", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Women's Probono Initiative", "group": "legal", "match": ["women's probono initiative"], "site": "wpi.or.ug", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Uganda Women's Network", "group": "feminist", "match": ["uganda women's network"], "site": "uwonet.or.ug", "pending": "6 Dec 2026"}
+    {"handle": "cehurdorg", "name": "Center for Health Human Rights and Development", "group": "abortion", "match": ["center for health human rights and development"], "site": "cehurd.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "hrapf", "name": "Human Rights Awareness and Promotion Forum", "group": "legal", "match": ["human rights awareness and promotion forum"], "site": "hrapf.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "fidauganda", "name": "FIDA Uganda", "group": "legal", "match": ["fida uganda"], "site": "fidauganda.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "acfode", "name": "Action for Development", "group": "feminist", "match": ["action for development"], "site": "acfode.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "marie_stopesug", "name": "Marie Stopes Uganda", "group": "abortion", "match": ["marie stopes uganda"], "site": "mariestopes.or.ug", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "wpi", "name": "Women's Probono Initiative", "group": "legal", "match": ["women's probono initiative"], "site": "wpi.or.ug", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "uwonet", "name": "Uganda Women's Network", "group": "feminist", "match": ["uganda women's network"], "site": "uwonet.or.ug", "pending": "6 Dec 2026", "source": "guessed from site address"}
   ]
 }

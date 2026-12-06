@@ -2,12 +2,12 @@
   "country": "KE",
   "teams": ["africa"],
   "allies": [
-    {"handle": null, "name": "Kenya Christian Professionals Forum", "group": "family", "match": ["kenya christian professionals forum"], "site": "kcpf.or.ke", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Kenya Conference of Catholic Bishops", "group": "church", "match": ["kenya conference of catholic bishops"], "site": "kccb.or.ke", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Evangelical Alliance of Kenya", "group": "church", "match": ["evangelical alliance of kenya"], "site": "eak.or.ke", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "National Council of Churches of Kenya", "group": "church", "match": ["national council of churches of kenya"], "site": "ncck.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Supreme Council of Kenya Muslims", "group": "faith", "match": ["supreme council of kenya muslims"], "site": "supkem.or.ke", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Radio Waumini", "group": "media", "match": ["radio waumini"], "site": "radiowaumini.org", "pending": "6 Dec 2026"}
+    {"handle": "kenya_cpf", "name": "Kenya Christian Professionals Forum", "group": "family", "match": ["kenya christian professionals forum"], "site": "kcpf.or.ke", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "kccb", "name": "Kenya Conference of Catholic Bishops", "group": "church", "match": ["kenya conference of catholic bishops"], "site": "kccb.or.ke", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "eak", "name": "Evangelical Alliance of Kenya", "group": "church", "match": ["evangelical alliance of kenya"], "site": "eak.or.ke", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "ncckkenya", "name": "National Council of Churches of Kenya", "group": "church", "match": ["national council of churches of kenya"], "site": "ncck.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "supkem", "name": "Supreme Council of Kenya Muslims", "group": "faith", "match": ["supreme council of kenya muslims"], "site": "supkem.or.ke", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "radiowaumini", "name": "Radio Waumini", "group": "media", "match": ["radio waumini"], "site": "radiowaumini.org", "pending": "6 Dec 2026", "source": "guessed from site address"}
   ],
   "opponents": [
     {"handle": "reproductivehealthnetwork", "name": "Reproductive Health Network Kenya", "group": "abortion", "match": ["reproductive health network"], "site": "rhnk.org", "source": "linked from rhnk.org (2 Dec 2026)", "checked": "Instagram name \"Reproductive Health Network\", 3032 followers (3 Dec 2026)"},
@@ -18,15 +18,14 @@
     {"handle": null, "name": "Family Health Options Kenya", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "fhok.org"},
     {"handle": null, "name": "MSI Kenya", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "msikenya.org"},
     {"handle": null, "name": "National Gay and Lesbian Human Rights Commission", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "nglhrc.com"},
-    {"handle": null, "name": "FIDA Kenya", "group": "legal", "match": ["fida kenya"], "site": "fidakenya.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Kenya Human Rights Commission", "group": "human rights", "match": ["kenya human rights commission"], "site": "khrc.or.ke", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Amnesty International Kenya", "group": "human rights", "match": ["amnesty international kenya"], "site": "amnestykenya.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Trust for Indigenous Culture and Health", "group": "abortion", "match": ["trust for indigenous culture and health"], "site": "ticahealth.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Network for Adolescent and Youth of Africa", "group": "abortion", "match": ["network for adolescent and youth of africa"], "site": "nayakenya.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Jinsiangu", "group": "LGBT", "match": ["jinsiangu"], "site": "jinsiangu.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Ishtar MSM", "group": "LGBT", "match": ["ishtar msm"], "site": "ishtarmsm.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Coalition on Violence Against Women", "group": "feminist", "match": ["coalition on violence against women"], "site": "covaw.or.ke", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Center for Rights Education and Awareness", "group": "feminist", "match": ["center for rights education and awareness"], "site": "creaw.org", "pending": "6 Dec 2026"},
-    {"handle": null, "name": "Marie Stopes Kenya", "group": "abortion", "match": ["marie stopes kenya"], "site": "mariestopes.or.ke", "pending": "6 Dec 2026"}
+    {"handle": "fidakenya", "name": "FIDA Kenya", "group": "legal", "match": ["fida kenya"], "site": "fidakenya.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "khrc", "name": "Kenya Human Rights Commission", "group": "human rights", "match": ["kenya human rights commission"], "site": "khrc.or.ke", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "amnesty_kenya", "name": "Amnesty International Kenya", "group": "human rights", "match": ["amnesty international kenya"], "site": "amnestykenya.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "ticahealth", "name": "Trust for Indigenous Culture and Health", "group": "abortion", "match": ["trust for indigenous culture and health"], "site": "ticahealth.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "nayakenya", "name": "Network for Adolescent and Youth of Africa", "group": "abortion", "match": ["network for adolescent and youth of africa"], "site": "nayakenya.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "jinsiangu", "name": "Jinsiangu", "group": "LGBT", "match": ["jinsiangu"], "site": "jinsiangu.org", "pending": "6 Dec 2026", "source": "linked from site"},
+    {"handle": "ishtarmsm", "name": "Ishtar MSM", "group": "LGBT", "match": ["ishtar msm"], "site": "ishtarmsm.org", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "covaw", "name": "Coalition on Violence Against Women", "group": "feminist", "match": ["coalition on violence against women"], "site": "covaw.or.ke", "pending": "6 Dec 2026", "source": "guessed from site address"},
+    {"handle": "mariestopes", "name": "Marie Stopes Kenya", "group": "abortion", "match": ["marie stopes kenya"], "site": "mariestopes.or.ke", "pending": "6 Dec 2026", "source": "guessed from site address"}
   ]
 }
