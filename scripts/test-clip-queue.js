@@ -76,6 +76,8 @@ const IE = 'https://www.oireachtas.ie/en/oireachtas-tv/video-on-demand/dail/2026
   eq('approve: list hands the Mini approved suggestions only', queued.map((q) => [q.id, q.kind, q.ask, q.start]), [['key-c', 'suggestion', '', '1:00'], ['sug-a', 'suggestion', ASKED.ask, '']]);
   const dp = Q.deliveredPost('sug-a', asked.data, { facebook: 'Rui Rocha (IL) in the Assembleia...', x: 'Rui Rocha in the Assembleia', link: 'https://www.youtube.com/watch?v=x&t=10', found: '14:05 to 15:10' }, { name: 'clip.mp4' }, null);
   eq('approve: the draft carries the Mini text, no hashtag added, and the clip', [dp.platforms.x[0], dp.source.kind, dp.video.status, dp.publishVideo.name, /#/.test(dp.platforms.x[0])], ['Rui Rocha in the Assembleia', 'parliament', 'ready', 'clip.mp4', false]);
+  const withShapes = Q.deliveredPost('sug-a', { ...asked.data, files: [{ version: 'reel', path: 'es/clips/sug-a/reel.mp4' }, { version: 'x', path: 'es/clips/sug-a/x.mp4' }] }, {}, { name: 'clip.mp4' }, null);
+  eq('approve: every shape the Mini cut is kept on the draft', withShapes.video.shapes.map((f) => f.version), ['reel', 'x']);
   const inserted = []; const dputs = []; const dmedia = {};
   const dstore = { enginePost: async () => null, engineMediaUpload: async (p, b) => { dmedia[p] = b.length; },
     engineInsertPost: async (row) => { inserted.push(row); return row; }, engineEvent: async () => {} };

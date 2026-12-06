@@ -144,7 +144,9 @@ function deliveredPost(id, r, draft, video, preview) {
     notes: [`Approved clip suggestion (${r.ask || r.url}).`, d.credit ? `Credit: ${d.credit}` : null, d.warning ? `Check: ${d.warning}` : null,
       d.found ? `Found: ${d.found}.` : null].filter(Boolean).join(' '),
     publishVideo: video,
-    video: { label, cut: d.found || '', file: video.name, status: 'ready', ...(preview ? { preview } : {}) },
+    video: { label, cut: d.found || '', file: video.name, status: 'ready', ...(preview ? { preview } : {}),
+      // every shape the Mini cut (collector/clip-upload.js), for the desk's downloads
+      ...(Array.isArray(r.files) && r.files.length ? { shapes: r.files.filter((f) => f && f.version && f.path).map((f) => ({ version: String(f.version), path: String(f.path) })) } : {}) },
   };
 }
 
