@@ -6,7 +6,16 @@
     {"handle": "unidadprovida", "name": "Unidad Provida", "group": "pro-life", "match": ["unidad provida"], "site": "unidadprovida.org", "checked": "Instagram name \"Unidad Provida 💙\", 25999 followers (3 Dec 2026)"},
     {"handle": "marchaporlavidaargentina", "name": "Marcha por la Vida Argentina", "group": "pro-life", "match": ["marcha por la vida"], "site": "marchaporlavida.com.ar", "source": "linked from marchaporlavida.com.ar (2 Dec 2026)", "checked": "Instagram name \"Marcha por la vida Argentina 🇦🇷\", 21869 followers (3 Dec 2026)"},
     {"handle": "centrodebioetica", "name": "Centro de Bioética, Persona y Familia", "group": "family", "match": ["bioetica"], "site": "centrodebioetica.org", "checked": "Instagram name \"Centro de Bioética\", 1557 followers (3 Dec 2026)"},
-    {"handle": "gravidacentral", "name": "Fundación Grávida", "group": "pro-life", "match": ["gravida"], "site": "gravida.org.ar", "source": "linked from gravida.org.ar (2 Dec 2026)", "checked": "Instagram name \"Gravida\", 9226 followers (3 Dec 2026)"}
+    {"handle": "gravidacentral", "name": "Fundación Grávida", "group": "pro-life", "match": ["gravida"], "site": "gravida.org.ar", "source": "linked from gravida.org.ar (2 Dec 2026)", "checked": "Instagram name \"Gravida\", 9226 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Más Vida", "group": "pro-life", "match": ["más vida"], "site": "masvida.org.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Red Federal de Familias", "group": "family", "match": ["red federal de familias"], "site": "redfederaldefamilias.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Conferencia Episcopal Argentina", "group": "church", "match": ["conferencia episcopal argentina"], "site": "episcopado.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "AICA Agencia Informativa Católica Argentina", "group": "media", "match": ["aica agencia informativa católica argentina"], "site": "aica.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Radio María Argentina", "group": "media", "match": ["radio maría argentina"], "site": "radiomaria.org.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Instituto de Bioética UCA", "group": "bioethics", "match": ["instituto de bioética uca"], "site": "uca.edu.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Fundación Libertad", "group": "think tank", "match": ["fundación libertad"], "site": "libertad.org.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "ACIERA", "group": "church", "match": ["aciera"], "site": "aciera.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "La Prensa", "group": "media", "match": ["la prensa"], "site": "laprensa.com.ar", "pending": "6 Dec 2026"}
   ],
   "opponents": [
     {"handle": "campabortolegal", "name": "Campaña Nacional por el Derecho al Aborto Legal", "group": "abortion", "match": ["aborto legal"], "site": "abortolegal.com.ar", "source": "linked from abortolegal.com.ar (2 Dec 2026)", "checked": "Instagram name \"@CampAbortoLegal\", 201219 followers (3 Dec 2026)"},
@@ -19,6 +28,17 @@
     {"handle": null, "name": "Red de Profesionales por el Derecho a Decidir", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "redaccesoaborto.org"},
     {"handle": null, "name": "MuMaLá", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "mumala.org.ar"},
     {"handle": null, "name": "Fundación Huésped", "group": "sex-education", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "huesped.org.ar"},
-    {"handle": null, "name": "ELA Equipo Latinoamericano de Justicia y Género", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "ela.org.ar"}
+    {"handle": null, "name": "ELA Equipo Latinoamericano de Justicia y Género", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "ela.org.ar"},
+    {"handle": null, "name": "Red de Acceso al Aborto Seguro", "group": "abortion", "match": ["red de acceso al aborto seguro"], "site": "redaas.org.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "CEDES", "group": "abortion", "match": ["cedes"], "site": "cedes.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "FUSA", "group": "abortion", "match": ["fusa"], "site": "grupofusa.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Asociación Civil por la Igualdad y la Justicia", "group": "legal", "match": ["asociación civil por la igualdad y la justicia"], "site": "acij.org.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Fundación Mujeres en Igualdad", "group": "feminist", "match": ["fundación mujeres en igualdad"], "site": "mujeresenigualdad.org.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "100% Diversidad y Derechos", "group": "LGBT", "match": ["100% diversidad y derechos"], "site": "100x100diversidad.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Comunidad Homosexual Argentina", "group": "LGBT", "match": ["comunidad homosexual argentina"], "site": "cha.org.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Asociación de Travestis Transexuales y Transgéneros de Argentina", "group": "LGBT", "match": ["asociación de travestis transexuales y transgéneros de argentina"], "site": "attta.org.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Marcha del Orgullo Buenos Aires", "group": "LGBT", "match": ["marcha del orgullo buenos aires"], "site": "marchadelorgullo.org.ar", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Economía Femini(s)ta", "group": "feminist", "match": ["economía feminita", "s"], "site": "economiafeminita.com", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "LatFem", "group": "media", "match": ["latfem"], "site": "latfem.org", "pending": "6 Dec 2026"}
   ]
 }

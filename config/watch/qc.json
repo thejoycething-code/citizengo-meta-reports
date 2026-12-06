@@ -3,7 +3,14 @@
   "teams": ["qc"],
   "allies": [
     {"handle": "campagnequebecvie", "name": "Campagne Québec-Vie", "group": "pro-life", "match": ["campagne quebec"], "site": "cqv.qc.ca", "checked": "Instagram name \"Campagne Québec-Vie\", 224 followers (3 Dec 2026)"},
-    {"handle": "sel_et_lumiere", "name": "Sel + Lumière", "group": "faith", "match": ["sel + lumiere", "sel et lumiere"], "site": "seletlumieremedia.org", "checked": "Instagram name \"Sel et Lumière\", 861 followers (3 Dec 2026)"}
+    {"handle": "sel_et_lumiere", "name": "Sel + Lumière", "group": "faith", "match": ["sel + lumiere", "sel et lumiere"], "site": "seletlumieremedia.org", "checked": "Instagram name \"Sel et Lumière\", 861 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Vivre dans la Dignité", "group": "euthanasia", "match": ["vivre dans la dignité"], "site": "vivredignite.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Assemblée des évêques catholiques du Québec", "group": "church", "match": ["assemblée des évêques catholiques du québec"], "site": "eveques.qc.ca", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Présence Info", "group": "media", "match": ["présence info"], "site": "presence-info.ca", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Radio Ville-Marie", "group": "media", "match": ["radio ville-marie"], "site": "radiovm.com", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Le Verbe", "group": "media", "match": ["le verbe"], "site": "le-verbe.com", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Association des parents catholiques du Québec", "group": "family", "match": ["association des parents catholiques du québec"], "site": "apcq.qc.ca", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Grossesse-Secours", "group": "pro-life", "match": ["grossesse-secours"], "site": "grossesse-secours.org", "pending": "6 Dec 2026"}
   ],
   "opponents": [
     {"handle": "fqpn.qc", "name": "Fédération du Québec pour le planning des naissances", "group": "abortion", "match": ["planning des naissances"], "site": "fqpn.qc.ca", "source": "linked from fqpn.qc.ca (2 Dec 2026)", "checked": "Instagram name \"Fédération du Québec pour le planning des naissances\", 4251 followers (3 Dec 2026)"},
@@ -12,6 +19,17 @@
     {"handle": "ffq_officiel", "name": "Fédération des femmes du Québec", "group": "abortion", "match": ["federation des femmes"], "site": "ffq.qc.ca", "source": "linked from ffq.qc.ca (2 Dec 2026)", "checked": "Instagram name \"Fédération des femmes du Québec\", 2816 followers (3 Dec 2026)"},
     {"handle": null, "name": "AQDMD (Association québécoise pour le droit de mourir dans la dignité)", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "aqdmd.org"},
     {"handle": null, "name": "Interligne", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "interligne.co"},
-    {"handle": null, "name": "Mouvement laïque québécois", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "mlq.qc.ca"}
+    {"handle": null, "name": "Mouvement laïque québécois", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "mlq.qc.ca"},
+    {"handle": null, "name": "Fédération des maisons d'hébergement pour femmes", "group": "feminist", "match": ["fédération des maisons d'hébergement pour femmes"], "site": "fmhf.ca", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Regroupement des maisons pour femmes victimes de violence conjugale", "group": "feminist", "match": ["regroupement des maisons pour femmes victimes de violence conjugale"], "site": "maisons-femmes.qc.ca", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Relais-femmes", "group": "feminist", "match": ["relais-femmes"], "site": "relais-femmes.qc.ca", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Fierté Montréal", "group": "LGBT", "match": ["fierté montréal"], "site": "fiertemontreal.com", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Aide aux trans du Québec", "group": "LGBT", "match": ["aide aux trans du québec"], "site": "atq1980.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Coalition des familles LGBT+", "group": "LGBT", "match": ["coalition des familles lgbt+"], "site": "famillesLGBT.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Chambre de commerce LGBT du Québec", "group": "LGBT", "match": ["chambre de commerce lgbt du québec"], "site": "cclgbtq.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Fondation Émergence", "group": "LGBT", "match": ["fondation émergence"], "site": "fondationemergence.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Centre de santé des femmes de Montréal", "group": "abortion", "match": ["centre de santé des femmes de montréal"], "site": "csfmontreal.qc.ca", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Ligue des droits et libertés", "group": "human rights", "match": ["ligue des droits et libertés"], "site": "liguedesdroits.ca", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Québec solidaire", "group": "party", "match": ["québec solidaire"], "site": "quebecsolidaire.net", "pending": "6 Dec 2026"}
   ]
 }

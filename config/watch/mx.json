@@ -5,7 +5,27 @@
     {"handle": "pasosporlavida", "name": "Pasos por la Vida", "group": "pro-life", "match": ["pasos por la vida"], "site": "pasosporlavida.org", "source": "linked from pasosporlavida.org (2 Dec 2026)", "checked": "Instagram name \"Pasos por la Vida Nacional\", 10285 followers (3 Dec 2026)"},
     {"handle": "redfamilia.mx", "name": "Red Familia", "group": "family", "match": ["red familia"], "site": "redfamilia.org", "source": "linked from redfamilia.org (2 Dec 2026)", "checked": "Instagram name \"Red Familia\", 1817 followers (3 Dec 2026)"},
     {"handle": "desdelafe", "name": "Desde la Fe", "group": "faith", "match": ["desde la fe"], "site": "desdelafe.mx", "checked": "Instagram name \"Desde la fe\", 817316 followers (3 Dec 2026)"},
-    {"handle": "abogadoscristianos", "name": "Abogados Cristianos México", "group": "religious-freedom", "match": ["abogados cristianos"], "checked": "Instagram name \"Abogados Cristianos México\", 2721 followers (3 Dec 2026)"}
+    {"handle": "abogadoscristianos", "name": "Abogados Cristianos México", "group": "religious-freedom", "match": ["abogados cristianos"], "checked": "Instagram name \"Abogados Cristianos México\", 2721 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Frente Nacional por la Familia", "group": "family", "match": ["frente nacional por la familia"], "site": "frentenacional.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "40 Días por la Vida México", "group": "pro-life", "match": ["40 días por la vida méxico"], "site": "40diasporlavida.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Vida y Mujer", "group": "pro-life", "match": ["vida y mujer"], "site": "vidaymujer.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Conferencia del Episcopado Mexicano", "group": "faith", "match": ["conferencia del episcopado mexicano"], "site": "cem.org.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Comité Nacional Provida", "group": "pro-life", "match": ["comité nacional provida"], "site": "comiteprovida.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Unión Nacional de Padres de Familia", "group": "family", "match": ["unión nacional de padres de familia"], "site": "unpf.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Centro de Ayuda para la Mujer Latinoamericana", "group": "pro-life", "match": ["centro de ayuda para la mujer latinoamericana"], "site": "camlatino.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "ConFamilia", "group": "family", "match": ["confamilia"], "site": "confamilia.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Arquidiócesis Primada de México", "group": "faith", "match": ["arquidiócesis primada de méxico"], "site": "arquidiocesismexico.org.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Universidad Anáhuac Bioética", "group": "end-of-life", "match": ["universidad anáhuac bioética"], "site": "anahuac.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Universidad Panamericana Instituto de Ciencias para la Familia", "group": "family", "match": ["universidad panamericana instituto de ciencias para la familia"], "site": "up.edu.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Movimiento Familiar Cristiano", "group": "family", "match": ["movimiento familiar cristiano"], "site": "mfc.org.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Cáritas Mexicana", "group": "faith", "match": ["cáritas mexicana"], "site": "caritasmexicana.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Instituto Mexicano de Doctrina Social Cristiana", "group": "faith", "match": ["instituto mexicano de doctrina social cristiana"], "site": "imdosoc.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Frente Joven México", "group": "pro-life", "match": ["frente joven méxico"], "site": "frentejoven.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Ayuda a la Iglesia Necesitada México", "group": "persecution", "match": ["ayuda a la iglesia necesitada méxico"], "site": "acn-mexico.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Puertas Abiertas México", "group": "persecution", "match": ["puertas abiertas méxico"], "site": "puertasabiertas.org.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Vida y Familia Jalisco", "group": "family", "match": ["vida y familia jalisco"], "site": "vidayfamilia.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "El Observador de la Actualidad", "group": "faith", "match": ["el observador de la actualidad"], "site": "elobservadorenlinea.com", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "ACI Prensa", "group": "faith", "match": ["aci prensa"], "site": "aciprensa.com", "pending": "6 Dec 2026"}
   ],
   "opponents": [
     {"handle": "gire_mx", "name": "GIRE (Grupo de Información en Reproducción Elegida)", "group": "abortion", "match": ["gire"], "site": "gire.org.mx", "source": "linked from gire.org.mx (2 Dec 2026)", "checked": "Instagram name \"GIRE, AC\", 21417 followers (3 Dec 2026)"},
@@ -22,6 +42,15 @@
     {"handle": null, "name": "Mexfam", "group": "sex-education", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "mexfam.org.mx"},
     {"handle": null, "name": "Casa de las Muñecas Tiresias", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "casadelasmunecastiresias.org"},
     {"handle": null, "name": "Fundación Arcoíris", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "fundacionarcoiris.org.mx"},
-    {"handle": null, "name": "Por el Derecho a Morir con Dignidad", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "dmd.org.mx"}
+    {"handle": null, "name": "Por el Derecho a Morir con Dignidad", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "dmd.org.mx"},
+    {"handle": null, "name": "Marie Stopes México", "group": "abortion", "match": ["marie stopes méxico"], "site": "mariestopes.org.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Necesito Abortar México", "group": "abortion", "match": ["necesito abortar méxico"], "site": "necesitoabortar.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Elige Red de Jóvenes por los Derechos Sexuales", "group": "sex-education", "match": ["elige red de jóvenes por los derechos sexuales"], "site": "elige.org.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Afluentes", "group": "sex-education", "match": ["afluentes"], "site": "afluentes.org", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "CONAPRED", "group": "gender", "match": ["conapred"], "site": "conapred.org.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Instituto Nacional de las Mujeres", "group": "abortion", "match": ["instituto nacional de las mujeres"], "site": "gob.mx/inmujeres", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "ILSB (Instituto de Liderazgo Simone de Beauvoir)", "group": "abortion", "match": ["ilsb"], "site": "ilsb.org.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Letra S", "group": "gender", "match": ["letra s"], "site": "letraese.org.mx", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Marcha del Orgullo LGBT CDMX", "group": "gender", "match": ["marcha del orgullo lgbt cdmx"], "site": "marchalgbt.cdmx", "pending": "6 Dec 2026"}
   ]
 }

@@ -39,8 +39,10 @@ async function main() {
   const jobs = [];
   for (const f of W.countryFiles()) {
     if (only && f.country !== only) continue;
-    for (const side of ['allies', 'opponents']) for (const e of f[side]) if (e.site) jobs.push({ country: f.country, side, handle: e.handle, name: e.name, site: e.site });
+    for (const side of ['allies', 'opponents']) for (const e of f[side]) if (e.site) jobs.push({ country: f.country, side, handle: e.handle, name: e.name, site: e.site, pending: !!e.pending });
   }
+  // While new names are waiting to be checked, read only their sites.
+  if (jobs.some(j => j.pending)) jobs.splice(0, jobs.length, ...jobs.filter(j => j.pending));
   const results = [];
   let next = 0;
   async function worker() {

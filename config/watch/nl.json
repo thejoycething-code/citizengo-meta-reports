@@ -7,7 +7,21 @@
     {"handle": "npvzorg", "name": "Nederlandse Patiëntenvereniging (NPV)", "group": "end-of-life", "match": ["npv", "patientenvereniging"], "site": "npvzorg.nl", "source": "linked from npvzorg.nl (2 Dec 2026)", "checked": "Instagram name \"NPV - Zorg voor het leven\", 1357 followers (3 Dec 2026)"},
     {"handle": "siriznl", "name": "Siriz", "group": "pro-life", "match": ["siriz"], "site": "siriz.nl", "source": "linked from siriz.nl (2 Dec 2026)", "checked": "Instagram name \"Stichting Siriz\", 773 followers (3 Dec 2026)"},
     {"handle": "kerkinnood", "name": "Kerk in Nood", "group": "persecution", "match": ["kerk in nood"], "site": "kerkinnood.nl", "checked": "Instagram name \"ACN - Kerk in Nood (NL)\", 1345 followers (3 Dec 2026)"},
-    {"handle": "opendoorsnl", "name": "Open Doors Nederland", "group": "persecution", "match": ["open doors"], "site": "opendoors.nl", "source": "linked from opendoors.nl (2 Dec 2026)", "checked": "Instagram name \"Open Doors\", 27489 followers (3 Dec 2026)"}
+    {"handle": "opendoorsnl", "name": "Open Doors Nederland", "group": "persecution", "match": ["open doors"], "site": "opendoors.nl", "source": "linked from opendoors.nl (2 Dec 2026)", "checked": "Instagram name \"Open Doors\", 27489 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Platform Zorg voor Leven", "group": "pro-life", "match": ["platform zorg voor leven"], "site": "zorgvoorleven.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Cultuur van het Leven", "group": "pro-life", "match": ["cultuur van het leven"], "site": "cultuurvanhetleven.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Nederlands Artsenverbond", "group": "medical", "match": ["nederlands artsenverbond"], "site": "artsenverbond.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Christenen voor Israël", "group": "church", "match": ["christenen voor israël"], "site": "christenenvoorisrael.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Katholiek Nieuwsblad", "group": "media", "match": ["katholiek nieuwsblad"], "site": "katholieknieuwsblad.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Reformatorisch Dagblad", "group": "media", "match": ["reformatorisch dagblad"], "site": "rd.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Nederlands Dagblad", "group": "media", "match": ["nederlands dagblad"], "site": "nd.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Katholiek Nieuws", "group": "media", "match": ["katholiek nieuws"], "site": "katholiek.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "EO", "group": "media", "match": ["eo"], "site": "eo.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Family7", "group": "media", "match": ["family7"], "site": "family7.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "ChristenUnie", "group": "party", "match": ["christenunie"], "site": "christenunie.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "SGP", "group": "party", "match": ["sgp"], "site": "sgp.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Stichting Civitas Christiana", "group": "family", "match": ["stichting civitas christiana"], "site": "civitaschristiana.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Bisschoppenconferentie", "group": "church", "match": ["bisschoppenconferentie"], "site": "rkkerk.nl", "pending": "6 Dec 2026"}
   ],
   "opponents": [
     {"handle": "transgendernetwerknl", "name": "Transgender Netwerk Nederland", "group": "gender", "match": ["transgender netwerk"], "site": "transgendernetwerk.nl", "source": "linked from transgendernetwerk.nl (2 Dec 2026)", "checked": "Instagram name \"Transgender Netwerk\", 12408 followers (3 Dec 2026)"},
@@ -19,6 +33,18 @@
     {"handle": null, "name": "Fiom", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "fiom.nl"},
     {"handle": null, "name": "Beahuis & Bloemenhove Kliniek", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "bloemenhove.nl"},
     {"handle": null, "name": "Women on Waves NL", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"},
-    {"handle": null, "name": "Coöperatie Laatste Wil", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "laatstewil.nu"}
+    {"handle": null, "name": "Coöperatie Laatste Wil", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "laatstewil.nu"},
+    {"handle": null, "name": "Nederlands Genootschap van Abortusartsen", "group": "abortion", "match": ["nederlands genootschap van abortusartsen"], "site": "ngva.net", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Pride Amsterdam", "group": "LGBT", "match": ["pride amsterdam"], "site": "pride.amsterdam", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Expertisecentrum Euthanasie", "group": "euthanasia", "match": ["expertisecentrum euthanasie"], "site": "expertisecentrumeuthanasie.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Movisie", "group": "charity", "match": ["movisie"], "site": "movisie.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Atria", "group": "feminist", "match": ["atria"], "site": "atria.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Humanistische Omroep", "group": "media", "match": ["humanistische omroep"], "site": "human.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Bureau Clara Wichmann", "group": "legal", "match": ["bureau clara wichmann"], "site": "clara-wichmann.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Transvisie", "group": "LGBT", "match": ["transvisie"], "site": "transvisie.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "NNID", "group": "LGBT", "match": ["nnid"], "site": "nnid.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "Seksuele gezondheid Soa Aids Nederland", "group": "abortion", "match": ["seksuele gezondheid soa aids nederland"], "site": "soaaids.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "D66", "group": "party", "match": ["d66"], "site": "d66.nl", "pending": "6 Dec 2026"},
+    {"handle": null, "name": "De Vrije Gedachte", "group": "secular", "match": ["de vrije gedachte"], "site": "devrijegedachte.nl", "pending": "6 Dec 2026"}
   ]
 }
