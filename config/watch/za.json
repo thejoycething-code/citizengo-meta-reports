@@ -1,0 +1,29 @@
+{
+  "country": "ZA",
+  "teams": ["africa"],
+  "allies": [
+    {"handle": "freedomofreligionsa", "name": "Freedom of Religion South Africa", "group": "religious-freedom", "match": ["freedom of religion"], "site": "forsa.org.za", "source": "linked from forsa.org.za (2 Dec 2026)", "checked": "Instagram name \"Freedom of Religion SA\", 38 followers (3 Dec 2026)"},
+    {"handle": "family_policy_institute", "name": "Family Policy Institute", "group": "family", "match": ["family policy institute"], "site": "familypolicyinstitute.com", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Family Policy Institute\""},
+    {"handle": "causeforjustice", "name": "Cause for Justice", "group": "legal", "match": ["cause for justice"], "site": "causeforjustice.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"CauseforJustice\""}
+  ],
+  "opponents": [
+    {"handle": "triangleproject_za", "name": "Triangle Project", "group": "gender", "match": ["triangle project"], "site": "triangle.org.za", "source": "linked from triangle.org.za (2 Dec 2026)", "checked": "Instagram name \"Triangle Project\", 4017 followers (3 Dec 2026)"},
+    {"handle": "genderdynamix", "name": "Gender DynamiX", "group": "gender", "match": ["gender dynamix"], "site": "genderdynamix.org.za", "checked": "Instagram name \"Gender Dynamix\", 4579 followers (3 Dec 2026)"},
+    {"handle": null, "name": "SWEAT", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "sweat.org.za"},
+    {"handle": null, "name": "DignitySA", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "dignitysa.org"},
+    {"handle": null, "name": "loveLife", "group": "sex-education", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "lovelife.org.za"},
+    {"handle": null, "name": "MSI South Africa", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Sexual and Reproductive Justice Coalition", "group": "abortion", "match": ["sexual and reproductive justice coalition"], "site": "srjc.org.za", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "wlc_capetown", "name": "Women's Legal Centre", "group": "legal", "match": ["women's legal centre"], "site": "wlce.co.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Women's Legal Centre\""},
+    {"handle": null, "name": "Section27", "group": "legal", "match": ["section27"], "site": "section27.org.za", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "lrcsouthafrica", "name": "Legal Resources Centre", "group": "legal", "match": ["legal resources centre"], "site": "lrc.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Legal Resources Centre\""},
+    {"handle": "out_lgbt_wellbeing", "name": "OUT LGBT Well-being", "group": "LGBT", "match": ["out lgbt well-being"], "site": "out.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"OUT LGBT Well-being\""},
+    {"handle": "irantiorg", "name": "Iranti", "group": "LGBT", "match": ["iranti"], "site": "iranti.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Iranti\""},
+    {"handle": "theotherfoundation", "name": "The Other Foundation", "group": "LGBT", "match": ["the other foundation"], "site": "theotherfoundation.org", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"The Other Foundation\""},
+    {"handle": "capetownpride", "name": "Cape Town Pride", "group": "LGBT", "match": ["cape town pride"], "site": "capetownpride.org", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"Cape Town Pride\""},
+    {"handle": "rapecrisis_capetown", "name": "Rape Crisis Cape Town", "group": "feminist", "match": ["rape crisis cape town"], "site": "rapecrisis.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Rape Crisis Cape Town Trust\""},
+    {"handle": "sonkegenderjustice", "name": "Sonke Gender Justice", "group": "feminist", "match": ["sonke gender justice"], "site": "genderjustice.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Sonke Gender Justice\""},
+    {"handle": "amnestysafrica", "name": "Amnesty International South Africa", "group": "human rights", "match": ["amnesty international south africa"], "site": "amnesty.org.za", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Amnesty International South Africa\""},
+    {"handle": null, "name": "Wits Reproductive Health and HIV Institute", "group": "medical", "match": ["wits reproductive health and hiv institute"], "site": "wrhi.ac.za", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"}
+  ]
+}

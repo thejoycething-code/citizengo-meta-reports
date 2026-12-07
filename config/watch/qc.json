@@ -1,0 +1,30 @@
+{
+  "country": "QC",
+  "teams": ["qc"],
+  "allies": [
+    {"handle": "campagnequebecvie", "name": "Campagne Québec-Vie", "group": "pro-life", "match": ["campagne quebec"], "site": "cqv.qc.ca", "checked": "Instagram name \"Campagne Québec-Vie\", 224 followers (3 Dec 2026)"},
+    {"handle": "sel_et_lumiere", "name": "Sel + Lumière", "group": "faith", "match": ["sel + lumiere", "sel et lumiere"], "site": "seletlumieremedia.org", "checked": "Instagram name \"Sel et Lumière\", 861 followers (3 Dec 2026)"},
+    {"handle": "le.verbe", "name": "Le Verbe", "group": "media", "match": ["le verbe"], "site": "le-verbe.com", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Le Verbe médias\""},
+    {"handle": "grossesse_secours", "name": "Grossesse-Secours", "group": "pro-life", "match": ["grossesse-secours"], "site": "grossesse-secours.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Grossesse-Secours\""}
+  ],
+  "opponents": [
+    {"handle": "fqpn.qc", "name": "Fédération du Québec pour le planning des naissances", "group": "abortion", "match": ["planning des naissances"], "site": "fqpn.qc.ca", "source": "linked from fqpn.qc.ca (2 Dec 2026)", "checked": "Instagram name \"Fédération du Québec pour le planning des naissances\", 4251 followers (3 Dec 2026)"},
+    {"handle": "conseilquebecoislgbt", "name": "Conseil québécois LGBT", "group": "gender", "match": ["conseil quebecois lgbt"], "site": "conseil-lgbt.ca", "source": "linked from conseil-lgbt.ca (2 Dec 2026)", "checked": "Instagram name \"Conseil québecois LGBT\", 6156 followers (3 Dec 2026)"},
+    {"handle": "gris_montreal", "name": "GRIS-Montréal", "group": "sex-education", "match": ["gris"], "site": "gris.ca", "source": "linked from gris.ca (2 Dec 2026)", "checked": "Instagram name \"GRIS-Montréal\", 6173 followers (3 Dec 2026)"},
+    {"handle": "ffq_officiel", "name": "Fédération des femmes du Québec", "group": "abortion", "match": ["federation des femmes"], "site": "ffq.qc.ca", "source": "linked from ffq.qc.ca (2 Dec 2026)", "checked": "Instagram name \"Fédération des femmes du Québec\", 2816 followers (3 Dec 2026)"},
+    {"handle": null, "name": "AQDMD (Association québécoise pour le droit de mourir dans la dignité)", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "aqdmd.org"},
+    {"handle": null, "name": "Interligne", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "interligne.co"},
+    {"handle": null, "name": "Mouvement laïque québécois", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "mlq.qc.ca"},
+    {"handle": null, "name": "Fédération des maisons d'hébergement pour femmes", "group": "feminist", "match": ["fédération des maisons d'hébergement pour femmes"], "site": "fmhf.ca", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Regroupement des maisons pour femmes victimes de violence conjugale", "group": "feminist", "match": ["regroupement des maisons pour femmes victimes de violence conjugale"], "site": "maisons-femmes.qc.ca", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Relais-femmes", "group": "feminist", "match": ["relais-femmes"], "site": "relais-femmes.qc.ca", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "fiertemontreal", "name": "Fierté Montréal", "group": "LGBT", "match": ["fierté montréal"], "site": "fiertemontreal.com", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Festival Fierté Montréal Pride\""},
+    {"handle": null, "name": "Aide aux trans du Québec", "group": "LGBT", "match": ["aide aux trans du québec"], "site": "atq1980.org", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "coalitiondesfamilleslgbt", "name": "Coalition des familles LGBT+", "group": "LGBT", "match": ["coalition des familles lgbt+"], "site": "famillesLGBT.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Coalition des familles LGBT+\""},
+    {"handle": null, "name": "Chambre de commerce LGBT du Québec", "group": "LGBT", "match": ["chambre de commerce lgbt du québec"], "site": "cclgbtq.org", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "fondationemergence", "name": "Fondation Émergence", "group": "LGBT", "match": ["fondation émergence"], "site": "fondationemergence.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Fondation Émergence\""},
+    {"handle": null, "name": "Centre de santé des femmes de Montréal", "group": "abortion", "match": ["centre de santé des femmes de montréal"], "site": "csfmontreal.qc.ca", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "liguedesdroits", "name": "Ligue des droits et libertés", "group": "human rights", "match": ["ligue des droits et libertés"], "site": "liguedesdroits.ca", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Ligue des droits et libertés\""},
+    {"handle": "quebecsolidaire", "name": "Québec solidaire", "group": "party", "match": ["québec solidaire"], "site": "quebecsolidaire.net", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Québec solidaire\""}
+  ]
+}

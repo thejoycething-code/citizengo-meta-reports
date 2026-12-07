@@ -1,0 +1,23 @@
+{
+  "country": "HR",
+  "teams": ["hr"],
+  "allies": [
+    {"handle": "hodzazivot", "name": "Hod za život", "group": "pro-life", "match": ["hod za zivot"], "site": "hodzazivot.hr", "source": "linked from hodzazivot.hr (2 Dec 2026)", "checked": "Instagram name \"Hod za život Hrvatska\", 10815 followers (3 Dec 2026)"},
+    {"handle": "vigilare_ngo", "name": "Vigilare", "group": "family", "match": ["vigilare"], "site": "vigilare.org", "source": "linked from vigilare.org (2 Dec 2026)", "checked": "Instagram name \"Vigilare\", 328 followers (3 Dec 2026)"},
+    {"handle": "glas_koncila", "name": "Glas Koncila", "group": "media", "match": ["glas koncila"], "site": "glas-koncila.hr", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Glas Koncila\""},
+    {"handle": "laudatotv", "name": "Laudato TV", "group": "media", "match": ["laudato tv"], "site": "laudato.hr", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Laudato TV\""}
+  ],
+  "opponents": [
+    {"handle": "zagrebpride", "name": "Zagreb Pride", "group": "gender", "match": ["zagreb pride"], "site": "zagreb-pride.net", "source": "linked from zagreb-pride.net (2 Dec 2026)", "checked": "Instagram name \"Zagreb Pride\", 9184 followers (3 Dec 2026)"},
+    {"handle": "centar.cesi", "name": "CESI", "group": "abortion", "match": ["cesi"], "site": "cesi.hr", "source": "linked from cesi.hr (2 Dec 2026)", "checked": "Instagram name \"CESI\", 1614 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Kontra", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "kontra.hr"},
+    {"handle": null, "name": "Trans Aid", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "transaid.hr"},
+    {"handle": null, "name": "Amnesty International Hrvatska", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "amnesty.hr"},
+    {"handle": "zenskasoba", "name": "Ženska soba", "group": "feminist", "match": ["ženska soba"], "site": "zenskasoba.hr", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"Ženska soba - novo doba  ♀\""},
+    {"handle": "budi_aktivna_budi_emancipiran", "name": "B.a.B.e.", "group": "feminist", "match": ["b.a.b.e."], "site": "babe.hr", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"B.a.B.e.\""},
+    {"handle": "cmszagreb", "name": "Centar za mirovne studije", "group": "human rights", "match": ["centar za mirovne studije"], "site": "cms.hr", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Centar za mirovne studije\""},
+    {"handle": "udruga_iskorak", "name": "Iskorak", "group": "LGBT", "match": ["iskorak"], "site": "iskorak.hr", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Udruga Iskorak\""},
+    {"handle": null, "name": "Ženska mreža Hrvatske", "group": "feminist", "match": ["ženska mreža hrvatske"], "site": "zenska-mreza.hr", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "mozemohr", "name": "Možemo", "group": "party", "match": ["možemo"], "site": "mozemo.hr", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Možemo!\""}
+  ]
+}

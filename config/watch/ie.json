@@ -1,0 +1,43 @@
+{
+  "country": "IE",
+  "teams": ["ie"],
+  "allies": [
+    {"handle": "ionainstitute", "name": "The Iona Institute", "group": "family", "match": ["iona"], "site": "ionainstitute.ie", "checked": "Instagram name \"Iona Institute\", 438 followers (3 Dec 2026)"},
+    {"handle": "humanlifeireland", "name": "Human Life International Ireland", "group": "pro-life", "match": ["human life"], "checked": "Instagram name \"Human Life Int Ireland\", 646 followers (3 Dec 2026)"},
+    {"handle": "gript", "name": "Gript", "group": "media", "match": ["gript"], "site": "gript.ie", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"GRIPT | BUILT. NOT BORN.\""},
+    {"handle": "knockshrine", "name": "Knock Shrine", "group": "church", "match": ["knock shrine"], "site": "knockshrine.ie", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"Knock Shrine\""},
+    {"handle": "aontuie", "name": "Aontú", "group": "party", "match": ["aontú"], "site": "aontu.ie", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Aontú\""},
+    {"handle": "spiritradioire", "name": "Spirit Radio", "group": "media", "match": ["spirit radio"], "site": "spiritradio.ie", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Spirit Radio\""}
+  ],
+  "opponents": [
+    {"handle": "togetherforsafety", "name": "Together for Safety", "group": "abortion", "match": ["together for safety"], "site": "togetherforsafety.ie", "source": "linked from togetherforsafety.ie (2 Dec 2026)", "checked": "Instagram name \"Together for Safety\", 1107 followers (3 Dec 2026)"},
+    {"handle": "belongtoyouthservices", "name": "BeLonG To", "group": "gender", "match": ["belong to"], "site": "belongto.org", "source": "linked from belongto.org (2 Dec 2026)", "checked": "Instagram name \"Belong To\", 13326 followers (3 Dec 2026)"},
+    {"handle": "tenipics", "name": "TENI", "group": "gender", "match": ["teni"], "site": "teni.ie", "source": "linked from teni.ie (2 Dec 2026)", "checked": "Instagram name \"TENI\", 8193 followers (3 Dec 2026)"},
+    {"handle": "humanistireland", "name": "Humanist Association of Ireland", "group": "secularism", "match": ["humanist"], "site": "humanism.ie", "checked": "Instagram name \"HumanistIreland\", 1262 followers (3 Dec 2026)"},
+    {"handle": "icclrights", "name": "Irish Council for Civil Liberties", "group": "gender", "match": ["civil liberties"], "site": "iccl.ie", "source": "linked from iccl.ie (2 Dec 2026)", "checked": "Instagram name \"Irish Council for Civil Liberties\", 4139 followers (3 Dec 2026)"},
+    {"handle": "amnestyireland", "name": "Amnesty International Ireland", "group": "abortion", "match": ["amnesty"], "site": "amnesty.ie", "source": "linked from amnesty.ie (2 Dec 2026)", "checked": "Instagram name \"Amnesty International Ireland\", 16814 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Abortion Rights Campaign", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "abortionrightscampaign.ie"},
+    {"handle": null, "name": "National Women's Council", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "nwci.ie"},
+    {"handle": null, "name": "Irish Family Planning Association", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "ifpa.ie"},
+    {"handle": null, "name": "LGBT Ireland", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "lgbt.ie"},
+    {"handle": null, "name": "Outhouse", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "outhouse.ie"},
+    {"handle": null, "name": "End of Life Ireland", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "endoflifeireland.ie"},
+    {"handle": null, "name": "Atheist Ireland", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "atheist.ie"},
+    {"handle": null, "name": "START Doctors", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "startdoctors.ie"},
+    {"handle": null, "name": "Doctors for Choice Ireland", "group": "abortion", "match": ["doctors for choice ireland"], "site": "doctorsforchoice.ie", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "womens.aid", "name": "Women's Aid Ireland", "group": "feminist", "match": ["women's aid ireland"], "site": "womensaid.ie", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Women's Aid Ireland\""},
+    {"handle": null, "name": "ROSA Ireland", "group": "feminist", "match": ["rosa ireland"], "site": "rosa.ie", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Union of Students in Ireland", "group": "activist", "match": ["union of students in ireland"], "site": "usi.ie", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "ShoutOut Ireland", "group": "LGBT", "match": ["shoutout ireland"], "site": "shoutout.ie", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "dublinpride", "name": "Dublin Pride", "group": "LGBT", "match": ["dublin pride"], "site": "dublinpride.ie", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"Dublin Pride\""},
+    {"handle": null, "name": "Gay and Lesbian Equality Network", "group": "LGBT", "match": ["gay and lesbian equality network"], "site": "glen.ie", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "HIV Ireland", "group": "LGBT", "match": ["hiv ireland"], "site": "hivireland.ie", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "dublinwellwoman", "name": "Well Woman Centre", "group": "abortion", "match": ["well woman centre"], "site": "wellwomancentre.ie", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Dublin Well Woman Centre\""},
+    {"handle": "educationequalityireland", "name": "Education Equality", "group": "secular", "match": ["education equality"], "site": "educationequality.ie", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Education Equality\""},
+    {"handle": null, "name": "Equate Ireland", "group": "secular", "match": ["equate ireland"], "site": "equate.ie", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "people_before_profit", "name": "People Before Profit", "group": "party", "match": ["people before profit"], "site": "pbp.ie", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"People Before Profit\""},
+    {"handle": null, "name": "Social Democrats", "group": "party", "match": ["social democrats"], "site": "socialdemocrats.ie", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "communityfoundationireland", "name": "Community Foundation Ireland", "group": "charity", "match": ["community foundation ireland"], "site": "communityfoundation.ie", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Community Foundation Ireland\""},
+    {"handle": null, "name": "Free Legal Advice Centres", "group": "legal", "match": ["free legal advice centres"], "site": "flac.ie", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "country": "AT",
+  "teams": ["at"],
+  "allies": [
+    {"handle": "jugendfuerdasleben.at", "name": "Jugend für das Leben Österreich", "group": "pro-life", "match": ["jugend fur das leben"], "site": "jugendfuerdasleben.at", "source": "linked from jugendfuerdasleben.at (2 Dec 2026)", "checked": "Instagram name \"Jugend für das Leben\", 1992 followers (3 Dec 2026)"},
+    {"handle": "kircheinnot.at", "name": "Kirche in Not Österreich", "group": "persecution", "match": ["kirche in not"], "site": "kircheinnot.at", "source": "linked from kircheinnot.at (2 Dec 2026)", "checked": "Instagram name \"KIRCHE IN NOT - Österreich\", 12014 followers (3 Dec 2026)"},
+    {"handle": "aktionleben", "name": "Aktion Leben Österreich", "group": "pro-life", "match": ["aktion leben österreich"], "site": "aktionleben.at", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"aktion leben österreich\""},
+    {"handle": "radiomaria.at", "name": "Radio Maria Österreich", "group": "media", "match": ["radio maria österreich"], "site": "radiomaria.at", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Radio Maria Österreich\""},
+    {"handle": "ief_at", "name": "Institut für Ehe und Familie", "group": "family", "match": ["institut für ehe und familie"], "site": "ief.at", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Institut für Ehe und Familie\""},
+    {"handle": "hospizoesterreich", "name": "Hospiz Österreich", "group": "medical", "match": ["hospiz österreich"], "site": "hospiz.at", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Hospiz Österreich\""},
+    {"handle": "pro.oriente", "name": "Pro Oriente", "group": "church", "match": ["pro oriente"], "site": "pro-oriente.at", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"PRO ORIENTE Foundation\""}
+  ],
+  "opponents": [
+    {"handle": "oegf_familienplanung", "name": "Österreichische Gesellschaft für Familienplanung", "group": "abortion", "match": ["familienplanung"], "site": "oegf.at", "source": "linked from oegf.at (2 Dec 2026)", "checked": "Instagram name \"Österreichische Gesellschaft für Familienplanung\", 1145 followers (3 Dec 2026)"},
+    {"handle": "amnestyaustria", "name": "Amnesty Österreich", "group": "abortion", "match": ["amnesty"], "site": "amnesty.at", "source": "linked from amnesty.at (2 Dec 2026)", "checked": "Instagram name \"Amnesty Österreich\", 17825 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Gynmed Ambulatorium", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "gynmed.at"},
+    {"handle": null, "name": "HOSI Wien", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "hosiwien.at"},
+    {"handle": null, "name": "TransX", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "transx.at"},
+    {"handle": null, "name": "ÖGHL (Gesellschaft für ein humanes Lebensende)", "group": "assisted-dying", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "oeghl.at"},
+    {"handle": null, "name": "Freidenkerbund Österreich", "group": "secularism", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "freidenker.at"},
+    {"handle": "oesterreichischer_frauenring", "name": "Frauenring", "group": "feminist", "match": ["frauenring"], "site": "frauenring.at", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Österreichischer Frauen*ring\""},
+    {"handle": "frauenvolksbegehren", "name": "Frauen*Volksbegehren", "group": "feminist", "match": ["frauen*volksbegehren"], "site": "frauenvolksbegehren.at", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Frauen*Volksbegehren\""},
+    {"handle": null, "name": "pro:woman Ambulatorium", "group": "abortion", "match": ["pro:woman ambulatorium"], "site": "prowoman.at", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "muvs_vienna", "name": "Museum für Verhütung und Schwangerschaftsabbruch", "group": "abortion", "match": ["museum für verhütung und schwangerschaftsabbruch"], "site": "muvs.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"MUVS - Museum für Verhütung und Schwangerschaftsabbruch\""},
+    {"handle": null, "name": "Vienna Pride", "group": "LGBT", "match": ["vienna pride"], "site": "viennapride.at", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Rechtskomitee Lambda", "group": "LGBT", "match": ["rechtskomitee lambda"], "site": "rklambda.at", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Queer Base", "group": "LGBT", "match": ["queer base"], "site": "queerbase.at", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Courage Beratungsstelle", "group": "LGBT", "match": ["courage beratungsstelle"], "site": "courage-beratung.at", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Initiative Religion ist Privatsache", "group": "secular", "match": ["initiative religion ist privatsache"], "site": "religion-ist-privatsache.at", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "humanismus.at", "name": "Humanistischer Verband Österreich", "group": "secular", "match": ["humanistischer verband österreich"], "site": "humanismus.at", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Humanistischer Verband Österreich\""},
+    {"handle": null, "name": "SOS Mitmensch", "group": "human rights", "match": ["sos mitmensch"], "site": "sosmitmensch.at", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"}
+  ]
+}

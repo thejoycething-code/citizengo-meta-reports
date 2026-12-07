@@ -1,0 +1,26 @@
+{
+  "country": "USES",
+  "teams": ["uses"],
+  "allies": [
+    {"handle": "liveactionespanol", "name": "Live Action en Español", "group": "pro-life", "match": ["live action"], "site": "liveaction.org", "checked": "Instagram name \"Live Action Español\", 2918 followers (3 Dec 2026)"},
+    {"handle": "ewtnespanol", "name": "EWTN Español", "group": "faith", "match": ["ewtn"], "site": "ewtnespanol.com", "checked": "Instagram name \"EWTN\", 846643 followers (3 Dec 2026)"},
+    {"handle": "aciprensa", "name": "ACI Prensa", "group": "faith", "match": ["aci prensa", "ewtn news espanol"], "site": "aciprensa.com", "source": "linked from aciprensa.com (2 Dec 2026)"},
+    {"handle": "nhclc", "name": "National Hispanic Christian Leadership Conference", "group": "faith", "match": ["nhclc", "hispanic christian"], "site": "nhclc.org", "source": "linked from nhclc.org (2 Dec 2026)", "checked": "Instagram name \"NHCLC\", 9220 followers (3 Dec 2026)"},
+    {"handle": "wearelibre", "name": "LIBRE Initiative", "group": "think tank", "match": ["libre initiative"], "site": "thelibreinitiative.com", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"The LIBRE Initiative\""},
+    {"handle": "esperanza_us", "name": "Esperanza", "group": "church", "match": ["esperanza"], "site": "esperanza.us", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Esperanza\""}
+  ],
+  "opponents": [
+    {"handle": "latinainstitute", "name": "National Latina Institute for Reproductive Justice", "group": "abortion", "match": ["latina institute"], "site": "latinainstitute.org", "source": "linked from latinainstitute.org (2 Dec 2026)", "checked": "Instagram name \"Latina Institute\", 10956 followers (3 Dec 2026)"},
+    {"handle": null, "name": "Planned Parenthood en Español", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Latino Victory Fund", "group": "party", "match": ["latino victory fund"], "site": "latinovictory.us", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "votolatino", "name": "Voto Latino", "group": "activist", "match": ["voto latino"], "site": "votolatino.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Voto Latino\""},
+    {"handle": "weareunidosus", "name": "UnidosUS", "group": "activist", "match": ["unidosus"], "site": "unidosus.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"UnidosUS\""},
+    {"handle": "lulac", "name": "LULAC", "group": "activist", "match": ["lulac"], "site": "lulac.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"LULAC\""},
+    {"handle": "mifamiliavota", "name": "Mi Familia Vota", "group": "activist", "match": ["mi familia vota"], "site": "mifamiliavota.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"MI FAMILIA VOTA®\""},
+    {"handle": "translatinacoalition", "name": "TransLatin@ Coalition", "group": "LGBT", "match": ["translatin@ coalition"], "site": "translatinacoalition.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"The TransLatin@ Coalition\""},
+    {"handle": null, "name": "Latino Equality Alliance", "group": "LGBT", "match": ["latino equality alliance"], "site": "latinoequalityalliance.org", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "California Latinas for Reproductive Justice", "group": "abortion", "match": ["california latinas for reproductive justice"], "site": "californialatinas.org", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Colorado Organization for Latina Opportunity and Reproductive Rights", "group": "abortion", "match": ["colorado organization for latina opportunity and reproductive rights"], "site": "colorlatina.org", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "fronterafundrgv", "name": "Frontera Fund", "group": "abortion", "match": ["frontera fund"], "site": "fronterafundrgv.org", "source": "linked from site", "checked": "6 Dec 2026: Instagram name \"Frontera Fund\""}
+  ]
+}

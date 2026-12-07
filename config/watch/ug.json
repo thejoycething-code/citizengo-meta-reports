@@ -1,0 +1,19 @@
+{
+  "country": "UG",
+  "teams": ["africa"],
+  "allies": [
+    {"handle": "churchofuganda", "name": "Church of Uganda", "group": "church", "match": ["church of uganda"], "site": "churchofuganda.org", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"Church of Uganda\""}
+  ],
+  "opponents": [
+    {"handle": null, "name": "Reproductive Health Uganda", "group": "abortion", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "reproductivehealthuganda.org"},
+    {"handle": null, "name": "Sexual Minorities Uganda", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "sexualminoritiesuganda.com"},
+    {"handle": null, "name": "Chapter Four Uganda", "group": "gender", "instagram": "not found 3 Dec 2026: Meta Ad Library only, by name", "site": "chapterfouruganda.org"},
+    {"handle": null, "name": "Center for Health Human Rights and Development", "group": "abortion", "match": ["center for health human rights and development"], "site": "cehurd.org", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Human Rights Awareness and Promotion Forum", "group": "legal", "match": ["human rights awareness and promotion forum"], "site": "hrapf.org", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "FIDA Uganda", "group": "legal", "match": ["fida uganda"], "site": "fidauganda.org", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": "acfode", "name": "Action for Development", "group": "feminist", "match": ["action for development"], "site": "acfode.org", "source": "guessed from site address", "checked": "6 Dec 2026: Instagram name \"Action for Development\""},
+    {"handle": null, "name": "Marie Stopes Uganda", "group": "abortion", "match": ["marie stopes uganda"], "site": "mariestopes.or.ug", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Women's Probono Initiative", "group": "legal", "match": ["women's probono initiative"], "site": "wpi.or.ug", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"},
+    {"handle": null, "name": "Uganda Women's Network", "group": "feminist", "match": ["uganda women's network"], "site": "uwonet.or.ug", "instagram": "not found 6 Dec 2026: Meta Ad Library only, by name"}
+  ]
+}

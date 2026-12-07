@@ -91,17 +91,26 @@ run_job() {
       node collector/x.js ;;
     peers)
       enabled PEER_IG_ENABLED || { echo "PEER_IG_ENABLED is not true - nothing to do"; return 0; }
-      node scripts/test-peers-ig.js && node scripts/test-ad-library.js || return 1
-      local rc=0
-      node collector/peers-ig.js --list allies --posts 50 || rc=1
-      node collector/peers-ig.js --list opponents --posts 50 || rc=1
+      node scripts/test-peers-ig.js && node scripts/test-ad-library.js && node scripts/test-watchlists.js || return 1
+      local rc=0 hr=$(date +%H)
+      # Every country (2 Dec 2026), up to 200 a list (6 Dec). Instagram allows
+      # our app about 200 calls an hour, so 06:10 and 13:00 read the UK lists
+      # as before, and every other hour reads the next slice of the lists
+      # abroad, about 70 calls a list (net.citizengo.meta.peers.plist).
+      if [ "$hr" != 06 ] && [ "$hr" != 13 ]; then
+        node collector/peers-ig.js --list allies --posts 50 --abroad --per-run 70 || rc=1
+        node collector/peers-ig.js --list opponents --posts 50 --abroad --per-run 70 || rc=1
+        return $rc
+      fi
+      node collector/peers-ig.js --list allies --posts 50 --countries UK || rc=1
+      node collector/peers-ig.js --list opponents --posts 50 --countries UK || rc=1
       # The 13:00 run (Listening A3, Chris 22 Nov 2026) reads posts only: the
-      # ad library stays once a day.
-      [ "$(date +%H)" -lt 12 ] && { node collector/ad-library.js --days 90 || rc=1; }
+      # ad library stays once a day (the UK daily, each other country weekly).
+      [ "$hr" -lt 12 ] && { node collector/ad-library.js --days 90 || rc=1; }
       # Bluesky public posts of the same organisations (D5); never fails the job.
       node collector/bluesky.js || echo "bluesky failed (ignored)"
       # Midday: Rising now, Today and the bell re-read the fresh numbers.
-      [ "$(date +%H)" -ge 12 ] && { node scripts/engine-warm-cache.js --listening || echo "listening warm-up failed (ignored)"; }
+      [ "$hr" -ge 12 ] && { node scripts/engine-warm-cache.js --listening || echo "listening warm-up failed (ignored)"; }
       return $rc ;;
     ig-connected)
       node collector/ig-connected.js --days 30 ;;

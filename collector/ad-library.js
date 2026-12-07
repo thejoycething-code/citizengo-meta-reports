@@ -18,21 +18,37 @@
 // Env: META_TOKENS (or META_TOKEN), SUPABASE_URL, SUPABASE_SERVICE_KEY, OPPONENTS_IG_ENABLED
 
 const fs = require('fs');
-const path = require('path');
 const { loadEnv, makeClient } = require('../lib/graph');
 const { makePg } = require('./peers-ig');
 
 const VERSION = process.env.GRAPH_VERSION || 'v23.0';
-const LIST = path.join(__dirname, '..', 'config', 'opponents-ig.json');
 // ad_snapshot_url is deliberately not requested: it carries our access token.
 const FIELDS = 'id,page_id,page_name,ad_creation_time,ad_delivery_start_time,ad_delivery_stop_time,'
   + 'ad_creative_bodies,ad_creative_link_titles,spend,impressions,currency,publisher_platforms';
 const MAX_PAGES = 20;   // 100 ads a page; a runaway guard, not a quota
 
-function loadPages(file = LIST) {
-  return JSON.parse(fs.readFileSync(file, 'utf8'))
-    .filter((r) => r.fb_page_id || r.fb_page_name)
-    .map((r) => ({ id: r.fb_page_id ? String(r.fb_page_id) : null, name: r.fb_page_name || r.name, label: r.name, topic: r.group || null }));
+// Every country since 2 Dec 2026 (Chris): the UK list plus config/watch/*.json
+// opponents. Entries from the country files are searched by their own name in
+// their own country's issue ads (lib/watchlists.js adCountry); INT (global
+// organisations) has no single country and is left out.
+function loadPages(file = null) {
+  const W = require('../lib/watchlists');
+  const rows = file ? JSON.parse(fs.readFileSync(file, 'utf8')) : W.rows('opponents');
+  return rows
+    .filter((r) => r.fb_page_id || r.fb_page_name || (r.country && r.country !== 'UK' && r.name))
+    .map((r) => ({ id: r.fb_page_id ? String(r.fb_page_id) : null, name: r.fb_page_name || String(r.name).replace(/\s*\(.*\)\s*$/, ''), label: r.name, topic: r.group || null,
+      country: W.adCountry(r.country || 'UK') }))
+    .filter((p) => p.country);
+}
+
+// The UK is read every day; each other country one day in seven (its turn
+// comes round by its place in the list), so ~1,000 opponents abroad stay
+// inside the Ad Library's rate limit. The 90-day window means nothing is missed.
+function todaysPages(pages, now = new Date()) {
+  const others = [...new Set(pages.map((p) => p.country).filter((c) => c !== 'GB'))].sort();
+  const day = Math.floor(now.getTime() / 864e5) % 7;
+  const today = new Set(others.filter((c, i) => i % 7 === day));
+  return pages.filter((p) => p.country === 'GB' || today.has(p.country));
 }
 
 const num = (v) => (v === undefined || v === null || v === '' ? null : Number(v));
@@ -83,7 +99,6 @@ async function readAll(get, params) {
 
 async function run({ get, upsert, purge = null, pages, opts, now = new Date(), log = console.log }) {
   const base = {
-    ad_reached_countries: JSON.stringify(['GB']),
     ad_type: 'POLITICAL_AND_ISSUE_ADS',
     ad_active_status: 'ALL',
     ad_delivery_date_min: new Date(now.getTime() - opts.days * 86_400_000).toISOString().slice(0, 10),
@@ -93,11 +108,21 @@ async function run({ get, upsert, purge = null, pages, opts, now = new Date(), l
   const counts = { pages: 0, ads: 0, notFound: 0 };
 
   for (const page of pages) {
-    const ads = page.id
-      ? await readAll(get, { ...base, search_page_ids: JSON.stringify([page.id]) })
-      : (await readAll(get, { ...base, search_terms: page.name, search_type: 'KEYWORD_EXACT_PHRASE' }))
-        .filter((a) => norm(a.page_name) === norm(page.name));
-    if (!ads.length) { counts.notFound++; log(`  ${page.label}: no UK issue ads in ${opts.days} days`); continue; }
+    const where = { ...base, ad_reached_countries: JSON.stringify([page.country || 'GB']) };
+    let ads;
+    try {
+      ads = page.id
+        ? await readAll(get, { ...where, search_page_ids: JSON.stringify([page.id]) })
+        : (await readAll(get, { ...where, search_terms: page.name, search_type: 'KEYWORD_EXACT_PHRASE' }))
+          .filter((a) => norm(a.page_name) === norm(page.name));
+    } catch (e) {
+      // A UK refusal is a token problem (main tries the next token); abroad,
+      // one country Meta won't answer for must not stop the rest.
+      if ((page.country || 'GB') === 'GB') throw e;
+      log(`  ${page.label} (${page.country}): skipped, ${e.message.slice(0, 120)}`);
+      continue;
+    }
+    if (!ads.length) { counts.notFound++; log(`  ${page.label}: no ${page.country || 'GB'} issue ads in ${opts.days} days`); continue; }
     counts.pages++;
     const ids = [...new Set(ads.map((a) => String(a.page_id)))];
     const live = ads.filter((a) => !a.ad_delivery_stop_time).length;
@@ -126,7 +151,7 @@ async function main() {
   if (!enabled) console.log('opponent ads: dry run only, nothing stored (OPPONENTS_IG_ENABLED is not set)');
   const tokens = String(process.env.META_TOKENS || process.env.META_TOKEN || '').split(/[\n,]/).map((t) => t.trim()).filter(Boolean);
   if (!tokens.length) throw new Error('META_TOKENS is not set');
-  const pages = loadPages();
+  const pages = todaysPages(loadPages());
   // The Ad Library needs a token whose user has confirmed their identity with
   // Meta; try each until one is accepted.
   let lastError = null;
@@ -149,4 +174,4 @@ if (require.main === module) {
   main().catch((e) => { console.error(`opponent ads failed: ${e.message}`); process.exit(1); });
 }
 
-module.exports = { loadPages, toRow, run };
+module.exports = { loadPages, todaysPages, toRow, run };
