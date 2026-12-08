@@ -15,6 +15,11 @@
 //                          total from the latest snapshot - what the extension
 //                          needs to visit only posts with new reactions, and no
 //                          more. Views, reach and spend stay behind top_posts.
+//   inviter_report_done    WRITE. The extension says which Page or posts it has just
+//                          handled, at what Meta reaction total (inviter_done table).
+//   inviter_done           read. What any copy has handled on one Page, so a run skips
+//                          posts and Pages a colleague has already worked through.
+//                          Reaction totals and who handled them, nothing about people.
 //   update_inviter_config  WRITE. The only write on the MCP request path, so it
 //                          is narrow on purpose: one table, append-only (a new
 //                          row per change, nothing updated or deleted), only for
@@ -344,6 +349,58 @@ async function reportUsage(store, args) {
   return { text: JSON.stringify({ ok: true, saved, skipped: days.length - rows.length }), raw: true, structured: { ok: true, saved } };
 }
 
+// What the extension has handled, shared by every copy: a Page's reaction total when a run
+// finished it, and each post's total when a run last opened it (both from inviter_posts, so
+// every copy compares like with like). Bounded like the usage reports.
+const DONE_MAX_POSTS = 500;
+async function reportDone(store, args) {
+  const email = String(args.user_email || '').trim().toLowerCase();
+  const device = String(args.device_id || '').trim();
+  const version = String(args.extension_version || '').slice(0, 40);
+  const pageId = String(args.page_id || '');
+  if (email.length > 200 || !/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(email) && email !== 'unknown') return { text: 'user_email must be an email address (or "unknown").', raw: true, isError: true };
+  if (!/^[A-Za-z0-9-]{8,64}$/.test(device)) return { text: 'device_id must be 8–64 letters, digits or dashes.', raw: true, isError: true };
+  if (!/^\d{5,25}$/.test(pageId)) return { text: 'page_id must be a numeric Page ID (see inviter_pages).', raw: true, isError: true };
+  const posts = Array.isArray(args.posts) ? args.posts : [];
+  if (posts.length > DONE_MAX_POSTS) return { text: `At most ${DONE_MAX_POSTS} posts per report.`, raw: true, isError: true };
+  const okCount = (n) => Number.isInteger(n) && n >= 0 && n <= 100000000;
+  const now = new Date().toISOString();
+  const row = (item, reactions) => ({ page_id: pageId, item, reactions, user_email: email, device_id: device, extension_version: version || null, done_at: now });
+  const rows = [];
+  if (args.page_reactions !== undefined) {
+    if (!okCount(args.page_reactions)) return { text: 'page_reactions must be a whole number of at least 0.', raw: true, isError: true };
+    rows.push(row('page', args.page_reactions));
+  }
+  for (const p of posts) {
+    const id = String((p && p.post_id) || '');
+    const n = Number(p && p.reactions);
+    if (!/^\d{5,30}$/.test(id) || !okCount(n)) continue;
+    rows.push(row(id, n));
+  }
+  // Two reports for one item in one call: the last wins, as it would across calls.
+  const unique = [...new Map(rows.map((r) => [r.item, r])).values()];
+  const saved = await store.upsertInviterDone(unique);
+  const skipped = posts.length - rows.filter((r) => r.item !== 'page').length;
+  return { text: JSON.stringify({ ok: true, saved, skipped }), raw: true, structured: { ok: true, saved, skipped } };
+}
+
+// One Page's shared record, as the extension reads it: the Page's total when last finished
+// and each post's total when last handled, with who did it (the part of their email before
+// the @, enough to say "nothing new since cjoyce's run") and when.
+async function readDone(store, args) {
+  const pageId = String(args.page_id || '');
+  if (!/^\d{5,25}$/.test(pageId)) return { text: 'page_id must be a numeric Page ID (see inviter_pages).', raw: true, isError: true };
+  const rows = await store.inviterDone(pageId);
+  const by = (r) => String(r.user_email || '').split('@')[0] || 'unknown';
+  const pageRow = rows.find((r) => r.item === 'page');
+  const out = {
+    page_id: pageId,
+    page: pageRow ? { reactions: pageRow.reactions, by: by(pageRow), at: pageRow.done_at } : null,
+    posts: Object.fromEntries(rows.filter((r) => r.item !== 'page').map((r) => [r.item, r.reactions])),
+  };
+  return { text: JSON.stringify(out), raw: true, structured: out };
+}
+
 // Who uses the Page Inviter and how many invites went to each Page, for the maintainer.
 async function readUsage(store, args) {
   const days = Math.min(365, Math.max(1, Math.floor(Number(args.days)) || 30));
@@ -401,6 +458,35 @@ const INVITER_TOOLS = [
       additionalProperties: false,
     },
     handler: (store, args) => reportUsage(store, args),
+  },
+  {
+    name: 'inviter_report_done',
+    description: 'Used by the CitizenGO Page Inviter extension itself to record a Page it has finished or posts it has handled, with their Meta reaction totals, so other copies skip them. Not for people.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        user_email: { type: 'string', description: 'The Chrome sign-in email, or "unknown".' },
+        device_id: { type: 'string', description: 'Random ID of this copy of the extension.' },
+        extension_version: { type: 'string' },
+        page_id: { type: 'string', description: 'The Page (see inviter_pages).' },
+        page_reactions: { type: 'number', description: 'The Page\'s reaction total (from inviter_posts) when a run finished it.' },
+        posts: { type: 'array', description: 'Posts just handled: { post_id (the part after the Page ID), reactions (from inviter_posts) }.', items: { type: 'object' } },
+      },
+      required: ['user_email', 'device_id', 'page_id'],
+      additionalProperties: false,
+    },
+    handler: (store, args) => reportDone(store, args),
+  },
+  {
+    name: 'inviter_done',
+    description: 'For the CitizenGO Page Inviter extension: what any copy has already handled on one Page, as JSON: the Page\'s reaction total when last finished, and each post\'s total when last handled. Lets a run skip work a colleague has done.',
+    inputSchema: {
+      type: 'object',
+      properties: { page_id: { type: 'string', description: 'The Page (see inviter_pages).' } },
+      required: ['page_id'],
+      additionalProperties: false,
+    },
+    handler: (store, args) => readDone(store, args),
   },
   {
     name: 'page_inviter_usage',
