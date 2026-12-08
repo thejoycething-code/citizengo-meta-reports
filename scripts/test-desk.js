@@ -121,6 +121,17 @@ const reqWith = (cookie, headers = {}) => ({ headers: { cookie, ...headers } });
     const allow = new Set([...a.match(/DESK_TOOLS = new Set\(\[([\s\S]*?)\]\)/)[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]));
     eq('desk: every tool the page calls is allowed for the web desk', [...used].filter((t) => !allow.has(t)).join(','), '');
   }
+  {
+    // A syntax error anywhere in the page's inline script blanks the whole desk (8 Dec: a stray ",," in Listening).
+    const vm = require('vm');
+    const page = require('fs').readFileSync(require('path').join(__dirname, '..', 'desk', 'index.html'), 'utf8');
+    const errs = [];
+    for (const m of page.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/json|importmap|module/.test(m[1])) continue;
+      try { new vm.Script(m[2]); } catch (e) { errs.push(e.message); }
+    }
+    eq('desk: the page script parses', errs.join('; '), '');
+  }
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
