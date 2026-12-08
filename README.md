@@ -326,6 +326,18 @@ in `INVITER_CONFIG_ADMINS` (unset means nobody; currently Christopher Joyce only
 `key` in its manifest and allowlisted in `lib/origin.js`. `npm run
 test:inviter` covers both tools and the origin.
 
+**Page Inviter shared record.** Each copy of the extension used to remember
+only its own runs, so a second campaigner on the same Page opened every post to
+find everyone already "Invited". From extension 1.7 every copy reports what it
+has handled with `inviter_report_done` (a finished Page's reaction total, and
+each post's total when it was opened, both from `inviter_posts`) into the
+`inviter_done` table (`sql/inviter-done.sql`, one row per Page and item, latest
+report wins), and reads it back with `inviter_done` before choosing what to
+open. A Page or post whose total hasn't risen since anyone handled it is
+skipped. Nothing about the people invited is stored; `inviter_done` returns
+only totals and the part of the campaigner's email before the @. Both tools
+are open to the extension's own token. `npm run test:inviter` covers them.
+
 **Google sign-in — built, tested, not enabled.** (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`; optional
 `ALLOWED_GOOGLE_DOMAINS`, default `citizengo.net`; `MCP_REVOKED_EMAILS` for
 instant revocation). When configured, the consent page offers *Continue with
