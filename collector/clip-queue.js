@@ -211,4 +211,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message || e); process.exit(1); });
-module.exports = { list, mark, attach, attachedDoc, suggest, suggestionDoc, deliver, deliveredPost, FOOTAGE };
+module.exports = { list, mark, attach, attachedDoc, suggest, suggestionDoc, deliver, deliveredPost, uploadVideo, FOOTAGE };

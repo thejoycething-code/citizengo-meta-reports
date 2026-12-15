@@ -469,6 +469,18 @@ header.top .filters{padding-block:0;margin-left:auto}
 .calnote{font-size:12.5px;color:var(--muted);padding:4px 0}
 .lg .r{border:1.5px dashed var(--ok)}
 /* evergreen bank (A): due list with tabs, suggest only */
+.lvdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c0392b;margin-right:6px;vertical-align:1px}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:14px}
+.lvc{border:1px solid var(--line,#ddd);border-radius:12px;padding:14px 16px;background:var(--card,#fff);display:flex;flex-direction:column;gap:8px}
+.lvc.new{box-shadow:0 0 0 2px #c0392b55}
+.lvh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.lvh b{font-size:16px}.lvt{font-variant-numeric:tabular-nums;color:#c0392b;font-weight:700}
+.lvq{border-left:3px solid #c0392b;padding:2px 0 2px 10px;font-style:italic}
+.lvchk{font-size:12px;background:#fbf0d9;color:#7a5200;border-radius:6px;padding:2px 8px;align-self:flex-start}
+.lvx{white-space:pre-wrap;background:var(--soft,#f5f5f3);border-radius:8px;padding:8px 10px;font-size:14px}
+.lvrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lvclips{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lvclip{border:1px solid var(--line,#ddd);border-radius:9px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.lvclip video{width:100%;border-radius:6px;background:#000;max-height:220px}
+.lvtr{font-size:12.5px;color:var(--mute,#666)}
 .egv{margin-top:14px;display:flex;flex-direction:column;gap:12px;max-width:none;min-width:0}.egv>*{min-width:0}
 .egv h2{font-family:var(--display);font-weight:700;font-size:30px;margin:0;line-height:1}
 .egv .lede{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:70ch}
@@ -1994,7 +2006,7 @@ body.noai [data-an-ask],body.noai .cti[data-ct="ask"]{display:none!important}
 <div class="wrap">
   <header class="top">
     <div class="brandline"><button class="btn small menuBtn" data-side="open" aria-label="Menu">☰</button><h1 id="viewTitle">Posts</h1><nav class="sectabs" id="secTabs" aria-label="Pages in this section"></nav><span class="eyebrow" id="teamLine">CitizenGO · Content Engine</span></div>
-    <div class="tabs" role="group" aria-label="View" id="viewTabs" hidden><button class="tab" data-view="posts" aria-pressed="true">Posts</button><button class="tab" data-view="evergreen" aria-pressed="false" title="Evergreen bank: past winners due a fresh version"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7"/></svg>Evergreen</button><button class="tab" data-view="calendar" aria-pressed="false">Calendar</button><button class="tab" data-view="plan" aria-pressed="false">Plan</button><button class="tab" data-view="inbox" aria-pressed="false">Inbox<span id="ibCount"></span></button><button class="tab" data-view="listening" aria-pressed="false">Listening</button><button class="tab" data-view="analytics" aria-pressed="false">Analytics</button></div>
+    <div class="tabs" role="group" aria-label="View" id="viewTabs" hidden><button class="tab" data-view="posts" aria-pressed="true">Posts</button><button class="tab" data-view="live" aria-pressed="false" id="liveTab" hidden title="UK only: James Bot's live debate clips and posts, minutes after the speech"><span class="lvdot" aria-hidden="true"></span>Live<span id="liveCount"></span></button><button class="tab" data-view="evergreen" aria-pressed="false" title="Evergreen bank: past winners due a fresh version"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15M5 19l7-7"/></svg>Evergreen</button><button class="tab" data-view="calendar" aria-pressed="false">Calendar</button><button class="tab" data-view="plan" aria-pressed="false">Plan</button><button class="tab" data-view="inbox" aria-pressed="false">Inbox<span id="ibCount"></span></button><button class="tab" data-view="listening" aria-pressed="false">Listening</button><button class="tab" data-view="analytics" aria-pressed="false">Analytics</button></div>
     <div class="tabs" role="group" aria-label="Filter by status" id="statusTabs"></div>
     <div class="filters">
       <label class="fq" for="fQ"><span class="vh">Search drafts</span><input type="search" id="fQ" placeholder="Search drafts" autocomplete="off"></label>
@@ -2021,6 +2033,7 @@ body.noai [data-an-ask],body.noai .cti[data-ct="ask"]{display:none!important}
   <section id="anView" class="egv" hidden aria-label="Analytics"></section>
   <section id="toolsView" class="egv" hidden aria-label="Tools"></section>
   <section id="lsView" class="egv" hidden aria-label="Listening"></section>
+  <section id="lvView" class="egv" hidden aria-label="Live"></section>
   <section id="stView" class="egv" hidden aria-label="Settings"><div class="sthead"><div><h2>Settings</h2><p class="lede">Everything you can set, in one place. Search, or jump to a section.</p></div><input type="search" id="stQ" placeholder="Search settings, e.g. voice, initials, auto-hide" aria-label="Search settings" autocomplete="off"></div>
   <div class="stwrap"><nav class="stnav" id="stNav" aria-label="Settings sections"></nav><div class="stmain" id="stMain">
   <div class="stsec" id="st-me" data-st="me" data-kw="me theme light dark time zone notifications my settings"><h3>Me</h3><div id="stMine"></div></div>
@@ -3386,7 +3399,7 @@ document.addEventListener("click",async ev=>{const rs=ev.target.closest("[data-r
   catch(e){failToast(e,"Couldn't save that");b.disabled=false}},true);
 /* 14A + header search (12 Nov): Evergreen and Bin are one full-width list; the drafts search and Filters show only where they work. */
 function pageMode(){const full=S.view==="posts"&&["rejected","evergreen"].includes(S.status);document.body.classList.toggle("fullq",full);document.body.classList.toggle("nosearch",S.view==="posts"&&S.status==="evergreen")}
-function renderAll(){pageMode();renderTabs();renderFilters();renderQueue();renderDetail()}
+function renderAll(){liveTabSync();pageMode();renderTabs();renderFilters();renderQueue();renderDetail()}
 function resetDraftUi(){S.step=0;S.trim=null;S.inline=null;S.inlineVal=null;S.apMenu=false;S.factTicks=new Set();S.cmpPrev=false;closeZoom&&closeZoom();S.gPreview=null;S.capPreview=null;S.padj=false;S.slide=0;S.editing=null;S.mode=null;S.picked=new Set();S.factsOk=false;S.pick=null;S.oldWb=false}
 
 /* ---------- card art: CitizenGO brand guidelines Q3 2026 ---------- */
@@ -7439,9 +7452,52 @@ document.addEventListener("submit",async ev=>{if(ev.target.id!=="egAdd")return;e
   try{const r=await eng("engine_evergreen_update",input);if(r&&r.ok){EG.adding=false;toast("Added to the bank");EG.busy=false;await loadEvergreen();return}toast((r&&r.error)||"Couldn't add it")}
   catch(e){failToast(e,"Couldn't add it")}
   EG.busy=false;renderEvergreen()});
+/* ---------- UK Live (Chris, 15 Dec 2026: "a under 60s variant and a full speech variant with the user of the tool
+   deciding which of the two to share ... a separate page in the Engine. Maybe a UK only live tab"). James Bot's live desk
+   on the Mini (collector/live-desk.js) puts each moment in Review as a "Parliament live" draft with a short clip (60 s at
+   most) and, once the member sits down, the full speech. Here the desk copies the X or Facebook text and downloads the
+   clip it wants. Nothing is published from here. ---------- */
+const LV={seen:null,timer:null,urls:{}};
+const isLive=d=>d&&d.type==="Parliament live"&&d.live&&/^uk-live-/.test(String(d.id||""));
+function liveItems(){const cut=new Date(Date.now()-3*864e5).toISOString().slice(0,10);return S.drafts.filter(d=>isLive(d)&&d.status!=="rejected"&&String(d.live.dated||d.timing&&d.timing.date||"9999")>=cut).sort((a,b)=>String((b.live.dated||"")+(b.live.at||"")).localeCompare(String((a.live.dated||"")+(a.live.at||""))))}
+function liveTabSync(){const t=$("#liveTab");if(!t)return;t.hidden=S.team!=="uk";const n=S.team==="uk"?liveItems().filter(d=>d.status==="pending").length:0;const c=$("#liveCount");if(c)c.textContent=n?` · ${n}`:""}
+function lvSecs(n){n=Number(n)||0;return n?`${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}`:""}
+function lvClip(d,kind){const c=(d.live||{})[kind]||{};const label=kind==="short"?"Short (60 s max)":"Full speech";
+  if(kind==="full"&&c.status!=="ready")return `<div class="lvclip"><b>${label}</b><span class="src">Still recording: it arrives when the member sits down.</span></div>`;
+  if(!c.path&&!c.url)return `<div class="lvclip"><b>${label}</b><span class="src">No clip.</span></div>`;
+  const k=d.id+"|"+kind;const u=LV.urls[k];
+  const player=c.path&&u&&u.url?`<video controls preload="metadata" src="${esc(u.url)}"></video>`:c.path?`<button class="btn small" data-lv-play="${esc(d.id)}" data-kind="${kind}">Play here</button>`:"";
+  const dl=c.url?`<a class="btn small primary" href="${esc(c.url)}" target="_blank" rel="noopener">Download (Drive) ↗</a>`:`<button class="btn small primary" data-lv-dl="${esc(d.id)}" data-kind="${kind}">Download</button>`;
+  return `<div class="lvclip"><b>${label}${c.secs?` · ${lvSecs(c.secs)}`:""}</b>${player}<div class="lvrow">${dl}</div></div>`}
+function liveCard(d){const L=d.live||{};const x=(d.platforms&&d.platforms.x||[])[0]||"";const fb=(d.platforms&&d.platforms.facebook)||"";const fresh=LV.seen&&!LV.seen.has(d.id);
+  return `<article class="lvc${fresh?" new":""}" data-lv="${esc(d.id)}">
+  <div class="lvh"><span class="lvt">LIVE ${esc(L.at||"")}</span><b>${esc(L.speaker||"Speaker to check")}</b><span class="src">${esc(L.role||"")}${L.debate?` · ${esc(L.debate)}`:""}${L.place?` · ${esc(L.place)}`:""}</span>${d.status!=="pending"?`<span class="qf">${esc(d.status)}</span>`:""}</div>
+  ${L.quote?`<div class="lvq">“${esc(L.quote)}”</div>`:""}
+  <span class="lvchk">${esc(L.check||"Auto-transcript: check the quote against the clip")}</span>
+  <div class="lvclips">${lvClip(d,"short")}${lvClip(d,"full")}</div>
+  <div><div class="lvrow"><b>X</b><span class="src" title="Links count as 23">${x.replace(/https?:\/\/\S+/g,"x".repeat(23)).length}/280</span><button class="btn small" data-lv-copy="${esc(d.id)}" data-p="x">Copy</button></div><div class="lvx">${esc(x)}</div></div>
+  ${fb?`<details><summary><b>Facebook</b> <button class="btn small" data-lv-copy="${esc(d.id)}" data-p="facebook">Copy</button></summary><div class="lvx">${esc(fb)}</div></details>`:""}
+  ${L.tags&&L.tags.length?`<span class="src">Tags: ${esc(L.tags.join(" "))}</span>`:""}
+  <details><summary class="src">What was said (auto-transcript)</summary><div class="lvtr">${esc(L.transcript||"")}</div></details>
+  <div class="lvrow">${L.page?`<a class="btn small" href="${esc(L.page)}" target="_blank" rel="noopener">Parliament TV ↗</a>`:""}<button class="btn small" data-lv-open="${esc(d.id)}">Open in Review</button></div>
+</article>`}
+function renderLive(load){const el=$("#lvView");if(!el||el.hidden)return;if(S.team!=="uk"){el.innerHTML=`<div><h2>Live</h2><p class="src">Live is for the UK team.</p></div>`;return}
+  if(load)refreshPosts();clearInterval(LV.timer);LV.timer=setInterval(()=>{if(S.view==="live"&&document.visibilityState==="visible")refreshPosts().then(()=>renderLive())},30000);
+  const items=liveItems();
+  el.innerHTML=`<div><h2>Live</h2><p class="src lede">James Bot's clips and posts from today's debates, a few minutes after the words are spoken. Pick the short clip or the full speech, copy the text, check the quote against the clip, and post it by hand. Refreshes every 30 seconds.</p></div>
+  ${items.length?`<div class="lvgrid">${items.map(liveCard).join("")}</div>`:`<p class="src">Nothing live yet. When a debate on our issues is on, moments appear here as the members speak.</p>`}`;
+  if(LV.seen===null||load)LV.seen=new Set(items.map(d=>d.id));else setTimeout(()=>{items.forEach(d=>LV.seen.add(d.id))},20000)}
+async function lvUrl(id,kind){const d=S.drafts.find(x=>x.id===id);const c=d&&d.live&&d.live[kind];if(!c||!c.path)return null;const k=id+"|"+kind;const h=LV.urls[k];if(h&&h.url&&Date.now()-h.at<50*60e3)return h.url;
+  const r=await eng("engine_preview",{id,path:c.path});if(r&&r.url){LV.urls[k]={url:r.url,at:Date.now()};return r.url}throw new Error((r&&r.error)||"Couldn't get the clip")}
+document.addEventListener("click",async ev=>{
+  const pl=ev.target.closest("[data-lv-play]");if(pl){pl.disabled=true;try{await lvUrl(pl.dataset.lvPlay,pl.dataset.kind);renderLive()}catch(e){failToast(e,"Couldn't load the clip");pl.disabled=false}return}
+  const dl=ev.target.closest("[data-lv-dl]");if(dl){try{const u=await lvUrl(dl.dataset.lvDl,dl.dataset.kind);if(u)window.open(u,"_blank","noopener")}catch(e){failToast(e,"Couldn't get the clip")}return}
+  const cp=ev.target.closest("[data-lv-copy]");if(cp){ev.preventDefault();const d=S.drafts.find(x=>x.id===cp.dataset.lvCopy);const t=cp.dataset.p==="x"?((d.platforms&&d.platforms.x)||[])[0]||"":(d.platforms&&d.platforms.facebook)||"";try{await navigator.clipboard.writeText(t);toast(cp.dataset.p==="x"?"X text copied":"Facebook text copied")}catch(e){failToast(e,"Couldn't copy. Select the text instead")}return}
+  const op=ev.target.closest("[data-lv-open]");if(op){const d=S.drafts.find(x=>x.id===op.dataset.lvOpen);if(d){S.status=d.status||"pending";S.openId=d.id;resetDraftUi();setView("posts")}return}
+});
 function setView(v){if(v==="plan"){v="calendar";CAL.view="month"}if(v==="evergreen"){S.status="evergreen";S.openId=null;resetDraftUi();if(!EG.loaded)loadEvergreen();v="posts"}S.view=v;document.querySelectorAll("#viewTabs [data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
-  const off=v!=="posts";$("main.desk").hidden=off;$("#calView").hidden=v!=="calendar";$("#planView").hidden=v!=="plan";$("#egView").hidden=v!=="evergreen";$("#ibView").hidden=v!=="inbox";$("#anView").hidden=v!=="analytics";$("#lsView").hidden=v!=="listening";$("#stView").hidden=v!=="settings";$("#toolsView").hidden=v!=="tools";$("#statusTabs").hidden=off;["fIssue","fType","fBy","fLabel","fQ"].forEach(id=>{const l=document.querySelector(`.filters label[for=${id}]`);if(l)l.hidden=off});document.querySelectorAll(".filters > .fwrap,[data-fchips=rb]").forEach(e=>e.hidden=off);if(off)fpToggle("rb",false);
-  if(v==="calendar"){renderCal();loadCal()}else if(v==="plan")loadPlan();else if(v==="evergreen")loadEvergreen();else if(v==="inbox")loadInbox();else if(v==="analytics")loadAnalytics();else if(v==="listening")loadListening();else if(v==="settings")renderSettings();else if(v==="tools")loadTools();else renderAll();renderSide()}
+  const off=v!=="posts";$("main.desk").hidden=off;$("#calView").hidden=v!=="calendar";$("#planView").hidden=v!=="plan";$("#egView").hidden=v!=="evergreen";$("#ibView").hidden=v!=="inbox";$("#anView").hidden=v!=="analytics";$("#lsView").hidden=v!=="listening";$("#stView").hidden=v!=="settings";$("#toolsView").hidden=v!=="tools";$("#lvView").hidden=v!=="live";$("#statusTabs").hidden=off;["fIssue","fType","fBy","fLabel","fQ"].forEach(id=>{const l=document.querySelector(`.filters label[for=${id}]`);if(l)l.hidden=off});document.querySelectorAll(".filters > .fwrap,[data-fchips=rb]").forEach(e=>e.hidden=off);if(off)fpToggle("rb",false);
+  if(v==="calendar"){renderCal();loadCal()}else if(v==="plan")loadPlan();else if(v==="evergreen")loadEvergreen();else if(v==="inbox")loadInbox();else if(v==="analytics")loadAnalytics();else if(v==="listening")loadListening();else if(v==="settings")renderSettings();else if(v==="tools")loadTools();else if(v==="live")renderLive(true);else renderAll();renderSide()}
 document.addEventListener("click",ev=>{
   const v=ev.target.closest("[data-view]");if(v){setView(v.dataset.view);return}
   const o=ev.target.closest("[data-cal-open]");if(o){const d=S.drafts.find(x=>x.id===o.dataset.calOpen);if(d){S.status=d.status||"pending";S.openId=d.id;resetDraftUi();setView("posts")}return}
@@ -7452,7 +7508,7 @@ document.addEventListener("click",ev=>{
 });
 document.addEventListener("change",ev=>{if(ev.target.matches?.("[data-cal-country]")){CAL.country=ev.target.value;renderCal()}if(ev.target.matches?.("[data-cal-ig]")){CAL.igKey=ev.target.value;renderCal()}});
 document.addEventListener("click",ev=>{const c=ev.target.closest("[data-cal-copy]");if(c){ev.stopPropagation();copyAsIdea(c);return}if(ev.target.closest("[data-cal-country-back]")){CAL.country="";renderCal()}});
-document.addEventListener("change",ev=>{if(ev.target.id!=="fTeam")return;CAL.data=null;CAL.ahead=null;CAL.country="";ACC.data=null;S.team=ev.target.value;teamPref(S.team);ctRecent(S.team);S.openId=null;S.drafts=[];resetDraftUi();renderTeams();PLAN.reqs=[];EG.posts=[];EG.loaded=false;IB.items=[];IB.open=null;IB.thread=[];AN.data=null;AN.rdata=null;AN.ask=null;LS.data=null;TL.links=null;TL.health=null;TL.made=null;if(S.view==="listening")loadListening();else if(S.view==="analytics")loadAnalytics();else if(S.view==="inbox")loadInbox();else if(S.view==="calendar")loadCal();else if(S.view==="plan")loadPlan();else if(S.view==="evergreen")loadEvergreen();else renderAll();refreshPosts()});
+document.addEventListener("change",ev=>{if(ev.target.id!=="fTeam")return;CAL.data=null;CAL.ahead=null;CAL.country="";ACC.data=null;S.team=ev.target.value;teamPref(S.team);ctRecent(S.team);S.openId=null;S.drafts=[];resetDraftUi();renderTeams();PLAN.reqs=[];EG.posts=[];EG.loaded=false;IB.items=[];IB.open=null;IB.thread=[];AN.data=null;AN.rdata=null;AN.ask=null;LS.data=null;TL.links=null;TL.health=null;TL.made=null;if(S.view==="listening")loadListening();else if(S.view==="analytics")loadAnalytics();else if(S.view==="inbox")loadInbox();else if(S.view==="calendar")loadCal();else if(S.view==="plan")loadPlan();else if(S.view==="evergreen")loadEvergreen();else if(S.view==="live"&&S.team!=="uk")setView("posts");else renderAll();refreshPosts()});
 /* ---------- New post (3 Nov): your own idea, in the same composer ----------
    Create › Compose (sidebar), the Compose tile on the queue, or N starts a blank post in Review for the open team
    (engine_create) and opens it in the style C composer, so it gets everything an engine draft gets:
