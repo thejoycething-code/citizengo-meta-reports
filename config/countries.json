@@ -4,6 +4,10 @@
     "note": "Chris, 2 Dec 2026: per country per day, up to 6-9 posts when there's that much good material, otherwise around 3-4. drafts_today is the most (9 on weekdays, 6 at weekends); aim is the usual 3-4. 0 is fine when nothing passes the house rules.",
     "mon": 9, "weekday": 9, "weekend": 6, "aim": [3, 4]
   },
+  "cadences": {
+    "note": "A lighter, petition-led rhythm a team can ask for instead of daily drafts (Caroline Farrow for Ireland and Africa, 15 Dec 2026: 'about three a week per page, tied to live petitions'). Set a team's cadence to one of these names. days: the team's own weekdays that get drafts (0 Sunday .. 6 Saturday); per_day on each; per_week the most in a Monday-Sunday week. A missed day is caught up later in the same week. petition_led: every draft's ask is one of the team's live CitizenGO petitions; none when there is none.",
+    "weekly3": { "days": [1, 3, 5], "per_day": 1, "per_week": 3, "petition_led": true }
+  },
   "news_approved": true,
   "news_approved_by": "Chris, 1 Dec 2026 (decision card in the thread \"Draft suggested posts for every country\")",
   "news_note": "Google News for each country (its edition and language) is a new source and needs Chris's OK. Until news_approved is true, country drafts use only our own material: the Page's recent posts, its live CitizenGO petitions, international petitions and key dates.",
@@ -11,8 +15,8 @@
   "teams": {
     "global": { "lang": "en", "language": "English", "gl": "US", "parl": ["eu", "un"] },
     "mx": { "lang": "es", "language": "Mexican Spanish", "gl": "MX", "parl": ["mx", "latam"] },
-    "ie": { "lang": "en", "language": "Irish English", "gl": "IE", "parl": ["ie", "eu"] },
-    "africa": { "lang": "en", "language": "English (Kenya and Nigeria first)", "gl": "KE" },
+    "ie": { "lang": "en", "language": "Irish English", "gl": "IE", "parl": ["ie", "eu"], "cadence": "weekly3" },
+    "africa": { "lang": "en", "language": "English (Kenya and Nigeria first)", "gl": "KE", "cadence": "weekly3" },
     "au": { "lang": "en", "language": "Australian English", "gl": "AU", "parl": ["au"] },
     "ca": { "lang": "en", "language": "Canadian English", "gl": "CA", "parl": ["ca", "prov"] },
     "us": { "lang": "en", "language": "American English", "gl": "US", "parl": ["us", "uss"] },

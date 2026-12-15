@@ -1126,15 +1126,29 @@ async function engineSources(store, args, ctx0) {
     for (const id of ids) rows.push(...await safe(() => store.searchPosts({ page_id: id, since: since14, limit: 6 }), []));
     return rows.sort((a, b) => (b.views_unique || 0) - (a.views_unique || 0));
   };
-  let countries = null, country = null;
-  if (teamId === 'uk') countries = await Promise.all(CO.draftingTeams(ctx.teams).map(async (t) => CO.briefFor(t, { posts: await pagePosts(t) })));
-  else if (CO.CFG.teams[teamId] && teamById(ctx, teamId)) { const t = teamById(ctx, teamId); country = CO.briefFor(t, { posts: await pagePosts(t) }); }
+  // Engine drafts a cadence team already got this week (its own Monday on),
+  // so a lighter rhythm (15 Dec 2026) never goes past per_week.
+  const madeThisWeek = async (t) => {
+    if (!CO.cadenceFor(t.id)) return 0;
+    const from = CO.weekStart(t.tz);
+    const rows = await safe(() => store.enginePosts({ team_ids: [t.id], limit: 200 }), []);
+    return rows.filter((r) => !(r.doc && r.doc.own) && String(r.created_at || '') >= from).length;
+  };
+  let countries = null, resting = null, country = null;
+  if (teamId === 'uk') {
+    // One short line per team (15 Dec 2026: 23 full briefs came to ~122,000
+    // characters); each team's full brief comes from its own call.
+    const lines = await Promise.all(CO.draftingTeams(ctx.teams).map(async (t) => CO.lineFor(t, { made: await madeThisWeek(t) })));
+    countries = lines.filter((l) => !l.cadence || l.drafts_today > 0);
+    resting = lines.filter((l) => l.cadence && !l.drafts_today).map((l) => ({ team: l.team, cadence: l.cadence }));
+  } else if (CO.CFG.teams[teamId] && teamById(ctx, teamId)) { const t = teamById(ctx, teamId); country = CO.briefFor(t, { posts: await pagePosts(t), made: await madeThisWeek(t) }); }
   return json({
-    ok: true, team: teamId, since_days: days, parliament: parliament.slice(0, 40), parliament_error: parliamentError, key_clips: keyClips, campaigns, kits, listening, ...more,
-    ...(countries ? { countries, country_groups: CO.groupsOf(countries) } : {}), ...(country ? { country } : {}),
+    ok: true, team: teamId, since_days: days,
+    ...(countries ? { countries_rule: CO.RULE, countries, country_groups: CO.groupsOf(countries), countries_resting: resting } : {}), ...(country ? { country } : {}),
+    parliament: parliament.slice(0, 40), parliament_error: parliamentError, key_clips: keyClips, campaigns, kits, listening, ...more,
     video_limit: { base: VI.DAY_BASE, max: VI.DAY_MAX },
     rules: [
-      ...(countries && countries.length ? [CO.RULE] : []),
+      ...(countries && countries.length ? ['Every country: see countries_rule at the top (draft for every team in countries after UK and Scotland, each from its own engine_sources call).'] : []),
       'Check facts yourself (every run, every draft, Chris 1 Dec): before saving, open the source of each claim and confirm it there; only a claim you could not confirm goes in facts with status "check". Go to the ORIGINAL: when a page quotes or reports another outlet ("told the Disability News Service", "according to the BBC"), follow its link and check the words in that article; a number goes back to the primary release (Hansard, Commons Votes API, ONS, the FOI reply, the judgment). Quotes must match word for word, the speaker and role must match, and reported speech stays reported speech. Confirmed: status "verified", url = the page you checked it on (the original, not the page that quoted it), source = "Checked <date> against <outlet>, <date of piece>: \'<the exact words found>\'". Wrong: fix the words in every platform, the card and cardOptions, then verify the corrected claim. Use free, public pages only; a paywall, login, block or captcha means you stop for that claim (never work around one) and leave it "check" with source saying why ("DNS article paywalled", "no original found; only Right To Life UK quoting it"). Say in the run summary how many facts you checked yourself and how many are left for a person.',
       `Video ideas: up to ${VI.DAY_BASE} a day, and up to ${VI.DAY_MAX} when there is good enough content from at least two kinds of source (parliament, campaign, news, own). Give every video idea its videoIdea.source; engine_create refuses beyond the limit.`,
       'Existing footage is welcome: put it in videoIdea.footage [{ url, from, to, who, title }] and use route clip. Parliament footage stays fair and in context: no cuts that change meaning, no mocking.',

@@ -41,4 +41,21 @@ eq('news: stories are opened on the outlet, never the Google link', [/never the 
   eq('every country in a group, about 6 each, none twice', [g.length, g.flat().length, new Set(g.flat()).size, Math.max(...g.map((x) => x.length))], [4, 22, 22, 6]);
   eq('rule: every country every run, subagents when possible', [/EVERY team in countries, every run/.test(CO.RULE), /country_groups/.test(CO.RULE), /run out of time/.test(CO.RULE)], [true, true, false]);
 }
+
+{
+  // Lighter, petition-led rhythm (Caroline Farrow, 15 Dec 2026): Ireland and Africa, three a week.
+  const ie = { id: 'ie', name: 'Ireland', tz: 'Europe/Dublin', accounts: [{ key: 'ie-fb', platform: 'facebook' }] };
+  const wed = Date.parse('2026-12-16T09:00:00Z'), thu = Date.parse('2026-12-17T09:00:00Z'), mon2 = Date.parse('2026-12-14T09:00:00Z'), sun = Date.parse('2026-12-20T09:00:00Z');
+  eq('cadence: Ireland and Africa have it, France does not', [!!CO.cadenceFor('ie'), !!CO.cadenceFor('africa'), CO.cadenceFor('fr')], [true, true, null]);
+  eq('cadence: Monday 1, Wednesday 1 more, rest days 0', [CO.todayFor(ie, { now: mon2 }).drafts_today, CO.todayFor(ie, { now: wed, made: 1 }).drafts_today, CO.todayFor(ie, { now: thu, made: 2 }).drafts_today, CO.todayFor(ie, { now: sun, made: 3 }).drafts_today], [1, 1, 0, 0]);
+  eq('cadence: a missed Monday is caught up on Wednesday', CO.todayFor(ie, { now: wed, made: 0 }).drafts_today, 2);
+  eq('cadence: never past three a week', CO.todayFor(ie, { now: Date.parse('2026-12-18T09:00:00Z'), made: 3 }).drafts_today, 0);
+  const t = CO.todayFor(ie, { now: wed, made: 1 });
+  eq('cadence: brief says petition-led and the week so far', [t.cadence.petition_led, t.cadence.per_week, t.cadence.made_this_week, t.drafts_aim], [true, 3, 1, [1, 1]]);
+  eq('cadence: daily teams unchanged', CO.todayFor({ id: 'fr', tz: 'Europe/Paris' }, { now: wed }).drafts_today, CO.CFG.volume.weekday);
+  eq('week starts on the team\'s Monday', CO.weekStart('Europe/Dublin', wed), '2026-12-14T00:00:00.000Z');
+  const l = CO.lineFor({ id: 'it', name: 'Italia', flag: '🇮🇹', tz: 'Europe/Rome' }, { now: wed });
+  eq('line: short, no posts, news or parliament', Object.keys(l).sort(), ['cadence', 'drafts_aim', 'drafts_today', 'flag', 'language', 'name', 'team']);
+  eq('rule: prompt naming team uk does not stop countries; petition-led and suggested times', [/whatever the run's own prompt says about team uk/.test(CO.RULE), /petition_led/.test(CO.RULE), /suggestedAt/.test(CO.RULE), /countries_resting/.test(CO.RULE)], [true, true, true, true]);
+}
 console.log(`countries: ${n} passed`);
