@@ -45,17 +45,44 @@ eq('news: stories are opened on the outlet, never the Google link', [/never the 
 {
   // Lighter, petition-led rhythm (Caroline Farrow, 15 Dec 2026): Ireland and Africa, three a week.
   const ie = { id: 'ie', name: 'Ireland', tz: 'Europe/Dublin', accounts: [{ key: 'ie-fb', platform: 'facebook' }] };
+  const cfg = { ...CO.CFG, teams: { ...CO.CFG.teams, ie: { ...CO.CFG.teams.ie, cadence: 'weekly3' } } };
   const wed = Date.parse('2026-12-16T09:00:00Z'), thu = Date.parse('2026-12-17T09:00:00Z'), mon2 = Date.parse('2026-12-14T09:00:00Z'), sun = Date.parse('2026-12-20T09:00:00Z');
-  eq('cadence: Ireland and Africa have it, France does not', [!!CO.cadenceFor('ie'), !!CO.cadenceFor('africa'), CO.cadenceFor('fr')], [true, true, null]);
-  eq('cadence: Monday 1, Wednesday 1 more, rest days 0', [CO.todayFor(ie, { now: mon2 }).drafts_today, CO.todayFor(ie, { now: wed, made: 1 }).drafts_today, CO.todayFor(ie, { now: thu, made: 2 }).drafts_today, CO.todayFor(ie, { now: sun, made: 3 }).drafts_today], [1, 1, 0, 0]);
-  eq('cadence: a missed Monday is caught up on Wednesday', CO.todayFor(ie, { now: wed, made: 0 }).drafts_today, 2);
-  eq('cadence: never past three a week', CO.todayFor(ie, { now: Date.parse('2026-12-18T09:00:00Z'), made: 3 }).drafts_today, 0);
-  const t = CO.todayFor(ie, { now: wed, made: 1 });
+  eq('cadence: no team on it since 15 Dec (Ireland and Africa daily like the rest)', ['ie', 'africa', 'fr'].map((id) => CO.cadenceFor(id)), [null, null, null]);
+  eq('cadence: Monday 1, Wednesday 1 more, rest days 0', [CO.todayFor(ie, { cfg, now: mon2 }).drafts_today, CO.todayFor(ie, { cfg, now: wed, made: 1 }).drafts_today, CO.todayFor(ie, { cfg, now: thu, made: 2 }).drafts_today, CO.todayFor(ie, { cfg, now: sun, made: 3 }).drafts_today], [1, 1, 0, 0]);
+  eq('cadence: a missed Monday is caught up on Wednesday', CO.todayFor(ie, { cfg, now: wed, made: 0 }).drafts_today, 2);
+  eq('cadence: never past three a week', CO.todayFor(ie, { cfg, now: Date.parse('2026-12-18T09:00:00Z'), made: 3 }).drafts_today, 0);
+  const t = CO.todayFor(ie, { cfg, now: wed, made: 1 });
   eq('cadence: brief says petition-led and the week so far', [t.cadence.petition_led, t.cadence.per_week, t.cadence.made_this_week, t.drafts_aim], [true, 3, 1, [1, 1]]);
   eq('cadence: daily teams unchanged', CO.todayFor({ id: 'fr', tz: 'Europe/Paris' }, { now: wed }).drafts_today, CO.CFG.volume.weekday);
   eq('week starts on the team\'s Monday', CO.weekStart('Europe/Dublin', wed), '2026-12-14T00:00:00.000Z');
   const l = CO.lineFor({ id: 'it', name: 'Italia', flag: '🇮🇹', tz: 'Europe/Rome' }, { now: wed });
   eq('line: short, no posts, news or parliament', Object.keys(l).sort(), ['cadence', 'drafts_aim', 'drafts_today', 'flag', 'language', 'name', 'team']);
   eq('rule: prompt naming team uk does not stop countries; petition-led and suggested times', [/whatever the run's own prompt says about team uk/.test(CO.RULE), /petition_led/.test(CO.RULE), /suggestedAt/.test(CO.RULE), /countries_resting/.test(CO.RULE)], [true, true, true, true]);
+}
+
+{
+  // Existing campaign every day, most often the latest emailed (Chris, 15 Dec 2026).
+  const email = [
+    { list: 'en_ie', petition_id: '17402', first: '2026-12-01', last: '2026-12-10', signatures: 800 },
+    { list: 'en_ie', petition_id: '20111', first: '2026-12-12', last: '2026-12-14', signatures: 300 },
+    { list: 'en_gb', petition_id: '20020', first: '2026-12-14', last: '2026-12-14', signatures: 900 },
+    { list: 'en_ie', petition_id: '19000', first: '2026-12-13', last: '2026-12-13', signatures: 50 },
+  ];
+  const social = [{ campaign_code: 'en_ie-2026_12_05-x-cfa-aa_na-lo-ab-18888-fb1', petition_id: '18888', code_date: '2026-12-05' }, { campaign_code: 'en_ie-2026_12_09-x-cfa-aa_na-lo-ab-17402-fb2', petition_id: '17402', code_date: '2026-12-09' }];
+  const status = { 19000: { asana_closed: true }, 18888: { total: 5000, last14: 40, page_title: 'Protect the Eighth' } };
+  const c = CO.campaignsFor('ie', { email, social, status });
+  eq('campaigns: newest email first, other lists and closed ones left out, then posted', c.map((x) => `${x.petition_id}:${x.why}`), ['20111:emailed', '17402:emailed', '18888:posted']);
+  eq('campaigns: carries totals and title when known', [c[2].title, c[2].last14], ['Protect the Eighth', 40]);
+  eq('campaigns: a quiet petition (no signatures in 14 days) is left out', CO.campaignsFor('ie', { email, social, status: { ...status, 20111: { total: 10, last14: 0 } } }).map((x) => x.petition_id), ['17402', '18888']);
+  eq('campaigns: every team has its email lists', Object.entries(CO.CFG.teams).filter(([, t]) => !(t.lists || []).length).map(([id]) => id), []);
+  eq('rule: one draft a day on an existing campaign, usually the latest emailed', [/Existing campaign every day/.test(CO.RULE), /emailed/.test(CO.RULE), /existing_campaigns/.test(CO.RULE)], [true, true, true]);
+  const E = require('./load-email-campaigns');
+  const F = 'petitions_signatures_3_0.';
+  const rows = [
+    { [F + 'utm_campaign']: 'en_ie-2026_12_12-mail_a', [F + 'nid']: '20111', [F + 'date_date']: '2026-12-12', [F + 'sum_signatures']: 200 },
+    { [F + 'utm_campaign']: 'en_ie-2026_12_12-mail_a', [F + 'nid']: '20111', [F + 'date_date']: '2026-12-14', [F + 'sum_signatures']: 100 },
+    { [F + 'utm_campaign']: 'typage', [F + 'nid']: '1', [F + 'date_date']: '2026-12-14', [F + 'sum_signatures']: 9 },
+  ];
+  eq('email loader: one item per petition and list, first and last day, total', E.emailCampaigns(rows), [{ list: 'en_ie', petition_id: '20111', first: '2026-12-12', last: '2026-12-14', signatures: 300, codes: ['en_ie-2026_12_12-mail_a'] }]);
 }
 console.log(`countries: ${n} passed`);

@@ -1141,7 +1141,22 @@ async function engineSources(store, args, ctx0) {
     const lines = await Promise.all(CO.draftingTeams(ctx.teams).map(async (t) => CO.lineFor(t, { made: await madeThisWeek(t) })));
     countries = lines.filter((l) => !l.cadence || l.drafts_today > 0);
     resting = lines.filter((l) => l.cadence && !l.drafts_today).map((l) => ({ team: l.team, cadence: l.cadence }));
-  } else if (CO.CFG.teams[teamId] && teamById(ctx, teamId)) { const t = teamById(ctx, teamId); country = CO.briefFor(t, { posts: await pagePosts(t), made: await madeThisWeek(t) }); }
+  } else if (CO.CFG.teams[teamId] && teamById(ctx, teamId)) {
+    const t = teamById(ctx, teamId);
+    // Existing campaigns (15 Dec 2026): recently emailed petitions (Looker
+    // email arrivals, nightly on the Mini) and the team's recent social codes.
+    const [emailCache, social] = await Promise.all([
+      safe(() => store.engineCacheGet('email:campaigns'), null),
+      safe(() => store.linkSignatures({ from: new Date(Date.now() - 30 * 864e5).toISOString() }), []),
+    ]);
+    const email = (emailCache && emailCache.value && emailCache.value.items) || [];
+    const lists = new Set(CO.CFG.teams[teamId].lists || []);
+    const ids = [...new Set(email.filter((e) => lists.has(e.list)).map((e) => String(e.petition_id))
+      .concat((social || []).filter((r) => lists.has(String(r.campaign_code || '').split('-')[0]) && r.petition_id).map((r) => String(r.petition_id))))].slice(0, 200);
+    const status = Object.fromEntries((ids.length && store.petitionStatus ? await safe(() => store.petitionStatus({ ids }), []) : []).map((x) => [String(x.petition_id), x]));
+    const campaigns = CO.campaignsFor(teamId, { email, social: social || [], status });
+    country = CO.briefFor(t, { posts: await pagePosts(t), made: await madeThisWeek(t), campaigns });
+  }
   return json({
     ok: true, team: teamId, since_days: days,
     ...(countries ? { countries_rule: CO.RULE, countries, country_groups: CO.groupsOf(countries), countries_resting: resting } : {}), ...(country ? { country } : {}),
