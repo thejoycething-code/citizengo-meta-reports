@@ -35,11 +35,32 @@ mkdir -p "$LOGS" "$HOME/runner/locks"
 LOG="$LOGS/meta-$JOB.log"
 
 # One run per job at a time: a slow nightly must not overlap the next one.
+# The lock holds the run's pid. A lock whose run is gone (the Mini restarted
+# mid-run, as on 14 Dec 2026, which left meta-nightly locked and skipped the
+# next two nights) is cleared and this run goes ahead. A lock with no pid file
+# (older script, or a run that has only just taken it) counts as stale once it
+# is more than ten minutes old.
+lock_is_stale() {
+  local pid
+  if [ -f "$LOCK/pid" ]; then
+    pid=$(cat "$LOCK/pid" 2>/dev/null)
+    [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null && return 1
+    return 0
+  fi
+  [ -n "$(find "$LOCK" -maxdepth 0 -mmin +10 2>/dev/null)" ]
+}
 if ! mkdir "$LOCK" 2>/dev/null; then
-  echo "$(date '+%F %T') $JOB already running (lock $LOCK) - skipped" >> "$LOG"
-  exit 0
+  if lock_is_stale; then
+    echo "$(date '+%F %T') $JOB: cleared a stale lock (its run is no longer going)" >> "$LOG"
+    rm -rf "$LOCK"
+    mkdir "$LOCK" 2>/dev/null || { echo "$(date '+%F %T') $JOB lock taken by another run - skipped" >> "$LOG"; exit 0; }
+  else
+    echo "$(date '+%F %T') $JOB already running (lock $LOCK) - skipped" >> "$LOG"
+    exit 0
+  fi
 fi
-trap 'rmdir "$LOCK" 2>/dev/null' EXIT
+echo $$ > "$LOCK/pid"
+trap 'rm -rf "$LOCK" 2>/dev/null' EXIT
 exec >> "$LOG" 2>&1
 echo "== $(date '+%F %T') $JOB start"
 
@@ -125,9 +146,18 @@ run_job() {
       node collector/listen-hashtags.js || echo "listen-hashtags failed (ignored, as on GitHub)"
       node collector/listen-news.js ;;
     watchdog)
-      local rc=0
-      node scripts/check-freshness.js --max-age-days 2 || rc=1
-      node scripts/check-token-expiry.js --warn-days 21 --fail-days 7 || rc=1
+      local rc=0 frc=0 out tout
+      out="$(node scripts/check-freshness.js --max-age-days 2 2>&1)" || frc=$?
+      print -r -- "$out"; [ $frc -ne 0 ] && rc=1
+      tout="$(node scripts/check-token-expiry.js --warn-days 21 --fail-days 7 2>&1)" || rc=1
+      print -r -- "$tout"
+      # Two nights with no collection (exit 1; not 3, the database unreachable)
+      # opens one Asana task for Chris; collection back closes it (16 Dec 2026).
+      if [ $frc -eq 1 ]; then
+        printf '%s\n%s\n' "$out" "$tout" | node scripts/collect-alert-task.js --stale
+      elif [ $frc -eq 0 ]; then
+        node scripts/collect-alert-task.js --fresh
+      fi
       node scripts/check-access-tokens.js --warn-days 21 --fail-days 7 || rc=1
       node scripts/check-x-health.js || rc=1
       return $rc ;;
