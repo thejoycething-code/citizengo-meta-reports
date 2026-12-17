@@ -27,6 +27,35 @@ const auto = B.autoItems(rows, { accounts, titles: { 19389: 'Crimes against huma
 eq('auto: the team\'s petitions only, one each, newest first, last 30 days', auto.map((a) => [a.id, a.url, a.posts]), [['p19691', 'https://citizengo.org/en-gb/fr/19691', 2], ['p19389', 'https://citizengo.org/en-gb/lf/19389', 1]]);
 eq('auto: titles from the posts, else from the link', auto.map((a) => a.title), ['Sacked for being pro life send anita your support', 'Crimes against humanity']);
 
+// New campaigns from the email launch [17 Dec 2026]: the embryo campaign
+// (launched 15 Dec, after the Meta collection stopped) shows with no post.
+{
+  const n17 = Date.parse('2026-12-17T03:00:00Z');
+  const emailed = [
+    { list: 'en_gb', petition_id: '20195', first: '2026-12-15', signatures: 8714, codes: ['en_gb-2026_12_15-embryo_14_day_limit-cjo-aa_na-lo-lf-20195-l1-8hqz6-584020'] },
+    { list: 'en_gb', petition_id: '17780', first: '2026-12-16', signatures: 1, codes: ['en_gb-2026_05_06-bbc_stop_trans_propaganda-zre-aa_na-lo-fm-17780-rt4-blujs-364788'] },
+    { list: 'en_gb', petition_id: '19734', first: '2026-11-26', signatures: 230, codes: ['en_gb-2026_10_16-reform_councillor-cjo-aa_na-lo-fr-19734-l2-n7sza-517665'] },
+    { list: 'en_gb', petition_id: '20300', first: '2026-12-16', signatures: 3, codes: ['en_gb-2026_12_16-tiny_test-cjo-aa_na-lo-fr-20300-l1-x-1'] },
+    { list: 'pl_pl', petition_id: '20100', first: '2026-12-10', signatures: 900, codes: ['pl_pl-2026_12_10-zakaz-fma-aa_na-lo-ot-20100-l1-x-2'] },
+    { list: 'es_ho', petition_id: '20197', first: '2026-12-12', signatures: 900, codes: ['es_ho-2026_12_12-x-jsm-aa_na-lo-pt-20197-l1-x-3'] },
+  ];
+  eq('code parts', B.codeParts(emailed[0].codes[0]), { day: '2026-12-15', type: 'lf', id: '20195', l1: true, name: 'Embryo 14 day limit' });
+  eq('relaunches of old campaigns and codes of another petition are not launches', B.launchesFor([
+    { list: 'de_de', petition_id: '17789', signatures: 25799, codes: ['de_de-2026_12_04-forced_organ_donation-mtr-aa_na-lo-lf-17789-l13-djujp-572364'] },
+    { list: 'sk_sk', petition_id: '19942', signatures: 957, codes: ['sk_sk-2026_12_03-netflix_the_body-shu-aa_na-in-fr-20069-l1-577bb-570808'] },
+    { list: 'hu_hu', petition_id: '20111', signatures: 10803, codes: ['hu_hu-2026_12_01-netflix_cancel_the_body-bte-aa_na-in-fr-20111-l1-9sgds-568379'] },
+  ], { lists: ['de_de', 'sk_sk', 'hu_hu'], now: n17 }).map((r) => r.url), ['https://citizengo.org/hu-hu/fr/20111']);
+  eq('lists: UK from the bio list, others from the countries config, HazteOir left out', [B.listsFor('uk', { teams: {} }), B.listsFor('pl', { teams: { pl: { lists: ['pl_pl'] } } }), B.listsFor('es', { teams: { es: { lists: ['es_ho', 'es_es'] } } })], [['en_gb'], ['pl_pl'], ['es_es']]);
+  const uk = B.launchesFor(emailed, { lists: ['en_gb'], now: n17 });
+  eq('launches: only new campaigns (first code in 30 days, 50+ email signatures) of the team\'s lists', uk.map((r) => [r.petition_id, r.url, r.posted_at, r.title]), [['20195', 'https://citizengo.org/en-gb/lf/20195', '2026-12-15T07:00:00Z', 'Embryo 14 day limit']]);
+  eq('launches: the locale the team\'s posts use, else the list\'s', [B.launchesFor(emailed, { lists: ['pl_pl'], now: n17 }).map((r) => r.url), B.launchesFor(emailed, { lists: ['pl_pl'], locales: { pl_pl: 'pl' }, now: n17 }).map((r) => r.url)], [['https://citizengo.org/pl-pl/ot/20100'], ['https://citizengo.org/pl/ot/20100']]);
+  const stale = [{ platform: 'facebook', account_id: '105', full_url: 'https://citizengo.org/en-gb/fr/20022?campaign=X', petition_id: '20022', posted_at: '2026-12-13T10:00:00Z' }];
+  const a17 = B.autoItems(stale, { accounts, now: n17, launches: uk });
+  eq('auto: the launched campaign joins the posted ones, newest first', a17.map((a) => [a.id, !!a.launched, a.title]), [['p20195', true, 'Embryo 14 day limit'], ['p20022', false, 'Petition 20022']]);
+  eq('auto: a launch already posted counts once', B.autoItems(stale.concat([{ platform: 'facebook', account_id: '105', full_url: 'https://citizengo.org/en-gb/lf/20195?c=1', petition_id: '20195', posted_at: '2026-12-16T10:00:00Z' }]), { accounts, now: n17, launches: uk }).map((a) => [a.id, a.posts]), [['p20195', 2], ['p20022', 1]]);
+  eq('locales the team\'s posts use', B.localesSeen([{ account_id: '105', full_url: 'https://citizengo.org/nl/fr/1' }, { account_id: '999', full_url: 'https://citizengo.org/de-de/fr/2' }], B.teamMatcher(accounts)), { nl_nl: 'nl' });
+}
+
 const bio = { slug: 'uk', title: 'CitizenGO UK', auto: true, items: [
   { id: 'don', title: 'Donate', url: 'https://citizengo.org/en-gb/donate', pinned: true },
   { id: 'p19389', title: 'Stop crimes against humanity', url: 'https://citizengo.org/en-gb/lf/19389', petition_id: '19389', auto: true, featured: true },
