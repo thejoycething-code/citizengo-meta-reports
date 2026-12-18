@@ -143,6 +143,7 @@ eq('grid: countries with no page', g.no_page, [{ list: 'PL_PL', name: 'Polish' }
     if (method === 'GET') { let out = rows.filter(match); if (/order=created_at\.desc/.test(qs)) out = out.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))); return out; }
     if (method === 'POST') { const key = table === 'engine_copilot_people' ? 'who' : 'id'; const i = rows.findIndex((r) => r[key] === body[key]); if (i >= 0) Object.assign(rows[i], body); else rows.push({ ...body, created_at: new Date(NOW + (tick++) * 1000).toISOString() }); return null; }
     if (method === 'PATCH') { for (const r of rows) if (match(r)) Object.assign(r, body); return null; }
+    if (method === 'DELETE') { db[table] = rows.filter((r) => !match(r)); return null; }
     return null;
   };
   const C = require('../lib/copilot');
@@ -179,7 +180,8 @@ eq('grid: countries with no page', g.no_page, [{ list: 'PL_PL', name: 'Polish' }
   const refused = await as({ action: 'family', family: 'AA', id: '20024' });
   eq('Copilot calls refused until signed in', [refused.ok, refused.code, !!refused.sign_in_url], [false, 'COPILOT_SIGNED_OUT', true]);
   const state = new URL(refused.sign_in_url).searchParams.get('state');
-  eq('an older sign-in address stops working', (await T.finishSignIn({ state: new URL(st.copilot.sign_in_url).searchParams.get('state'), code: 'c' })).ok, false);
+  eq('asking again within minutes hands back the same sign-in (an opened one still works)', new URL(st.copilot.sign_in_url).searchParams.get('state'), state);
+  eq('status shows the desk initials before any link is made', st.copilot.owner, 'FMA');
   eq('callback signs Filip in', await T.finishSignIn({ state, code: 'c' }), { ok: true, who: 'filip' });
   eq('state used once', (await T.finishSignIn({ state, code: 'c' })).ok, false);
 
@@ -208,6 +210,13 @@ eq('grid: countries with no page', g.no_page, [{ list: 'PL_PL', name: 'Polish' }
   db.link_signatures = [{ campaign_code: 'EN_GB-2026_11_20-Advent-CJO-MD_CLS-GL-OT-718-FB1', signatures: 12 }];
   const ck = await as({ action: 'check', family: 'MD', key: mf.key, countries: mf.countries, post: 'Advent Reel', outlets: [{ platformCode: 'fb' }], lists: ['EN_GB', 'PT_BR'] });
   eq('check flags FB1 in use and moves to the next free number', [ck.ok, ck.cells.map((c) => [c.list, c.flow, c.status, c.by && c.by.signatures]), ck.numbers], [true, [['EN_GB', 'FB2', 'bumped', 12], ['PT_BR', 'FB1', 'free', undefined]], { 'EN_GB|fb': 2 }]);
+  eq('make says whose initials the codes carry', mk.owner, 'FMA');
+  const other = (args) => T.handle({}, args, { who: 'anna', ctx, teams: [] });
+  eq('someone else cannot remove Filip\'s links', (await other({ action: 'remove', id: mk.batch })).ok, false);
+  eq('Filip removes his own record', [(await as({ action: 'remove', id: mk.batch })).ok, db.engine_link_batches.some((b) => b.id === mk.batch)], [true, false]);
+  db.engine_copilot_people.push({ who: 'anna', pending_state: 'old-state-aaaaaaaaaaaaaaaa', pending_verifier: 'v', pending_client_id: 'c', pending_redirect: 'https://meta-organic-reporting.vercel.app/api/desk?op=copilot_cb', pending_at: new Date(Date.now() - 11 * 60e3).toISOString() });
+  const an = await other({ action: 'status' });
+  eq('a sign-in older than 10 minutes is started afresh', new URL(an.copilot.sign_in_url).searchParams.get('state') !== 'old-state-aaaaaaaaaaaaaaaa', true);
   eq('outsiders refused', (await T.handle({}, { action: 'history' }, { who: 'x', ctx: { maintainer: false, myTeams: {} }, teams: [] })).ok, false);
   global.fetch = realFetch;
   console.log(`\n${pass} passed, ${fail} failed`);

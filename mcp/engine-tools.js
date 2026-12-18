@@ -1953,6 +1953,18 @@ async function engineLinks(store, args, { who }) {
   }
   const mine = (await D.docsList('toolLinks', { team }).catch(() => [])).map((r) => r.data || {}).filter((d) => d.team === team);
   for (const d of mine) if (!list.some((x) => x.short && x.short === d.short)) list.push({ ...d, used_in: null, made_here: true });
+  // Links this person made in the Copilot link maker (One link and global
+  // series), which History lists: they belong in Your links too (Filip, 17 Dec).
+  const NETS = { fb: 'facebook', ig: 'instagram', tw: 'x', wa: 'whatsapp', tg: 'telegram', yt: 'youtube', tk: 'tiktok', vb: 'viber', off: 'offline' };
+  const batches = await require('../lib/bulklinks-tool').history(200).catch(() => []);
+  for (const b of batches) {
+    if (b.made_by !== who || String(b.created_at || '') < since) continue;
+    for (const l of b.links || []) {
+      if (!l.short || list.some((x) => x.short === l.short)) continue;
+      list.push({ short: l.short, long: l.long || null, campaign: String(l.code || '').toLowerCase() || null, platform: NETS[String(l.outlet || '').split('-')[0]] || l.outlet || null, used_in: null, made_here: true,
+        petition_title: `${b.post}${l.list ? ` · ${l.list}` : ''}`, petition_url: l.long || null, by: who, at: b.created_at });
+    }
+  }
   const sig = store.engineSignatures ? await store.engineSignatures({ codes: list.map((l) => l.campaign).filter(Boolean) }).catch(() => []) : [];
   const by = {}; let pulled = null;
   for (const r of sig) { const k = r.campaign_code; const o = by[k] = by[k] || { signatures: 0, new_members: 0 }; o.signatures += Number(r.signatures) || 0; o.new_members += Number(r.new_members) || 0; if (!pulled || r.pulled_at > pulled) pulled = r.pulled_at; }
