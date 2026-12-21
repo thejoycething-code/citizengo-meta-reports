@@ -53,7 +53,9 @@ function taskFor(reasons, today) {
   return {
     name: `Meta reporting collection has stopped (${today})`,
     due_on: today,
-    html_notes: '<body>The watchdog found no Meta collection for two days running, so the reports and the desk are out of date.\n\n'
+    html_notes: '<body>' + (tokenTrouble(reasons)
+      ? 'The Facebook token the nightly collection uses has stopped working, so collection has stopped and the reports and the desk will go out of date.\n\n'
+      : 'The watchdog found no Meta collection for two days running, so the reports and the desk are out of date.\n\n')
       + (reasons.length ? `<strong>What the checks said</strong><ul>${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>\n` : '')
       + steps
       + '\n\nThis task closes itself once collection is running again.</body>',
@@ -75,7 +77,10 @@ async function openTaskGid(api, file) {
     const t = await api.call('GET', `/tasks/${gid}?opt_fields=completed`);
     if (t && !t.completed) return gid;
   } catch (e) {
-    if (!/Asana 404/.test(e.message)) throw e; // deleted: make a new one
+    // Deleted, or out of the token's reach: Asana answers 404, or 403 "You do
+    // not have access to this task" for a deleted one (18-21 Dec 2026 the
+    // watchdog stuck on such a task for four days and opened no new one).
+    if (!/Asana 40[34]/.test(e.message)) throw e;
   }
   writeState(file, null);
   return null;
