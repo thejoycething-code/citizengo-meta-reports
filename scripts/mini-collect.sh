@@ -153,7 +153,12 @@ run_job() {
       print -r -- "$tout"
       # Two nights with no collection (exit 1; not 3, the database unreachable)
       # opens one Asana task for Chris; collection back closes it (16 Dec 2026).
-      if [ $frc -eq 1 ]; then
+      # A token Facebook has invalidated or locked opens it at once: every
+      # nightly run fails from then on, so waiting two days only loses time
+      # (21 Dec 2026).
+      local tokbad=0
+      [[ "$tout" == *"TOKEN PROBLEM"* ]] && tokbad=1
+      if [ $frc -eq 1 ] || [ $tokbad -eq 1 ]; then
         printf '%s\n%s\n' "$out" "$tout" | node scripts/collect-alert-task.js --stale
       elif [ $frc -eq 0 ]; then
         node scripts/collect-alert-task.js --fresh

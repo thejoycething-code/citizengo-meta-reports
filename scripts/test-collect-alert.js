@@ -103,6 +103,32 @@ const OUTPUT = [
     assert.strictEqual(r.action, 'created');
   });
 
+  await test('a task Asana answers 403 for (deleted, out of reach): a new one is made', async () => {
+    const gid = fs.readFileSync(stateFile, 'utf8').trim();
+    const real = A.api.call;
+    A.api.call = async (m, p, d) => { if (p.startsWith(`/tasks/${gid}`)) throw new Error('Asana 403: You do not have access to this task.'); return real(m, p, d); };
+    const r = await run({ mode: 'stale', input: OUTPUT, api: A.api, stateFile, assignee: '42', log: quiet });
+    assert.strictEqual(r.action, 'created');
+    assert.notStrictEqual(r.gid, gid);
+    A.api.call = real;
+  });
+
+  await test('fresh with a 403 task: forgets it quietly instead of failing every day', async () => {
+    fs.writeFileSync(stateFile, '999\n');
+    const real = A.api.call;
+    A.api.call = async (m, p, d) => { if (p.startsWith('/tasks/999')) throw new Error('Asana 403: You do not have access to this task.'); return real(m, p, d); };
+    const r = await run({ mode: 'fresh', api: A.api, stateFile, log: quiet });
+    assert.strictEqual(r.action, 'none');
+    assert(!fs.existsSync(stateFile));
+    A.api.call = real;
+  });
+
+  await test('a locked token says the token stopped working, not "two days"', () => {
+    const t = taskFor(['CitizenGO Meta reporting — TOKEN PROBLEM. token 1 (99320a): could not be inspected — You cannot access the app till you log in'], '2026-12-21');
+    assert(/token the nightly collection uses has stopped working/.test(t.html_notes));
+    assert(/Graph API Explorer/.test(t.html_notes));
+  });
+
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
