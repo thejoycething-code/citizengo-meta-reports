@@ -354,7 +354,7 @@ input#postTime,input#cpTime{font:inherit;font-size:12.5px;padding:4px 4px;border
 .launch h3{margin:0;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:inherit;font-weight:700}
 .launch ol,.launch ul{margin:0;padding-left:20px;font-size:14px}.launch p{margin:0;font-size:12.5px}
 .launch details summary{cursor:pointer;font-size:12.5px;font-weight:600}
-.fpack{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:8px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.fpack h3{margin:0;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;font-weight:700}.fpack p{margin:0;font-size:12.5px;color:var(--muted)}.fpack ol{margin:0;padding-left:20px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}.fpack li.on a{font-weight:700;color:inherit}.fpack .fpt{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px}
+.engbox{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px}.engbox summary{cursor:pointer;font-weight:700;font-size:14px}.engbox p{margin:6px 0;white-space:pre-wrap;font-style:italic;color:var(--fg);max-height:260px;overflow:auto}.fpack{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:8px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.fpack h3{margin:0;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;font-weight:700}.fpack p{margin:0;font-size:12.5px;color:var(--muted)}.fpack ol{margin:0;padding-left:20px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}.fpack li.on a{font-weight:700;color:inherit}.fpack .fpt{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px}
 /* K7 alt text */
 .alt{display:flex;flex-direction:column;gap:6px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;background:transparent}.alttext{font-size:12.5px;line-height:1.45}
 /* M phone */
@@ -2130,7 +2130,10 @@ function filtered(){
 }
 /* 2: group the queue by when it goes out */
 const GROUPS=["Needs a new time","Today","Tomorrow","This week","Later","No date yet"];
-function whenOf(d){const p=d.posting||{};const v=p.at||p.suggestedAt||d.timing?.date;if(!v)return null;const t=new Date(/T/.test(v)?v:v+"T12:00:00");return isNaN(t)?null:t}
+function whenOf(d){const p=d.posting||{};const v=p.at||p.suggestedAt||d.timing?.date;if(!v)return null;const t=new Date(/T/.test(v)?v:v+"T12:00:00");if(isNaN(t))return null;const m=movedSlot(d,t);return m||t}
+/* Auto-retime (Chris, 22 Dec 2026): a draft for review whose suggested time has passed takes our next best slot by itself, unless it is stale for another reason or tied to its day (feasts, calendar dates). Saved when it is approved. */
+function movedSlot(d,t){const p=d.posting||{};if(p.at||!["pending","changes",undefined].includes(d.status)||!t||t.getTime()>Date.now())return null;if(d.pack||/calendar|feast/i.test(d.type||"")||/^[a-z]+-cal-/.test(d.id||"")||(d.source&&/feast|calendar/.test(d.source.kind||"")))return null;try{if(staleSplit(d).real.length)return null}catch(e){return null}return bestSlot(p.destinations||defaultDests(d))}
+function movedIso(d){const p=d.posting||{};const v=p.suggestedAt;if(!v)return null;const t=new Date(v);const m=movedSlot(d,t);return m?m.toISOString():null}
 function groupOf(d){const t=whenOf(d);if(!t)return"No date yet";const now=new Date();if(t<now)return"Needs a new time";const day=x=>{const y=new Date(x);y.setHours(0,0,0,0);return y.getTime()};const diff=Math.round((day(t)-day(now))/864e5);return diff===0?"Today":diff===1?"Tomorrow":diff<=7?"This week":"Later"}
 function staleSplit(d){const r=staleReasons(d);return{real:r.filter(x=>!/suggested posting time/i.test(x)),retime:r.some(x=>/suggested posting time/i.test(x))}}
 function checkFacts(d){return (d.facts||[]).map((f,i)=>({f,i})).filter(x=>x.f.status==="check")}
@@ -2303,7 +2306,7 @@ document.addEventListener("click",async ev=>{const o=ev.target.closest("[data-eg
 /* K1: queue tone and flags */
 function qTone(d){const st=d.status||"pending";if(staleSplit(d).real.length)return"stale";if(d.launch&&["pending","changes"].includes(st))return"launch";return st}
 function qFlags(d){const st=d.status||"pending",f=[];const p=d.posting||{};
-  const sp=staleSplit(d);if(sp.real.length)f.push(`<span class="qf s" title="${esc(sp.real.join("; "))}">Stale</span>`);else if(sp.retime&&["pending","changes"].includes(st))f.push(`<span class="qf r" title="The suggested time has passed: pick a new one when you approve">New time needed</span>`);
+  const sp=staleSplit(d);if(sp.real.length)f.push(`<span class="qf s" title="${esc(sp.real.join("; "))}">Stale</span>`);else if(sp.retime&&["pending","changes"].includes(st))f.push(movedIso(d)?`<span class="qf" title="Its first time passed, so it moved to our next best slot">Moved to next slot</span>`:`<span class="qf r" title="The suggested time has passed: pick a new one when you approve">New time needed</span>`);
   if(d.launch&&["pending","changes"].includes(st))f.push(`<span class="qf l">Launch pack</span>`);
   if(d.pack&&d.pack.id&&["pending","changes"].includes(st))f.push(`<span class="qf f">${esc(d.pack.title||"Feast-day pack")}</span>`);
   if(d.ask?.to&&["pending","changes"].includes(st))f.push(`<span class="qf ask">Waiting for ${esc(d.ask.to==="*"?"the team":nameOf(d.ask.to))}</span>`);
@@ -2324,7 +2327,7 @@ function qPack(d){return d.pack&&d.pack.id&&["pending","changes"].includes(d.sta
 function qClears(d){if(!d._clears||!["pending","changes","hold"].includes(d.status))return"";const h=(Date.parse(d._clears)-Date.now())/3600e3;if(!(h>-1))return"";const t=h<1?"Clears within the hour":h<48?`Clears in ${Math.round(h)} h`:`Clears in ${Math.round(h/24)} days`;return`<span class="qclr${h<12?" soon":""}" title="Untouched drafts go to the Bin 72 hours after anyone last worked on them, once their planned time has passed. Restore brings them back.">${esc(t)}</span>`}
 function qPill(d){const st=tabOf(d),g=d.posting||{};const P=(t,c,ti)=>`<span class="rp ${c}"${ti?` title="${esc(ti)}"`:""}>${esc(t)}</span>`;
   if(st==="pending"&&isVidIdea(d))return P("Video prompt ready","ok","Copy the prompt into your own Claude to make the video. Nothing is made until someone does");
-  if(st==="pending"){const sp=staleSplit(d);if(sp.real.length)return P("Stale","bad",sp.real.join("; "));if(sp.retime)return P("New time needed","warn");if(d.ask?.to)return P(`Waiting for ${d.ask.to==="*"?"the team":nameOf(d.ask.to)}`,"warn");if(hasChecks(d)){const n=checkFacts(d).length;return P(`${n} fact${n===1?"":"s"} to check`,"warn")}return P("Ready to review","ok")}
+  if(st==="pending"){const sp=staleSplit(d);if(sp.real.length)return P("Stale","bad",sp.real.join("; "));if(sp.retime&&!movedIso(d))return P("New time needed","warn");if(d.ask?.to)return P(`Waiting for ${d.ask.to==="*"?"the team":nameOf(d.ask.to)}`,"warn");if(hasChecks(d)){const n=checkFacts(d).length;return P(`${n} fact${n===1?"":"s"} to check`,"warn")}return P("Ready to review","ok")}
   if(st==="hold")return g.asanaError?P("Asana task failed","bad",g.asanaError.message||""):P("To finish","warn","Finish the words and picture, then hand it to Asana");
   if(st==="scheduled"){if(!HO())return P("Scheduled","as");const sg=asanaStage(d);return P(sg[0],sg[1]==="bad"?"bad":"ok",sg[1]==="bad"?"Past its time and the Asana task isn't complete":"The Asana task is Ready to Post")}
   if(st==="posted"&&sigOf(d))return P(`✍ ${anN(sigOf(d).signatures)} sign-up${sigOf(d).signatures===1?"":"s"}`,"ok","Petition sign-ups traced to this post, last 90 days (Looker)");
@@ -2348,8 +2351,8 @@ document.addEventListener("click",async ev=>{const r=ev.target.closest("[data-bu
   await bulkMove(S.drafts.filter(d=>S.ticks.has(d.id)),a==="ok"?"hold":"rejected")});
 /* Approve or bin several ticked drafts at once (the bulk bar). */
 async function bulkMove(pick,to){const reasons=[];const prev=[];let ok=0,bad=0;
-  for(const d of pick){const review={by:S.me,at:new Date().toISOString(),...(to==="rejected"?{reasons,note:"Binned from the board"}:{})};const was=[d,d.status||"pending",JSON.parse(JSON.stringify(d.review||{}))];
-    try{await S.db.doc("drafts/"+d.id).update({status:to,review});if(to!=="rejected")await logFeedback({draftId:d.id,action:to,type:d.type,issue:d.issue});ok++;prev.push(was)}catch(e){bad++}}
+  for(const d of pick){const review={by:S.me,at:new Date().toISOString(),...(to==="rejected"?{reasons,note:"Binned from the board"}:{})};const was=[d,d.status||"pending",JSON.parse(JSON.stringify(d.review||{}))];const mv=to==="hold"?movedIso(d):null;
+    try{await S.db.doc("drafts/"+d.id).update({status:to,review,...(mv?{posting:{...(d.posting||{}),suggestedAt:mv}}:{})});if(to!=="rejected")await logFeedback({draftId:d.id,action:to,type:d.type,issue:d.issue});ok++;prev.push(was)}catch(e){bad++}}
   S.ticks=new Set();S.bulkNo=false;S.bulkR=null;S.openId=null;resetDraftUi();renderAll();
   toast(`${ok} ${to==="hold"?"approved: finish them in Finishing":"moved to the Bin"}${bad?` · ${bad} couldn't be changed, try again`:""}`,ok?async()=>{for(const [d,st,rv] of prev){try{await S.db.doc("drafts/"+d.id).update({status:st,review:rv})}catch(e){}}renderAll();toast("Undone")}:null)}
 /* K2: one-tap best slots */
@@ -2580,12 +2583,13 @@ function rvPreview(d,pic,sp,top){const vid=isVidIdea(d);const ps=rvPlats(d);cons
      <div class="rvreact"><span>${tab==="x"?"Reply":"Like"}</span><span>${tab==="x"?"Repost":"Comment"}</span><span>Share</span></div></div>`;
   const cf=checkFacts(d);const words=["facebook","instagram","x"].filter(p=>ps.includes(p));
   const ck=(ok,t,warn)=>`<li class="${ok?"ok":warn?"warn":"bad"}"><i aria-hidden="true">${ok?"✓":"!"}</i><span>${t}</span></li>`;
-  const checks=vid?"":`${packBox(d)}<section class="rvbox"><h3>Before it goes</h3><ul class="rvck">
+  const checks=vid?"":`${packBox(d)}${engBox(d,tab)}<section class="rvbox"><h3>Before it goes</h3><ul class="rvck">
      ${words.map(p=>{const t=asPosts(textFor(d,p)).join("");return ck(!!t.trim(),`Words for ${{facebook:"Facebook",instagram:"Instagram",x:"X"}[p]}${p==="x"&&xl.some(n=>n>280)?": too long":""}`,true)}).join("")}
      ${ck(!!(d.card||d.fbTextOnly),d.fbTextOnly?"No picture (text or link post)":"Picture",true)}
      ${d.action?.url?ck(true,"Petition link (tracked)"):""}
+     ${(()=>{const o=sameStory(d);return o.length?ck(false,`Same ${o[0].why} as “${esc(String(o[0].d.title||"").split(/\s+/).slice(0,8).join(" "))}”${o.length>1?` and ${o.length-1} more`:""} (${esc(TAB_NAME[o[0].d.status]||o[0].d.status)})`,true):""})()}
      ${(d.facts||[]).length?ck(!cf.length,cf.length?`${cf.length} fact${cf.length===1?"":"s"} to check: ${cf.map(x=>`“${esc(x.f.claim||"")}”`).join(", ")}`:`${d.facts.length} fact${d.facts.length===1?"":"s"} with sources`,true):""}
-     ${sp.real.length?ck(false,"Might be out of date: "+esc(sp.real.join("; ")),true):sp.retime?ck(false,"Its time has passed: pick a new one in Finishing",true):ck(!!w,w?"Time: "+esc(when):"No time yet",true)}
+     ${sp.real.length?ck(false,"Might be out of date: "+esc(sp.real.join("; ")),true):sp.retime&&movedIso(d)?ck(true,"Time: "+esc(when)+" (moved to our next best slot: the first one passed)"):sp.retime?ck(false,"Its time has passed: pick a new one in Finishing",true):ck(!!w,w?"Time: "+esc(when):"No time yet",true)}
    </ul></section>`;
   const extra=`${d.source&&!(d.videoIdea&&d.videoIdea.source&&vid)?viSource(d.source):""}${vid||d.videoIdea?vidIdeaBox(d):""}${(d.modelledOn||[]).map(m=>`<div class="model"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a><span class="m">${esc(m.metric)}</span></div>`).join("")}`;
   return `${tabs}<div class="rvgrid${vid?" vid":""}"><div class="rvstage">${post}</div><aside class="rvside">${top||""}${checks}${extra}</aside></div>`}
@@ -4268,6 +4272,15 @@ function lintDraft(d){const w=[],c=d.card||{},T=c.template;staleReasons(d).forEa
   if(/\[ACTION LINK\]/.test(all)&&!d.action?.url)w.push("There’s an [ACTION LINK] placeholder but no petition is linked.");
   if(T==="reel"&&!/\*/.test(c.caption||""))w.push("Reel cover: mark the impact word with *stars* so it gets the blue highlight.");
   return w}
+/* Same-story warning (Chris, 22 Dec 2026): another live draft in this team on the same petition or the same story within two days (campaign kits are left alone). */
+const TAB_NAME={pending:"for review",changes:"for review",hold:"in Finishing",scheduled:"in Asana"};
+function sameStory(d){const a=d.action||{},src=d.source||{};const pid=a.petitionId?String(a.petitionId):"",url=(a.url||"").split("?")[0],ref=src.ref?String(src.ref).replace(/:\d{8}$/,""):"";if(!pid&&!url&&!ref)return[];
+  if(d.kit)return[];const tw=whenOf(d);const near=x=>{const t=whenOf(x);return !tw||!t||Math.abs(t-tw)<48*3600e3};
+  return S.drafts.filter(x=>x.id!==d.id&&x._team===d._team&&!x.kit&&["pending","changes","hold","scheduled"].includes(x.status||"pending")&&near(x)).map(x=>{const b=x.action||{},xs=x.source||{};
+    const why=pid&&b.petitionId&&String(b.petitionId)===pid?"petition":url&&b.url&&b.url.split("?")[0]===url?"petition":ref&&xs.ref&&String(xs.ref).replace(/:\d{8}$/,"")===ref?"story":"";return why?{d:x,why}:null}).filter(Boolean)}
+/* In English (Chris, 22 Dec 2026): a country draft's words in English, written by the morning run (doc.english), beside the preview. */
+function engBox(d,tab){const E=d.english;if(!E||typeof E!=="object")return"";const t=E[tab]||E.facebook||E.instagram||"";const x=Array.isArray(t)?t.join("\n\n"):String(t||"");if(!x.trim())return"";
+  return `<details class="engbox" open><summary>In English${E.from?` <span class="src">from ${esc(E.from)}</span>`:""}</summary><p>${esc(x)}</p><span class="src">Only for reading. The post goes out in its own language.</span></details>`}
 /* Feast-day packs (Chris, 22 Dec 2026): the morning run drafts a season's feasts together (doc.pack), each with its time. Each is approved on its own (Chris, 22 Dec). */
 function packMates(d){const P=d.pack;if(!P||!P.id)return[];return S.drafts.filter(x=>x.pack&&x.pack.id===P.id&&x._team===d._team&&["pending","changes"].includes(x.status||"pending")).sort((a,b)=>String((a.posting||{}).suggestedAt||"").localeCompare(String((b.posting||{}).suggestedAt||"")))}
 function packBox(d){const P=d.pack;if(!P||!P.id)return"";const m=packMates(d);const t=x=>{const v=(x.posting||{}).at||(x.posting||{}).suggestedAt;const w=v?new Date(v):null;return w&&!isNaN(w)?w.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"No time yet"};
@@ -4607,7 +4620,7 @@ Return only the new post text, nothing else.`;
     if(act==="confirmChanges"&&!note&&!reasons.length){$("#decNote").focus();toast("Say what needs to change");return}
     await setStatus(d,act==="confirmReject"?"rejected":"changes",{reasons,note});return}
   if(act==="undo"){await setStatus(d,"pending");return}
-  if(act==="approveIdea"){await setStatus(d,"hold",{},"Idea approved: finish it in Finishing");return}
+  if(act==="approveIdea"){const mv=movedIso(d);if(mv){try{await S.db.doc("drafts/"+d.id).update({posting:{...(d.posting||{}),suggestedAt:mv}})}catch(e){}}await setStatus(S.drafts.find(x=>x.id===d.id)||d,"hold",{},"Idea approved: finish it in Finishing");return}
 });
 let fQT=0;
 document.addEventListener("input",ev=>{
