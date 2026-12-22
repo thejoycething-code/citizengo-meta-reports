@@ -386,7 +386,9 @@
         return out; };
       const by = (bw, s2) => { const a = block(plain(c.name), { size: 19 * s2, ww: bw, weight: 700, lh: 1.35 }), b = str(c.role) ? block(plain(c.role), { size: 19 * s2, ww: bw, lh: 1.35 }) : null; return { h: a.h + (b ? b.h : 0), draw: (bx, yy, col) => { a.draw(bx, yy, col); if (b) b.draw(bx, yy + a.h, col); } }; };
       const gapOf = (b) => (b[4] ? 8 : gap), total = (bs) => bs.reduce((a, b, i) => a + b[0].h + (i ? gapOf(b) : 0), 0);
-      const maxLines = o.maxLines || 7; let best = null;
+      // A headline written with its own line breaks keeps them: the size drops until each line fits whole (Chris, 22 Dec 2026).
+      const breaks = hs.some(([f]) => /\n/.test(str(c[f]))) ? Math.max(...hs.map(([f]) => str(c[f]).split('\n').filter((l) => l.trim()).length)) : 0;
+      const maxLines = breaks || o.maxLines || 7; let best = null;
       for (const s2 of o.sizes || [1, 0.92, 0.84]) { for (let s = o.max || 54; s >= (s2 > 1 ? 40 : o.min || 24); s--) { const bs = make(s, s2); if (total(bs) <= hh * (o.fill || 1) && !bs.some((b) => b[0].over || (b[3] && b[0].n > maxLines))) { best = bs; break; } } if (best) break; }
       if (!best) { best = make(o.min || 24, 0.84); if (total(best) > hh + 1 || best.some((b) => b[0].over)) fits = false; }
       let yy = o.at === 'bottom' ? y + hh - total(best) : o.at === 'middle' ? y + Math.max(0, (hh - total(best)) / 2) : y; const start = yy;
