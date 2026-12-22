@@ -56,7 +56,7 @@ a.rswho:hover{text-decoration:underline}
 </style>
 <script>window.DESK_AI_HELPER="https://claude.ai/artifact/XrdkfXNRYiSoCQtFghpaai";</script>
 <script src="/desk/web.js"></script>
-<script src="/desk/cards.js"></script>
+<script src="/desk/cards.js?v=271"></script>
 </head><body>
 <!-- The Content Engine desk, served as a web app from this repo since Nov 2026 (it was the claude.ai artifact
      content-engine/desk.html). Edit this file; desk/web.js stands in for the claude.ai runtime. -->
@@ -3651,7 +3651,7 @@ function drawHouse(ctx,W,H,c){const q=W/100,T=c.template,v=c.variant||"";ctx.tex
      if(L.box)boxText(ctx,L.text,{x:X,y:Y,w:Wd,h:Hd,family:fam,weight:wt,max:sz,min:mn,lh:L.lh||1.15,color:L.color||"#fff",box:L.box===true?HC.blue:L.box,align:L.align||"left",upper:!!L.upper,valign:L.valign||"top",italic:!!L.italic});
      else{const ser=/Roboto Serif/.test(fam)&&"letterSpacing"in ctx;if(ser)ctx.letterSpacing="-0.028em";fitBlock(ctx,L.text,{x:X,y:Y,w:Wd,h:Hd,family:fam,weight:wt,italic:!!L.italic,upper:!!L.upper,max:sz,min:mn,lh:L.lh||1.1,color:L.color||"#fff",hi:L.hi||"#6fa3ff",align:L.align||"left",valign:L.valign||"top"});if(ser)ctx.letterSpacing="0px"}}
    ctx.restore()});
-  if(c.credit){ctx.save();ctx.translate(W-1.3*q,3*q);ctx.rotate(Math.PI/2);ctx.font=`500 ${1.7*q}px Roboto`;ctx.fillStyle="rgba(255,255,255,.75)";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=.5*q;ctx.fillText("Photo: "+c.credit,0,0,H*.5);ctx.restore()}
+  if(c.credit){/* small and level in the bottom margin, under the logo (Chris, 22 Dec 2026), never turned on its side */ctx.save();ctx.font=`400 ${1.85*q}px Roboto`;ctx.textAlign="right";ctx.fillStyle="rgba(241,244,248,.62)";ctx.fillText((/^AI-generated/.test(c.credit)?"":"Photo: ")+c.credit,W-6*q,H-1.6*q,W-12*q);ctx.restore()}
   return}
  if(T==="story"){/* 9:16 Story frames (1080 × 1920): variant hook | poll | link | quote */
   if(P?.url){ph2(ctx,P,0,0,W,H,.3);fade(ctx,0,0,W,H,[[0,"rgba(0,0,0,.4)"],[.3,"rgba(0,0,0,.1)"],[.55,"rgba(0,0,0,.55)"],[1,"rgba(0,0,0,.9)"]])}
