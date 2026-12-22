@@ -325,10 +325,10 @@ const quiet = () => {};
   await P.publishFacebook({ pageId: '105', token: 'PAGE-TOKEN', text: 'Pray with us. https://cgo.ac/x', comment: '', urls: ['https://db.example/a.jpg'], fetchImpl: fp.fetchImpl });
   eq('photo post: unchanged, no link param', [fp.calls[0].path, 'link' in fp.calls[0].params], ['105/photos', false]);
 
-  // Stale drafts (Chris, 1 Dec): untouched 36 hours, time passed -> the Bin.
+  // Stale drafts (Chris, 1 Dec; 72 hours since 22 Dec): untouched, time passed -> the Bin.
   {
     const N = Date.parse('2026-12-01T12:00:00Z');
-    const old = '2026-11-29T12:00:00Z', fresh = '2026-12-01T00:00:00Z';
+    const old = '2026-11-27T12:00:00Z', fresh = '2026-12-01T00:00:00Z';
     const mk = (id, status, doc, extra = {}) => ({ id, team_id: 'uk', status, version: 1, doc, created_at: old, updated_at: old, updated_by: 'chris', ...extra });
     const cases = [
       ['old engine draft, time passed', mk('a', 'review', { posting: { suggestedAt: '2026-11-30T14:00:00Z' } }), true],
@@ -350,6 +350,8 @@ const quiet = () => {};
       ['no dates: never guess', mk('p', 'review', {}, { created_at: null, updated_at: null }), false],
     ];
     for (const [name, post, want] of cases) eq(`stale: ${name}`, P.staleDraft(post, N), want);
+    eq('stale: 60 hours untouched is not yet', P.staleDraft(mk('q', 'review', {}, { created_at: '2026-11-29T00:00:00Z', updated_at: '2026-11-29T00:00:00Z' }), N), false);
+    eq('clears at: 72 hours after the last touch, or its planned time if later', [P.clearsAt(mk('r', 'review', {}, { created_at: fresh, updated_at: fresh })), P.clearsAt(mk('s', 'review', { posting: { suggestedAt: '2026-12-09T09:00:00Z' } }, { created_at: fresh, updated_at: fresh })), P.clearsAt(mk('t', 'review', { own: { by: 'x' } }))], [Date.parse(fresh) + 72 * 3600e3, Date.parse('2026-12-09T09:00:00Z'), null]);
 
     const s9 = engine();
     s9.db.posts = cases.map(([, post]) => clone(post));
