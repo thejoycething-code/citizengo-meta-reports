@@ -1221,7 +1221,7 @@ async function engineSources(store, args, ctx0) {
     ok: true, team: teamId, since_days: days,
     ...(countries ? { countries_rule: CO.RULE, countries, country_groups: CO.groupsOf(countries), countries_resting: resting } : {}), ...(country ? { country } : {}),
     parliament: parliament.slice(0, 40), parliament_error: parliamentError, key_clips: keyClips, campaigns, kits, listening, ...more,
-    feasts_due: require('../lib/feasts').due({ tz: (teamById(ctx, teamId) || {}).tz || (CO.CFG.teams[teamId] || {}).tz || 'Europe/London', used }),
+    feasts_due: (() => { const F = require('../lib/feasts'); const tz = (teamById(ctx, teamId) || {}).tz || 'Europe/London'; return F.due({ tz, used: new Set([...used, ...F.covered(recent, { tz })]) }); })(),
     bare_drafts: CARDS.bare(await store.enginePosts({ team_ids: [teamId], statuses: ['review'], limit: 200 }).catch(() => [])),
     designs_due: VARIETY.due(await store.enginePosts({ team_ids: [teamId], limit: 200 }).catch(() => [])),
     video_limit: { base: VI.DAY_BASE, max: VI.DAY_MAX },

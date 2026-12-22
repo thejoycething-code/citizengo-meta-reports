@@ -37,3 +37,16 @@ t('shared Easter 2028 has no Orthodox duplicate', () => {
 });
 t('rule names every tradition', () => { for (const w of ['Catholic', 'Orthodox', 'Anglican', 'Protestant', 'evangelical']) assert.ok(F.RULE.includes(w)); });
 console.log(`${n}/${n} feast tests passed`);
+{
+  const posts = [
+    { id: 'uk-cal-20261225-christmas-day', status: 'review', doc: { title: 'Christmas Day', posting: { suggestedAt: '2026-12-25T09:00:00Z' } } },
+    { id: 'ie-20261221-st-stephens-day-shahzad', status: 'review', doc: { title: "St Stephen's Day", posting: { suggestedAt: '2026-12-26T12:00:00Z' } } },
+    { id: 'uk-20261228-innocents-binned', status: 'rejected', doc: { title: 'Holy Innocents', posting: { suggestedAt: '2026-12-28T12:00:00Z' } } },
+    { id: 'uk-20261219-netflix-body-christmas', status: 'review', doc: { title: 'Netflix Christmas', posting: { suggestedAt: '2026-12-23T14:00:00Z' } } },
+  ];
+  const c = F.covered(posts, { years: [2026, 2027] });
+  assert.deepStrictEqual([...c].sort(), ['feast:christmas:2026-12-25', 'feast:stephen:2026-12-26']);
+  const p = F.due({ now: Date.parse('2026-12-22T06:00:00Z'), used: c });
+  assert.deepStrictEqual(p[0].feasts.map((f) => f.key), ['innocents']);
+  console.log('covered: existing feast drafts are not written twice');
+}
