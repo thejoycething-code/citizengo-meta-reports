@@ -403,7 +403,9 @@
       if (up) { shade(0, 0, w, h * 0.62, [[0, 0.88], [0.25, 0.8], [1, 0]]); shade(0, h - 190, w, 190, [[0, 0], [1, 0.75]]); stack(M, T0, w - 2 * M, h * 0.42, fg, { max: 54 }); } else stack(M, h * 0.42, w - 2 * M, base - footH - 20 - h * 0.42, fg, { max: 54, at: 'bottom', before: (y) => { const t = Math.max(0, y - 150); shade(0, t, w, h - t, [[0, 0], [150 / (h - t), 0.72], [1, 0.95]]); } });
       garland(); foot(fg);
     } else if (L === 'split') {
-      const ph = Math.round(h * 0.53); rect(0, 0, w, h, g.bg); pic(P, 0, 0, w, ph); garland(ph); stack(M, ph + 26, w - 2 * M, colH(ph + 26), g, { max: cheer ? 66 : 48 }); foot(g);
+      // The words sit just above the button and the photo grows down to meet them, so a short headline leaves no empty band (Chris, 22 Dec 2026).
+      const ph0 = Math.round(h * 0.53), top = ph0 + 26; rect(0, 0, w, h, g.bg);
+      stack(M, top, w - 2 * M, colH(top), g, { max: cheer ? 66 : 48, at: 'bottom', before: (start) => { const ph = Math.max(ph0, Math.min(Math.round(h * 0.68), start - 26)); pic(P, 0, 0, w, ph); garland(ph); } }); foot(g);
     } else if (L === 'top') {
       const ph = Math.round(h * 0.5); rect(0, 0, w, h, g.bg); pic(P, 0, h - ph, w, ph); stack(M, T0, w - 2 * M, h - ph - T0 - 24, g, { max: 54 }); shade(0, h - 150 - barH, w, 150 + barH, [[0, 0], [1, 0.68]]); foot(fg);
     } else if (L === 'side') {
