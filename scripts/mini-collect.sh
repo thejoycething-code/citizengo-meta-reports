@@ -165,10 +165,6 @@ run_job() {
       fi
       node scripts/check-access-tokens.js --warn-days 21 --fail-days 7 || rc=1
       node scripts/check-x-health.js || rc=1
-      # Link in bio (22 Dec 2026): this week's new campaigns on every country
-      # page, and the email launch list fresh. Its own Asana task for Chris
-      # while something's wrong; it doesn't fail the watchdog (no extra DM).
-      node scripts/check-bio.js --task || true
       return $rc ;;
     *)
       echo "unknown job: $JOB"; return 2 ;;
