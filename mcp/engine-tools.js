@@ -1230,11 +1230,24 @@ async function engineSources(store, args, ctx0) {
     const status = Object.fromEntries((ids.length && store.petitionStatus ? await safe(() => store.petitionStatus({ ids }), []) : []).map((x) => [String(x.petition_id), x]));
     const campaigns = CO.campaignsFor(teamId, { email, social: social || [], status });
     country = CO.briefFor(t, { posts: await pagePosts(t), made: await madeThisWeek(t), campaigns });
+    // Its own Page's best hours (lib/besttimes.js), never failing the brief.
+    const BT = require('../lib/besttimes');
+    const fbId = ((t.accounts || []).find((a) => a.platform === 'facebook' && a.page_id) || {}).page_id;
+    if (fbId) {
+      const tz = t.tz || 'Europe/London';
+      const [fbRows, igRows] = await Promise.all([
+        safe(() => store.searchPosts({ page_id: fbId, since: new Date(Date.now() - 90 * 864e5).toISOString(), limit: 200 }), []),
+        safe(() => store.igAudience({ page_id: fbId }), []),
+      ]);
+      const fb = BT.facebook(fbRows, tz), ig = BT.instagram(igRows, tz);
+      if (fb || ig) country.best_times = { tz, facebook: fb, instagram: ig };
+    }
   }
   return json({
     ok: true, team: teamId, since_days: days,
     ...(countries ? { countries_rule: CO.RULE, countries, country_groups: CO.groupsOf(countries), countries_resting: resting } : {}), ...(country ? { country } : {}),
     parliament: parliament.slice(0, 40), parliament_error: parliamentError, key_clips: keyClips, campaigns, kits, listening, ...more,
+    milestones: await (async () => { const M = require('../lib/milestones'); const mine = M.teamPetitions(recent); const ids = Object.keys(mine); if (!ids.length || !store.petitionStatus) return []; return M.due(await safe(() => store.petitionStatus({ ids }), []), mine, { used }); })(),
     feasts_due: (() => { const F = require('../lib/feasts'); const tz = (teamById(ctx, teamId) || {}).tz || 'Europe/London'; return F.due({ tz, used: new Set([...used, ...F.covered(recent, { tz })]) }); })(),
     bare_drafts: CARDS.bare(await store.enginePosts({ team_ids: [teamId], statuses: ['review'], limit: 200 }).catch(() => [])),
     designs_due: VARIETY.due(await store.enginePosts({ team_ids: [teamId], limit: 200 }).catch(() => [])),
@@ -1243,6 +1256,8 @@ async function engineSources(store, args, ctx0) {
       ...(countries && countries.length ? ['Every country: see countries_rule at the top (draft for every team in countries after UK and Scotland, each from its own engine_sources call).'] : []),
       'The Bin is not feedback (Chris, 22 Dec 2026): binned and auto-cleared drafts carry no reasons. Do not read the Bin, rejected or archived posts, or their reasons to decide what to draft, and do not avoid a topic, angle or format because a draft of it was binned. Use them only to avoid repeating a post already drafted.',
       require('../lib/feasts').RULE,
+      require('../lib/milestones').RULE,
+      require('../lib/besttimes').RULE,
       'In English (Chris, 22 Dec 2026): every draft whose words are not in English also carries doc.english = { from: "<language>", facebook, instagram, x }: a faithful plain English translation of each platform\'s text (an X thread as an array), for the desk to read beside the preview. It is never posted; the post keeps its own language.',
       ...CARDS.RULES,
       'Check facts yourself (every run, every draft, Chris 1 Dec): before saving, open the source of each claim and confirm it there; only a claim you could not confirm goes in facts with status "check". Go to the ORIGINAL: when a page quotes or reports another outlet ("told the Disability News Service", "according to the BBC"), follow its link and check the words in that article; a number goes back to the primary release (Hansard, Commons Votes API, ONS, the FOI reply, the judgment). Quotes must match word for word, the speaker and role must match, and reported speech stays reported speech. Confirmed: status "verified", url = the page you checked it on (the original, not the page that quoted it), source = "Checked <date> against <outlet>, <date of piece>: \'<the exact words found>\'". Wrong: fix the words in every platform, the card and cardOptions, then verify the corrected claim. Use free, public pages only; a paywall, login, block or captcha means you stop for that claim (never work around one) and leave it "check" with source saying why ("DNS article paywalled", "no original found; only Right To Life UK quoting it"). Say in the run summary how many facts you checked yourself and how many are left for a person.',
