@@ -12,6 +12,8 @@
 const E = require('../lib/engine');
 const H = require('../lib/handoff');
 const VI = require('../lib/video-ideas');
+const CARDS = require('../lib/cards');
+const PHOTOS = require('../lib/photos');
 const T = require('../lib/tracked');
 const copilot = require('../lib/copilot');
 const PS = require('../lib/post-signups');
@@ -242,7 +244,7 @@ async function engineCreate(store, args, { who }) {
   if (team === 'uk' && args.doc && args.doc.account === 'scotland' && teamById(ctx, 'scotland')) team = 'scotland';
   if (!teamById(ctx, team)) throw err('No such team.', 'ENGINE_NOT_FOUND');
   if (!E.canEditTeam(ctx, team)) throw err('You can only add posts to your own teams.', 'ENGINE_NOT_MEMBER');
-  const doc = VI.applyToDoc(args.doc && typeof args.doc === 'object' ? args.doc : {}, teamById(ctx, team));
+  let doc = VI.applyToDoc(args.doc && typeof args.doc === 'object' ? args.doc : {}, teamById(ctx, team));
   // Standalone video ideas: up to 3 a day, up to 7 from two or more kinds of source (Chris, 12 Nov).
   if (doc.videoIdea && doc.videoIdea.standalone !== false) {
     const since = new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00Z').toISOString();
@@ -251,13 +253,40 @@ async function engineCreate(store, args, { who }) {
     const why = doc.kit ? null : VI.dayLimit(today, doc.videoIdea);
     if (why) throw err(why, 'ENGINE_LIMIT');
   }
+  // The approved designs, photos found for them, and the card check (Chris, 22
+  // Dec 2026), on the engine's own drafts only. A fault here never costs a draft.
+  let cardNotes = [];
+  if (Array.isArray(doc.cardOptions) && !doc.own && !args.source_post) {
+    try {
+      const ready = await CARDS.prepare(doc, { team, posts: await store.enginePosts({ team_ids: [team], limit: 200 }), opts: store.photoOpts || {} });
+      doc = ready.doc; cardNotes = ready.notes;
+    } catch (e) { console.error('card prepare:', e.message); cardNotes = ['The card check could not run, so the cards were saved as written.']; }
+  }
   const id = String(args.id || newId(team)).replace(/[^a-z0-9-]/gi, '-').slice(0, 120);
   const row = await store.engineInsertPost({
     id, team_id: team, status: 'review', title: String(doc.title || ''), post_at: E.postAt(doc), doc,
     source_team: args.source_team || null, source_post: args.source_post || null, created_by: who, updated_by: who,
   });
   await store.engineEvent({ post_id: id, team_id: team, who, action: 'create', detail: { source_team: args.source_team || null, source_post: args.source_post || null } });
-  return json({ ok: true, post: row });
+  return json({ ok: true, post: row, ...(cardNotes.length ? { card_notes: cardNotes } : {}) });
+}
+
+// Photos that fit a card, for the morning run to look at and choose from.
+async function enginePhotos(store, args, { who }) {
+  const ctx = await context(store, who);
+  const team = String(args.team || '');
+  if (!teamById(ctx, team)) throw err('No such team.', 'ENGINE_NOT_FOUND');
+  if (!E.canEditTeam(ctx, team)) throw err('You are not in that team.', 'ENGINE_NOT_MEMBER');
+  const q = String(args.q || '').trim(), person = String(args.who || '').trim();
+  if (!q && !person) throw err('Say what the picture should show (q), or who (who).', 'ENGINE_LIMIT');
+  const posts = await store.enginePosts({ team_ids: [team], limit: 200 });
+  if (args.keep) {
+    const p = (await PHOTOS.find({ q, who: person, team, posts, numbers: String(args.numbers || ''), limit: 20 }, store.photoOpts || {})).photos.find((x) => x.src === args.keep);
+    if (!p) throw err('That photo is not in the results any more. Search again.', 'ENGINE_NOT_FOUND');
+    return json({ ok: true, photo: await PHOTOS.keep(p, store.photoOpts || {}) });
+  }
+  const r = await PHOTOS.find({ q, who: person, team, posts, numbers: String(args.numbers || ''), limit: Math.min(20, Number(args.limit) || 8) }, store.photoOpts || {});
+  return json({ ok: true, ...r, note: 'Look at the pictures before choosing. Then call again with the same q or who and keep = its src: the photo that comes back goes straight into the card. skipped = used by this team in the last 45 days.' });
 }
 
 // "Copy as an idea to Germany": any post the person can see (their own team's,
@@ -1164,6 +1193,7 @@ async function engineSources(store, args, ctx0) {
     video_limit: { base: VI.DAY_BASE, max: VI.DAY_MAX },
     rules: [
       ...(countries && countries.length ? ['Every country: see countries_rule at the top (draft for every team in countries after UK and Scotland, each from its own engine_sources call).'] : []),
+      ...CARDS.RULES,
       'Check facts yourself (every run, every draft, Chris 1 Dec): before saving, open the source of each claim and confirm it there; only a claim you could not confirm goes in facts with status "check". Go to the ORIGINAL: when a page quotes or reports another outlet ("told the Disability News Service", "according to the BBC"), follow its link and check the words in that article; a number goes back to the primary release (Hansard, Commons Votes API, ONS, the FOI reply, the judgment). Quotes must match word for word, the speaker and role must match, and reported speech stays reported speech. Confirmed: status "verified", url = the page you checked it on (the original, not the page that quoted it), source = "Checked <date> against <outlet>, <date of piece>: \'<the exact words found>\'". Wrong: fix the words in every platform, the card and cardOptions, then verify the corrected claim. Use free, public pages only; a paywall, login, block or captcha means you stop for that claim (never work around one) and leave it "check" with source saying why ("DNS article paywalled", "no original found; only Right To Life UK quoting it"). Say in the run summary how many facts you checked yourself and how many are left for a person.',
       `Video ideas: up to ${VI.DAY_BASE} a day, and up to ${VI.DAY_MAX} when there is good enough content from at least two kinds of source (parliament, campaign, news, own). Give every video idea its videoIdea.source; engine_create refuses beyond the limit.`,
       'Existing footage is welcome: put it in videoIdea.footage [{ url, from, to, who, title }] and use route clip. Parliament footage stays fair and in context: no cuts that change meaning, no mocking.',
@@ -1171,9 +1201,9 @@ async function engineSources(store, args, ctx0) {
       'A speech from parliament becomes a post with doc.source (kind parliament, ref, who, party, title, quote, dated, place) and, when it would work as one, a video idea (standalone: false, same source). Whether the post backs or challenges the speaker follows from what they said and our position on the issue; never attack the person.',
       'Listening (every run): each listening.signals item is a candidate draft. Opponent posts, ad bursts and converging opponent pushes get a counter with facts (title "Counter: <who>: <one line>"), never quoting or linking the opponent; ally posts get a rework in our own words (title "Rework: <who>: <one line>"); a gap gets a post on that topic (title "Gap: <topic>"). Use the signal\'s petition as the ask when it fits; skip a signal when last shows a post on that topic in the last 2 days unless the story is new; a desk request already filed for it wins. A climbing petition on our side can be a share; opponents_news is context only, never linked. Say in the summary how many signals there were and which became drafts.',
       'Petitions near 100,000 (listening.petitions_near_100k): draft one post for each. If the petition is on our side, a push to get it over the line (at 100,000 signatures Parliament considers it for a debate) with its link, title "Petition push: <title>". If it is against us, a post making our case on the issue, never linking or naming the petition as a target, title "Answer: <title>". Give the post doc.source = { kind: "parliament", ref (the item\'s ref), title, url }, so it is never drafted twice.',
-      'Quote cards for news (D1): a news draft built on a named person\'s words (a peer, a doctor, a regulator, a church leader) gets a quote card: card template "duo" with variant "top" (kicker = who they are in a few words, quote = their exact words, cut only at the end, name and role), plus "ig1d" with the impact phrase highlighted in cardOptions. The words are copied from the source and checked against the original before saving (see Check facts yourself). Use an official portrait (members-api.parliament.uk) only for a parliamentarian; otherwise a photo note, never a stand-in face.',
-      'Then and now (D2, then_and_now): each item pairs a speech this week with the same member\'s earlier words on the same issue from the official record. Draft one only when the two clearly differ (a changed position, or a promise against what they now back); if they say the same thing, skip it. Card template "beforeafter" with a REAL date on both sides and the exact words, each linked in facts. Fair and in context: no cuts that change meaning, never mock the person. doc.source = { kind: "parliament", ref (the item\'s ref), who, party, place, dated (now), quote (now), title: "Then and now" }. At most one a day.',
-      'Bill explainers (D3, bills): for a Bill the team campaigns on (a live petition about it, or a post naming it in the last 60 days; a draft Bill under scrutiny counts too, with ref "explainer:draft-<short-name>:<stage>"), make one explainer carousel: card template "carousel" with 5 "ig1d" slides (what the Bill says, what it would mean, who is warning, where it is in Parliament now with the stage, what you can do with the petition ask), altTexts one per slide, type "Explainer". doc.source = { kind: "parliament", ref (the item\'s ref), title (the Bill), url }. The ref carries the stage, so a Bill that moves on gets a fresh one. At most one a day; Bills nobody campaigns on are skipped.',
+      'Quote cards for news (D1): a news draft built on a named person\'s words (a peer, a doctor, a regulator, a church leader) gets a quote card: layout "side" with a photo of them, or "type" in italic without one (headline = their exact words in quote marks, cut only at the end; name and role), plus one other layout in cardOptions. The words are copied from the source and checked against the original before saving (see Check facts yourself). Ask for the photo with photoNeed { who }; never a stand-in face.',
+      'Then and now (D2, then_and_now): each item pairs a speech this week with the same member\'s earlier words on the same issue from the official record. Draft one only when the two clearly differ (a changed position, or a promise against what they now back); if they say the same thing, skip it. Layout "duo" (first and second, each starting with its REAL date, then the exact words), each linked in facts. Fair and in context: no cuts that change meaning, never mock the person. doc.source = { kind: "parliament", ref (the item\'s ref), who, party, place, dated (now), quote (now), title: "Then and now" }. At most one a day.',
+      'Bill explainers (D3, bills): for a Bill the team campaigns on (a live petition about it, or a post naming it in the last 60 days; a draft Bill under scrutiny counts too, with ref "explainer:draft-<short-name>:<stage>"), make one explainer carousel: card template "carousel" with 5 "cgo" slides in different layouts (what the Bill says, what it would mean, who is warning, where it is in Parliament now with the stage, what you can do with the petition ask), altTexts one per slide, type "Explainer". doc.source = { kind: "parliament", ref (the item\'s ref), title (the Bill), url }. The ref carries the stage, so a Bill that moves on gets a fresh one. At most one a day; Bills nobody campaigns on are skipped.',
       'Have your say (D4, have_your_say): for an open government consultation or committee call for evidence on our issues, when say is "opened" (first week) or "closing" (last week), draft a post saying what it is about, who is asking, the closing date and how to respond (the url). Neutral on facts, clear on our view; never tell people what to write word for word. A live petition on the same issue can be the first comment. doc.source = { kind: "parliament", ref (the item\'s ref), title, url, dated (closes) }. title "Have your say: <title>".',
       'Quiet petitions (D5, quiet_petitions): each is a live petition of ours still gaining signatures with no post for 14 days or more. Draft one post for each with that petition as the ask (doc.action with petitionId, title, url, signatures), a fresh angle, not a repeat of the last post. doc.source = { kind: "campaign", ref (the item\'s ref), title, url, petition (its id) }.',
       'Campaign kits: draft every post and video in the kit with doc.kit = { id, name, step } (kit posts do not count toward the daily video limit), then mark the kit drafted with engine_desk_docs put (collection kits, merge, data { status: "drafted", drafted_at }).',
@@ -2816,6 +2846,7 @@ const ENGINE_TOOLS = [
   { name: 'engine_trash', description: "Content Engine: the desk's bin of rejected posts for one of your teams. action count (default) says how many the morning run has already learnt from (ready) and how many are newer (waiting); action empty archives the ready ones: they leave the desk but the morning run still reads them like rejected posts.", inputSchema: obj({ team: { type: 'string' }, action: { type: 'string', enum: ['count', 'empty'] } }, ['team']), handler: engineTrash },
   { name: 'engine_status', description: 'Content Engine: approve (schedules it; needs publishing rights for every Facebook and Instagram account), hold, changes (needs a note), reject, reopen, or mark as posted (it went out) a post.', inputSchema: obj({ id: { type: 'string' }, version: { type: 'number' }, action: { type: 'string', enum: ['approve', 'hold', 'changes', 'reject', 'reopen', 'posted'] }, note: { type: 'string' }, reasons: { type: 'array', items: { type: 'string' } } }, ['id', 'version', 'action']), handler: engineStatus },
   { name: 'engine_create', description: 'Content Engine: add a new post to Review in one of your teams (the daily engine, "Rework for…" and imports use this). A video idea people make with their own Claude: doc.videoIdea = { standalone (true: its own idea in For review; false: an optional video version of this draft), route (make: animated words Claude renders as an MP4; film: Claude writes the shoot; clip: cut from existing footage), seconds (6-60), beats [{ text (*word* = highlight), secs, look (plain|blue), shot }], ask, notes, source { kind parliament|campaign|news|own, title, who, quote, url, dated, place, petition }, footage [{ url (https), from, to (h:mm:ss), who, title, note, rights_ok }] }. The engine writes the copy-ready prompts; footage also becomes the post videoSuggestions so the desk can ask the Mini to cut it. Standalone video ideas: up to 3 a day per team, up to 7 when they come from at least two kinds of source (refused beyond that); kit posts (doc.kit) do not count. A post from Parliament carries doc.source the same shape as videoIdea.source.', inputSchema: obj({ team: { type: 'string' }, doc: { type: 'object' }, id: { type: 'string' }, source_team: { type: 'string' }, source_post: { type: 'string' } }, ['team', 'doc']), handler: engineCreate },
+  { name: 'engine_photos', description: 'Content Engine: find a photograph for a card. q (English: what the picture should show) or who (a named person; only pictures of that person come back). Looks in our own event photos, Wikimedia Commons, the UK Parliament portraits and Openverse (free licences that allow cropping and text only), leaving out pictures the team used in the last 45 days. numbers: figures the post is about, so a petition box showing its number can match. keep (a src from the results, same q or who) stores a copy and returns the photo ready for the card, with its credit.', inputSchema: obj({ team: { type: 'string' }, q: { type: 'string' }, who: { type: 'string' }, numbers: { type: 'string' }, keep: { type: 'string' }, limit: { type: 'number' } }, ['team']), handler: enginePhotos },
   { name: 'engine_copy', description: 'Content Engine: copy a post you can see (yours, or another team\'s scheduled or posted one) into one of your teams as a new draft in Review.', inputSchema: obj({ id: { type: 'string' }, to_team: { type: 'string' } }, ['id', 'to_team']), handler: engineCopy },
   { name: 'engine_requests', description: 'Content Engine Plan: the "draft this for that date" requests for one of your teams (open and drafted by default), optionally between from and to (YYYY-MM-DD).', inputSchema: obj({ team: { type: 'string' }, status: { type: 'string', enum: ['open', 'drafted', 'cancelled'] }, from: { type: 'string' }, to: { type: 'string' } }, ['team']), handler: engineRequests },
   { name: 'engine_request', description: 'Content Engine Plan: ask the daily engine to draft a post for a date (action create: team, for_date YYYY-MM-DD, title, optional angle, source key_date or idea), cancel an open request (action cancel: id), or record that it was drafted (action drafted: id, post_id).', inputSchema: obj({ action: { type: 'string', enum: ['create', 'cancel', 'drafted'] }, id: { type: 'number' }, team: { type: 'string' }, for_date: { type: 'string' }, title: { type: 'string' }, angle: { type: 'string' }, source: { type: 'string', enum: ['key_date', 'idea', 'evergreen'] }, evergreen_id: { type: 'number' }, post_id: { type: 'string' } }, ['action']), handler: engineRequest },

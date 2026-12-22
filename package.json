@@ -78,6 +78,7 @@
     "test:adspend": "node scripts/test-adspend.js",
     "test:clip-queue": "node scripts/test-clip-queue.js",
     "test:av-sync": "node scripts/test-av-sync.js",
-    "test:live-desk": "node scripts/test-live-desk.js"
+    "test:live-desk": "node scripts/test-live-desk.js",
+    "test:cards": "node scripts/test-cards.js"
   }
 }

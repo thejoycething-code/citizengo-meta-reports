@@ -1,0 +1,13 @@
+{
+  "why": "Our own event photos already kept in desk-assets (Flickr albums and Drive campaign folders), first choice for any card (Chris, 22 Dec 2026). shows: words or numbers printed in the picture, so a photo of one petition's box is never put on another petition's post. Paths are in the public desk-assets bucket.",
+  "photos": [
+    { "path": "legacy/017a48e5f4d174adca16be8f70c05d47", "alt": "CitizenGO supporters delivering a petition at City Hall, London", "tags": "city hall london mayor sadiq khan petition delivery", "teams": ["uk"] },
+    { "path": "legacy/eef70754dde55bf8af2fdd0d9efdd083", "alt": "CitizenGO at the door of 10 Downing Street with a petition box", "shows": "52,420", "tags": "downing street number 10 petition delivery assisted suicide care", "teams": ["uk"] },
+    { "path": "legacy/795ecdb21cd07eb8319d3799df092212", "alt": "Pro-life supporters outside Belfast City Hall", "tags": "belfast northern ireland pro-life witness abortion", "teams": ["uk", "ie"] },
+    { "path": "legacy/c6ff380b84f37ca1d2abd2afc2184b8b", "alt": "CitizenGO supporters holding signs in New York", "tags": "new york united nations un bachelet protest signs", "teams": ["uk", "global", "us", "uses"] },
+    { "path": "legacy/f38d92e7cb9c52354bf96ce5325c0f8b", "alt": "Crowds at the March for Life in London", "tags": "march for life london pro-life abortion crowd", "teams": ["uk"] },
+    { "path": "legacy/e3622049d05a19134cf8d199264d070e", "alt": "CitizenGO's Alexandra speaking to March for Life UK in Parliament Square", "tags": "march for life london parliament square speech pro-life abortion", "teams": ["uk"] },
+    { "path": "legacy/352536905f949637a552c61fe3dae01c", "alt": "Petition delivery outside Colchester City Council", "shows": "27,264", "tags": "colchester council church bread of life pastor clayden petition delivery", "teams": ["uk"] },
+    { "path": "legacy/713c23bd46eb741c56d7bcd49212108f", "alt": "Pastor Stephen Clayden holding a petition box outside Colchester City Council", "shows": "27,264", "tags": "colchester council church bread of life pastor clayden petition delivery", "teams": ["uk"] }
+  ]
+}
