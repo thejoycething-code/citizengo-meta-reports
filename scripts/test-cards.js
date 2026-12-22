@@ -18,6 +18,8 @@ const codes = (c) => C.check(c).map((i) => `${i.code}:${i.field}`);
 const cgo = (o) => ({ template: 'cgo', ...o });
 const jpg = (title, o = {}) => ({ index: o.index || 1, title: `File:${title}.jpg`, imageinfo: [{ url: `https://upload.example/${encodeURIComponent(title)}.jpg`, thumburl: `https://upload.example/1920-${encodeURIComponent(title)}.jpg`, width: o.width || 3000, height: 2000, mime: o.mime || 'image/jpeg', descriptionurl: `https://commons.example/${encodeURIComponent(title)}`, extmetadata: { LicenseShortName: { value: o.lic || 'CC BY 2.0' }, Artist: { value: '<a href="x">Ann Photographer</a>' }, ImageDescription: { value: o.desc || title } } }] });
 const web = (routes) => async (url) => { const k = Object.keys(routes).find((r) => url.includes(r)); return { ok: !!k, json: async () => (k ? routes[k] : null) }; };
+const V = require('../lib/variety');
+const PP = require('../lib/papers');
 const save = async (u) => { if (/broken|ThreeFour/.test(u)) throw new Error('no'); return { url: `https://x.supabase.co/storage/v1/object/public/desk-assets/desk/2026-12/${Buffer.from(u).toString('hex').slice(-12)}.jpg` }; };
 
 (async () => {
@@ -95,9 +97,9 @@ const save = async (u) => { if (/broken|ThreeFour/.test(u)) throw new Error('no'
     { id: 'c', label: 'Old', card: { template: 'vigil', headline: 'RACHEL WEEPING FOR HER *CHILDREN*' } },
   ] };
   let out = await L.prepare(doc, { team: 'uk', posts: [], opts });
-  eq('photo found, copied and credited; bad option out; old design redrawn', [out.doc.cardOptions.map((o) => o.id), out.doc.card.photo.src, out.doc.card.photo.credit, out.doc.card.photoNeed, out.doc.cardOptions[1].card.headline], [['a', 'c'], 'commons:Candle in a dark church', 'Ann Photographer, CC BY 2.0', undefined, 'Rachel weeping for her children']);
+  eq('photo found, copied and credited; bad option out; old design redrawn', [out.doc.cardOptions.map((o) => o.id), out.doc.card.photo.src, out.doc.card.photo.credit, out.doc.card.photoNeed, out.doc.cardOptions[1].card.headline], [['a', 'c', 'cycle'], 'commons:Candle in a dark church', 'Ann Photographer, CC BY 2.0', undefined, 'Rachel weeping for her children']);
   eq('the other finds are one tap away', out.doc.card.photoOptions.length, 3);
-  eq('the photo is listed as a fact to check', [out.doc.facts.length, out.doc.facts[0].status], [1, 'check']);
+  eq('each option takes its own photo, and each is listed as a fact to check', [out.doc.facts.length, out.doc.facts[0].status], [2, 'check']);
   eq('the notes say what happened', out.notes.map((n) => n.split(':')[0]), ['Fresh', 'Old']);
   eq('the draft passed in is not changed', [doc.cardOptions.length, !!doc.cardOptions[0].card.photo], [3, false]);
   out = await L.prepare(doc, { team: 'uk', opts: { fetchImpl: async () => { throw new Error('down'); }, save } });
@@ -108,9 +110,70 @@ const save = async (u) => { if (/broken|ThreeFour/.test(u)) throw new Error('no'
   eq('no good card left: the post still gets one', [out.doc.card.template, out.doc.card.headline, C.check(out.doc.card).length], ['cgo', 'Good words here.', 0]);
   out = await L.prepare({ title: 'T', cardOptions: [{ id: 'x', card: cgo({ layout: 'type', headline: 'Podpisz petycję dziś', button: '15 958 podpisów', buttonStyle: 'sign' }) }] }, { team: 'pl', opts });
   eq('an English signature line never lands on a Polish card', out.doc.card.buttonStyle, 'solid');
+  // every approved design takes its turn
+  eq('all 247 approved designs are there, each with a known layout', [V.DESIGNS.length, new Set(V.DESIGNS.map((d) => d.id)).size, V.DESIGNS.every((d) => V.KINDS[d.kind] && (d.slides || [d.layout]).every((l) => C.LAYOUTS[l]))], [247, 247, true]);
+  const seenIds = new Set(); let hist = [];
+  for (let day = 0; day < 8; day++) { const dueNow = V.due(hist, 3)[V.KINDS.petition].map((x) => x.split(':')[0]); dueNow.forEach((id) => seenIds.add(id)); hist = hist.concat(dueNow.map((id, i) => ({ created_at: new Date(Date.UTC(2026, 11, 1 + day, i)).toISOString(), doc: { card: { template: 'cgo', layout: 'type', design: id } } }))); }
+  eq('petition designs all come round before any comes back', V.DESIGNS.filter((d) => d.kind === 'petition').every((d) => seenIds.has(d.id)), true);
+  const base = cgo({ layout: 'split', headline: 'Don’t make criminals of parents', button: 'Sign the petition', photo: { url: 'https://p/1.jpg' } });
+  const next = V.another(base, { type: 'Campaign' }, [], [base]);
+  eq('another design: same words, another look, passes the check', [next.headline, next.button, next.photo.url, V.looks(next) !== V.looks(base), V.known(next.design), C.check(next).length], [base.headline, base.button, 'https://p/1.jpg', true, true, 0]);
+  eq('rotation never adds confetti, or drops a figure', [V.another(cgo({ layout: 'type', headline: 'Pray for the bereaved tonight' }), { type: 'Calendar' }, []).cheer, V.another(cgo({ layout: 'big', number: '27,264', headline: 'names carried by hand' }), { type: 'Campaign' }, []).number], [undefined, '27,264']);
+  const led = (n) => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, created_at: new Date(Date.UTC(2026, 11, 20, i)).toISOString(), doc: { card: base } }));
+  out = await L.prepare({ type: 'Campaign', cardChoice: 'a', cardOptions: [{ id: 'a', card: base }] }, { posts: led(2), opts });
+  eq('a look led with twice gives way to the next one', [out.doc.cardChoice, V.looks(out.doc.card) === V.looks(base)], ['cycle', false]);
+  out = await L.prepare({ type: 'Campaign', cardChoice: 'a', cardOptions: [{ id: 'a', card: base }] }, { posts: led(1), opts });
+  eq('otherwise the run keeps its choice', out.doc.cardChoice, 'a');
+
+  // one-off designs in the house look
+  const logo = { type: 'logo', x: 77, y: 114, w: 17, variant: 'neg' }, words = (o) => ({ type: 'text', text: 'One empty chair at the table', font: 'robotoserif', size: 11, x: 6, y: 20, w: 80, h: 50, color: '#F4F7FB', ...o });
+  const uni = (...layers) => ({ template: 'free', unique: true, bg: '#4285F4', layers });
+  eq('a unique design in the house look passes', codes(uni(words(), logo)), []);
+  eq('one that is not ours is caught', [codes(uni(words({ font: 'anton' }), logo)), codes(uni(words())), codes(uni(words({ x: 1 }), logo)), codes(uni(words({ text: 'ONE EMPTY CHAIR AT THE TABLE' }), logo))], [['font:layers'], ['logo:layers'], ['edge:layers'], ['caps:layers']]);
+
+  // Pexels and Pixabay
+  const px = { photos: [{ id: 1, width: 3000, height: 2000, url: 'https://www.pexels.com/photo/1', alt: 'Empty wooden pews in a church', photographer: 'Jo', src: { large2x: 'https://images.pexels.com/1.jpg' } }, { id: 2, width: 3000, height: 2000, url: 'u', alt: 'Woman praying in a church', photographer: 'Al', src: { large2x: 'https://images.pexels.com/2.jpg' } }, { id: 3, width: 3000, height: 2000, url: 'u', alt: '', photographer: 'Al', src: { large2x: 'https://images.pexels.com/3.jpg' } }] };
+  const pb = { hits: [{ id: 7, pageURL: 'https://pixabay.com/7', tags: 'church, pews', user: 'sam', largeImageURL: 'https://pixabay.com/get/7.jpg' }, { id: 8, pageURL: 'x', tags: 'church, ai generated', user: 'sam', largeImageURL: 'https://pixabay.com/get/8.jpg' }] };
+  const kOpts = { pexelsKey: 'k1', pixabayKey: 'k2', fetchImpl: web({ 'api.pexels.com': px, 'pixabay.com/api': pb }) };
+  eq('Pexels: nobody in the picture; Pixabay: nothing made by AI', (await PH.find({ q: 'empty church pews', team: 'uk' }, kOpts)).photos.filter((p) => p.source !== 'own').map((p) => [p.src, p.credit]), [['pexels:1', 'Jo, Pexels'], ['pixabay:7', 'sam, Pixabay']]);
+  eq('without keys neither is asked', (await PH.find({ q: 'empty church pews', team: 'uk' }, { fetchImpl: kOpts.fetchImpl })).photos.filter((p) => p.source !== 'own').length, 0);
+  const mem = {}, cache = { get: async (k) => mem[k] || null, set: async (k, value) => { mem[k] = { value, computed_at: new Date().toISOString() }; } }; let asked = 0;
+  const count = { ...kOpts, cache, fetchImpl: async (u) => { if (/pixabay/.test(u)) asked++; return kOpts.fetchImpl(u); } };
+  await PH.fromPixabay({ q: 'church pews' }, count); await PH.fromPixabay({ q: 'church pews' }, count);
+  eq('a Pixabay search is kept for a day, and no key is stored', [asked, /k1|k2/.test(JSON.stringify(mem))], [1, false]);
+
+  // front pages
+  const item = (id, pic) => `<item><title>Edition ${id}</title><link>https://www.tomorrowspapers.co.uk/${id}/</link><content:encoded><![CDATA[<img src="${pic}">]]></content:encoded></item>`;
+  const up1 = 'https://www.tomorrowspapers.co.uk/wp-content/uploads/2026/12/2026-12-22-2bf61a.jpg', feed = `<rss>${item('2026-12-22-2bf61a', up1)}${item('2026-12-22-aaaaaa', 'https://evil.example/x.jpg')}</rss>`;
+  const st = { v: null, async engineCacheGet() { return this.v && { value: JSON.parse(JSON.stringify(this.v)) }; }, async engineCacheSet(k, v) { this.v = v; } };
+  const paperNow = Date.parse('2026-12-22T00:25:00Z'), gOpts = { fetchImpl: async () => ({ ok: true, text: async () => feed }), save, now: paperNow };
+  const g1 = await PP.grab(st, gOpts), g2 = await PP.grab(st, gOpts);
+  eq('front pages: kept once, only from the paper site', [g1.added, g2.added, st.v.pages.length, st.v.pages[0].date], [1, 0, 1, '2026-12-22']);
+  await PP.name(st, '2026-12-22-2bf61a', { outlet: 'The Daily Telegraph', headline: 'A headline' }); await PP.grab(st, gOpts);
+  eq('a name read off the page is remembered', st.v.pages[0].outlet, 'The Daily Telegraph');
+  out = await L.prepare({ cardOptions: [{ id: 'a', card: cgo({ layout: 'page', headline: 'What the front page leaves out', paper: '2026-12-22-2bf61a' }) }], cardChoice: 'a' }, { team: 'uk', opts: { save, papers: st.v.pages } });
+  eq('a card asking for a page gets it, credited and dated', [out.doc.card.layout, !!out.doc.card.page.url, out.doc.card.outlet, out.doc.card.dated], ['page', true, 'The Daily Telegraph', '22 December 2026']);
+  await PP.grab(st, { ...gOpts, fetchImpl: async () => ({ ok: false, status: 500 }) });
+  eq('a feed that is down loses nothing', [st.v.pages.length, st.v.error], [1, 'the feed answered 500']);
+  await PP.grab(st, { ...gOpts, now: paperNow + 20 * 864e5, fetchImpl: async () => ({ ok: true, text: async () => '' }) });
+  eq('after 14 days a page leaves the list', st.v.pages.length, 0);
+
+  // an older draft whose post says what its picture should show
+  out = await L.prepare({ type: 'Campaign', photoNeed: { q: 'candle dark church' }, cardChoice: 'a', cardOptions: [{ id: 'a', card: { template: 'ig1d', headline: 'THE TALKS ARE BACK' } }, { id: 'b', card: { template: 'duo', quote: 'We need time.', name: 'The minister' } }] }, { opts });
+  eq('doc.photoNeed pictures a plain card, never somebody else\'s quote', [out.doc.cardOptions[0].card.layout, !!out.doc.cardOptions[0].card.photo, !!out.doc.cardOptions[1].card.photo], ['split', true, false]);
+  eq('strict: a label we cannot write properly is left off', [C.sentence('PARLIAMENT HOUSE, CANBERRA', ['A baby is a patient.'], 'en', { short: true, strict: true }), C.sentence('PARLIAMENT HOUSE, CANBERRA', ['At Parliament House, Canberra, today.'], 'en', { short: true, strict: true })], ['', 'Parliament House, Canberra']);
+  eq('strangers are passed over unless the request asks for people', [(await PH.find({ q: 'church candle', team: 'uk' }, { fetchImpl: web({ 'commons.wikimedia': { query: { pages: [{ title: 'File:Woman with church candle.jpg', imageinfo: [{ mime: 'image/jpeg', width: 2000, height: 1500, url: 'https://c/w.jpg', extmetadata: { LicenseShortName: { value: 'CC0' } } }] }] } } }) })).photos.filter((p) => p.source === 'commons').length], [0]);
+
+  // old drafts in Review
+  const olds = [{ id: 'o1', team_id: 'uk', status: 'review', version: 3, title: 'T', created_at: '2026-12-21T08:00:00Z', doc: { type: 'Campaign', platforms: { facebook: 'The talks are back.' }, cardChoice: 'a', card: { template: 'ig1d', headline: 'THE TALKS ARE BACK' }, cardOptions: [{ id: 'a', card: { template: 'ig1d', headline: 'THE TALKS ARE BACK' } }] } },
+    { id: 'o2', team_id: 'uk', status: 'review', version: 1, doc: { own: true, card: { template: 'ig1d', headline: 'MINE' }, cardOptions: [{ id: 'a', card: { template: 'ig1d' } }] } }, { id: 'o3', team_id: 'uk', status: 'scheduled', version: 1, doc: { card: { template: 'ig1d', headline: 'X' }, cardOptions: [{ id: 'a', card: { template: 'ig1d' } }] } }];
+  const wrote = [], db = { enginePosts: async (q) => olds.filter((p) => !q.statuses || q.statuses.includes(p.status)), engineUpdatePost: async (id, v, f) => { wrote.push([id, v, f]); Object.assign(olds.find((p) => p.id === id), { doc: f.doc, version: v + 1 }); return {}; }, engineEvent: async () => {} };
+  const t1 = await L.refreshOld(db, { opts }), t2 = await L.refreshOld(db, { opts });
+  eq('old drafts are redrawn once; people\'s own and approved ones are not', [t1.done, t2.done, wrote.map((w) => w[0]), wrote[0][2].doc.card.template, wrote[0][2].doc.oldCards.card.headline, wrote[0][2].doc.platforms.facebook], [1, 0, ['o1'], 'cgo', 'THE TALKS ARE BACK', 'The talks are back.']);
+
   const mine = { title: 'My own', card: { template: 'ig1d', headline: 'HELLO THERE EVERYONE' } };
   eq('posts people compose are left alone', (await L.prepare(mine, { opts })).doc === mine, true);
-  eq('the guide names every layout but the front page, which needs a person', Object.keys(C.LAYOUTS).every((k) => k === 'page' ? !C.GUIDE.includes('· page (') : C.GUIDE.includes(`· ${k} (`)), true);
+  eq('the guide names every layout', Object.keys(C.LAYOUTS).every((k) => C.GUIDE.includes(`· ${k} (`)), true);
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

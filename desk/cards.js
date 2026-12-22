@@ -156,6 +156,15 @@
       if (l.type === 'photo' && !str(l.url)) add('photo', `layers.${i}`, 'A photo layer has no photo.');
       ['fill', 'color', 'hi', 'box', 'from', 'to', 'ring'].forEach((k) => { if (typeof l[k] === 'string' && !onBrand(l[k])) add('colour', `layers.${i}.${k}`, `${l[k]} is not one of our colours.`); });
     });
+    // A one-off in the house look also keeps the house type, logo and margins.
+    if (card.unique) {
+      const t = ls.filter((l) => l && l.type === 'text' && str(l.text)), top = t.slice().sort((a, b) => Number(b.size) - Number(a.size))[0];
+      if (!top) add('empty', 'layers', 'A unique design needs words.');
+      else { if (caps(top.text) || t.some((l) => l.upper)) add('caps', 'layers', 'Its words are in capitals: write them as sentences.'); if (!/\s/.test(plain(top.text)) && !/\d/.test(top.text)) add('short', 'layers', 'A one-word headline says nothing on its own.'); }
+      if (t.some((l) => !/^(robotoserif|roboto)$/.test(str(l.font || 'roboto').toLowerCase().replace(/[^a-z]/g, '')))) add('font', 'layers', 'Use Roboto Serif and Roboto only.');
+      if (!ls.some((l) => l && l.type === 'logo')) add('logo', 'layers', 'It has no logo.');
+      if (t.some((l) => Number(l.x || 0) < 4 || Number(l.x || 0) + Number(l.w ?? 100) > 97 || Number(l.y || 0) < 4 || Number(l.y || 0) + Number(l.h ?? 20) > 122)) add('edge', 'layers', 'Words run too close to the edge.');
+    }
     return out;
   }
   const OLD_NEED = { ig1d: ['headline'], duo: [['headline', 'quote']], reel: ['caption'], bignum: ['number', 'label'], placard: ['headline'], vigil: ['headline'], phone: ['body'], beforeafter: ['beforeDate', 'beforeText', 'afterDate', 'afterText'], tick: ['question', 'options'], torn: ['headline'], newsbox: ['headline'], newscaps: ['headline'], newsecon: ['headline'], quote: ['quote', 'name'], stat: ['stat'] };
@@ -168,7 +177,9 @@
   // Words written in capitals go back to a sentence using the way the post
   // itself writes them ("WHO", "Westminster"), so names keep their capitals.
   const EN_CAPS = /^(january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|christmas|easter|advent|god|jesus|christ|christian|christians)$/i;
-  function sentence(text, sources, lang, { start = true, short = false } = {}) {
+  const MONTHS = /^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|gennaio|febbraio|aprile|maggio|giugno|luglio|settembre|ottobre|dicembre|janeiro|fevereiro|março|maio|junho|julho|setembro|outubro|novembro|dezembro|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia|siječnja|veljače|ožujka|travnja|svibnja|lipnja|srpnja|kolovoza|rujna|listopada|studenoga|prosinca|januára|februára|apríla|mája|júna|júla|augusta|septembra|októbra|novembra|decembra|január|február|március|április|május|június|július|augusztus|szeptember|október|januar|februar|märz|august|dezember|de|del|du|di|do|le|la|el|les|los|las|et|y|e|und|en|i|a)$/i;
+  // strict: a label in capitals is left off ('') when it has a word the post never shows us how to write.
+  function sentence(text, sources, lang, { start = true, short = false, strict = false } = {}) {
     if (!caps(text) && !(short && /\p{Lu}{2}/u.test(str(text)) && !/\p{Ll}/u.test(str(text)))) return str(text);
     const seen = {};
     [].concat(sources || []).filter(Boolean).forEach((s) => {
@@ -185,10 +196,11 @@
     // Capitals in the sources only count when the word is not just part of a shouted line.
     const known = (b) => { const f = Object.entries(seen[b.toLowerCase()] || {}).filter(([x]) => x !== x.toUpperCase() || x.length <= 5).sort((x, y) => y[1] - x[1]); return f.length ? f[0][0] : null; };
     const bits = (b) => b.split(/(['’])/);
+    if (strict && (str(text).match(/\p{L}[\p{L}'’-]*/gu) || []).some((w) => w.length > 1 && w === w.toUpperCase() && !known(w) && !MONTHS.test(w) && !(lang === 'en' && EN_CAPS.test(w)) && !bits(w).every((x) => x.length < 3 || known(x)))) return '';
     // German nouns take capitals, so a word the post never uses can't be guessed: leave the line as it is.
     if (lang === 'de' && (str(text).match(/\p{L}[\p{L}'’-]{2,}/gu) || []).some((w) => !known(w) && !bits(w).every((x) => x.length < 3 || known(x)))) return str(text);
     // A short line above only changes when every word in it is one we know how to write.
-    if (!caps(text) && (str(text).match(/\p{L}[\p{L}'’-]*/gu) || []).some((w) => !known(w) && !(lang === 'en' && EN_CAPS.test(w)))) return str(text);
+    if (!strict && !caps(text) && (str(text).match(/\p{L}[\p{L}'’-]*/gu) || []).some((w) => !known(w) && !(lang === 'en' && EN_CAPS.test(w)))) return str(text);
     const cap = (r) => r.charAt(0).toUpperCase() + r.slice(1);
     let first = start;
     return str(text).split(/(\s+)/).map((w) => {
@@ -238,20 +250,24 @@
     const go = (o) => { const c = { template: 'cgo', ...o, ...P, ...keep, ...need }; Object.keys(c).forEach((k) => { if (c[k] === '' || c[k] == null) delete c[k]; }); return c; };
     // The runs have named the same line many ways (headline, title, text...), so take whichever is there.
     const pick = (...ks) => { for (const k of ks) if (typeof card[k] === 'string' && str(card[k])) return card[k]; return ''; };
-    const btn = button ? { button } : {}, L = (t) => sentence(plain(t), sources, lang, { short: true }), small = L(pick('kicker', 'pill', 'label')), head = pick('headline', 'title', 'text', 'line'), rest = (...ks) => { const v = pick(...ks); return v === head ? '' : S(v); };
+    const btn = button ? { button } : {}, L = (t) => sentence(plain(t), sources, lang, { short: true, strict: true }), small = L(pick('kicker', 'pill', 'label')), head = pick('headline', 'title', 'text', 'line'), rest = (...ks) => { const v = pick(...ks); return v === head ? '' : S(v); };
+    const pic = !!(P.photo || need.photoNeed); // the finder's photo, when it finds one
     const grounds = () => ['blue', 'ink', 'tint'][plain(head).length % 3];
+    const under = () => ['blue', 'paper', 'ink', 'tint'][plain(head || pick('question', 'overlay', 'body')).length % 4]; // the panel below a photograph
     const speech = /^[„“"«»].*[”“"»«]$/.test(plain(head)), q = pick('quote') || (T === 'duo' && speech ? head : '');
-    if (T === 'ig1d' || T === 'placard') return head ? go({ layout: P.photo ? 'split' : 'type', ground: P.photo ? 'ink' : grounds(), label: small, headline: S(head), sub: rest('sub', 'body', 'line', 'foot'), ...btn }) : null;
+    if (T === 'ig1d' || T === 'placard') return head ? go({ layout: pic ? 'split' : 'type', ground: pic ? under() : grounds(), label: small, headline: S(head), sub: rest('sub', 'body', 'line', 'foot'), ...btn }) : null;
     if (T === 'duo' && q) {
       const name = str(card.name), who = !P.photo && !need.photoNeed && /^\p{Lu}\S+(\s+\S+){1,5}$/u.test(name) && !/\d/.test(name);
       return go({ layout: P.photo || who || need.photoNeed ? 'side' : 'type', ground: 'ink', italic: true, headline: quoted(q), name, role: str(card.role) || S(pick('kicker', 'tag', 'sub')), ...(who ? { photoNeed: { who: name } } : {}) });
     }
-    if (T === 'duo') return head ? go({ layout: P.photo ? 'full' : 'type', label: P.photo ? '' : small, headline: S(head), sub: rest('tag', 'sub', 'line'), ...btn }) : null;
+    if (T === 'duo') return head ? go({ layout: pic ? 'full' : 'type', label: pic ? '' : small, headline: S(head), sub: rest('tag', 'sub', 'line'), ...btn }) : null;
     if (T === 'bignum') {
       const under = pick('headline', 'label', 'title'), more = pick('sub', 'title', 'foot');
       return go({ layout: 'big', ground: 'blue', label: L(pick('kicker', 'pill')), number: str(card.number), headline: sentence(plain(under), sources, lang, { start: false }), sub: more === under ? '' : S(more), ...btn });
     }
     if (T === 'newscaps' && !P.photo && head) return go({ layout: 'type', ground: grounds(), headline: S(head), sub: rest('comment', 'sub', 'byline'), role: '', name: [pick('source', 'outlet'), pick('date')].filter(Boolean).join(', ') });
+    if (T === 'tick' && pick('question', 'title', 'headline')) return go({ layout: pic ? 'split' : 'type', ground: pic ? under() : 'tint', headline: S(pick('question', 'title', 'headline')), sub: rest('foot', 'sub'), ...btn });
+    if (T === 'phone' && pick('overlay', 'body', 'message')) { const h = pick('overlay', 'body', 'message'), more = pick('sub', 'message', 'body'); return go({ layout: pic ? 'split' : 'type', ground: pic ? under() : 'blue', headline: S(h), sub: more === h ? '' : S(more), ...btn }); }
     // Grief and prayer: a different quiet picture each time, found by the photo finder.
     if (T === 'vigil') return head ? go({ layout: 'full', ground: 'ink', italic: true, label: small, headline: /^".*"$/s.test(plain(head)) ? quoted(plain(head)) : S(head), ...(P.photo || need.photoNeed ? {} : { photoNeed: { q: 'candle dark church' } }), sub: rest('sub', 'body', 'foot') }) : null;
     if (T === 'beforeafter' || (T === 'free' && !card.layers && card.left && card.right)) {
@@ -278,7 +294,9 @@
     const tall = h > 800, M = 36, T0 = tall ? 120 : 40, B0 = tall ? 150 : 34; // Stories keep clear of the app's own buttons
     const rect = (x, y, ww, hh, col) => { ctx.fillStyle = col; ctx.fillRect(x, y, ww, hh); };
     const shade = (x, y, ww, hh, stops) => { const q = ctx.createLinearGradient(0, y, 0, y + hh); stops.forEach(([p, a]) => q.addColorStop(p, `rgba(12,15,19,${a})`)); ctx.fillStyle = q; ctx.fillRect(x, y, ww, hh); };
+    let shot = null; // where the first photograph sits, for its credit
     const pic = (p, x, y, ww, hh) => {
+      if (!shot && p && p.url && p.credit) shot = [Math.min(w, x + ww), Math.max(0, y)];
       ctx.save(); ctx.beginPath(); ctx.rect(x, y, ww, hh); ctx.clip();
       // pan: [slide, slides] runs one wide picture across a carousel.
       if (p && Array.isArray(p.pan) && p.pan[1] > 1) env.photo(ctx, p, x - p.pan[0] * ww, y, ww * p.pan[1], hh); else env.photo(ctx, p || {}, x, y, ww, hh);
@@ -287,7 +305,9 @@
     const font = (size, fam, weight, it) => { ctx.font = `${it ? 'italic ' : ''}${weight} ${size}px ${fam}`; };
     const track = (em, size) => { if ('letterSpacing' in ctx) ctx.letterSpacing = `${(em * size).toFixed(2)}px`; };
     // Words with their *marks*, wrapped to a width.
-    const parse = (t) => { const out = []; let hi = false; str(t).split('\n').forEach((para, pi) => { para.split(/\s+/).filter(Boolean).forEach((word, wi) => { const parts = []; word.split(/(\*)/).forEach((p) => { if (p === '*') hi = !hi; else if (p) parts.push([p, hi]); }); if (parts.length) out.push({ parts, t: parts.map((p) => p[0]).join(''), br: pi > 0 && wi === 0 }); }); }); return out; };
+    // Typewriter quote marks become proper ones.
+    const curl = (t) => t.replace(/(^|[\s([{*—–-])'(?=\S)/g, '$1‘').replace(/'/g, '’').replace(/(^|[\s([{*—–-])"(?=\S)/g, '$1“').replace(/"/g, '”');
+    const parse = (t) => { const out = []; let hi = false; curl(str(t)).split('\n').forEach((para, pi) => { para.split(/\s+/).filter(Boolean).forEach((word, wi) => { const parts = []; word.split(/(\*)/).forEach((p) => { if (p === '*') hi = !hi; else if (p) parts.push([p, hi]); }); if (parts.length) out.push({ parts, t: parts.map((p) => p[0]).join(''), br: pi > 0 && wi === 0 }); }); }); return out; };
     const lines = (ws, ww) => { const out = []; let cur = [], cw = 0; const sp = ctx.measureText(' ').width; ws.forEach((x) => { const m = ctx.measureText(x.t).width; if (cur.length && (x.br || cw + sp + m > ww)) { out.push(cur); cur = []; cw = 0; } cw += (cur.length ? sp : 0) + m; cur.push(x); }); if (cur.length) out.push(cur); return out; };
     const wide = (ln) => ctx.measureText(ln.map((x) => x.t).join(' ')).width;
     // One text block: measured once, drawn later. Headlines are balanced so no line is left with one word.
@@ -426,7 +446,7 @@
     } else if (L === 'page') {
       const fh = str(c.button) ? 230 : 184, pg = c.page || {}; if (P && P.url) { pic(P, 0, 0, w, h); rect(0, 0, w, h, 'rgba(12,15,19,.5)'); } else rect(0, 0, w, h, INK);
       ctx.save(); ctx.translate(w / 2, 40); ctx.rotate((c.tilt ?? -2) * Math.PI / 180); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; rect(-205, 0, 410, 640, '#EDEFF2'); ctx.shadowColor = 'transparent'; pic({ fy: 0, ...pg }, -205, 0, 410, 640); ctx.restore();
-      const y = h - fh - (tall ? 90 : 0); rect(0, y, w, h - y, BLUE); const gg = GROUNDS.blue; font(16, SANS, 500); ctx.fillStyle = gg.fg; const cr = `${plain(c.outlet)}, ${plain(c.dated)}`; ctx.fillText(cr, M, y + 30, w - 2 * M); stack(M, y + 42, w - 2 * M, base - footH - 12 - y - 42, gg, { max: 34, min: 19, noLabel: true, subSize: 18 }); foot(gg);
+      const y = h - fh - (tall ? 90 : 0); rect(0, y, w, h - y, BLUE); const gg = GROUNDS.blue; font(16, SANS, 500); ctx.fillStyle = gg.fg; const cr = [c.outlet, c.dated].map(plain).filter(Boolean).join(', '); ctx.fillText(cr, M, y + 30, w - 2 * M); stack(M, y + 42, w - 2 * M, base - footH - 12 - y - 42, gg, { max: 34, min: 19, noLabel: true, subSize: 18 }); foot(gg);
     } else if (L === 'sheet') {
       rect(0, 0, w, h, g.bg); const end = stack(M, T0, w - 2 * M, 130, g, { max: 38, min: 22, noLabel: true, noSub: true }), it = itemsOf(c.items).slice(0, 5), y = end + 148, room = base - footH - 24 - y, last = Math.min(110, room * 0.3), rh = Math.min(72, (room - last - 22) / Math.max(1, it.length)), dh = it.length * rh + last + 22;
       ctx.save(); ctx.shadowColor = 'rgba(21,24,29,.2)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 12; rect(M, y, w - 2 * M, dh, '#F5F7FA'); ctx.restore(); const x = M + 24, ww = w - 2 * M - 48, nx = x + 106;
@@ -470,20 +490,26 @@
     }
     bar();
     const credits = [c.photo, c.photo2, c.photo3].map((p) => (p && p.url ? str(p.credit) : '')).filter(Boolean);
-    if (credits.length) { ctx.save(); ctx.translate(w - 7, tall ? 130 : 16); ctx.rotate(Math.PI / 2); font(9, SANS, 500); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 3; ctx.fillText(`Photo: ${credits.join(' · ')}`, 0, 0, h * 0.5); ctx.restore(); }
+    if (credits.length) { ctx.save(); const [cx, cy] = shot || [w, 0], line = `Photo: ${credits.join(' · ')}`; ctx.translate(cx - 7, Math.max(tall ? 130 : 16, cy + 14)); ctx.rotate(Math.PI / 2); font(9, SANS, 500); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 4 * k; for (let i = 0; i < 2; i++) ctx.fillText(line, 0, 0, h * 0.5); ctx.restore(); }
     ctx.restore();
     return { fits };
   }
 
-  // What the morning run and the desk's Claude buttons are told. The real front
-  // page design is left out: nothing fetches the page yet, so only a person
-  // who has one can choose it, in the desk's editor.
+  // What makes a one-off design ours (Chris, 22 Dec 2026: "use the general
+  // principles to generate unique images").
+  const UNIQUE = `- card { template: "free", unique: true, bg, layers [...] }, drawn in order on a page 100 wide and 125 tall (x, y, w, h and size in those units).
+  Start from one idea that only fits THIS post (a number shown to scale, an empty chair, a door left open, a line that is crossed out, a photo cropped so the words answer it), then draw it simply. If the idea would suit any other post, find another.
+  The house look: one photograph or one bold shape, one sentence, plenty of room. Headline in font "robotoserif", weight 560, sentence case, size 7 to 13, lh 1.1, italic true only for spoken words, scripture or prayer; everything else in "roboto", size 3.4 or more. Colours only #4285F4, #15181D, #F4F7FB, #E6ECF3, #CFDDF3 and #7FB0FF (light blue on dark). Square corners, square buttons (a rect with roboto weight 650 on it). Words over a photo sit on a dark grad. Edges stay clear: 6 at the sides and top, 5 at the bottom.
+  Always a logo layer, w 17, bottom right, x 77, y 114 (variant "neg" on dark or blue, "pos" on pale), with nothing under it. With a photo, the card also carries credit: the credit that came with it. No capitals, stars, squiggles, doodles, pills, drop shadows, stacked panels, single-word headlines or text over a face. Words, numbers and quotes only from the post and its facts.
+  Layers: {type:"photo",url,x,y,w,h,fx,fy,z,filter:"dark"} · {type:"rect",x,y,w,h,fill,opacity} · {type:"grad",x,y,w,h,from,to,dir:"down"|"right"} · {type:"line",x,y,w,h,color} · {type:"text",text,x,y,w,h,size,font,weight,color,italic,align,lh,valign:"top"|"middle"|"bottom"} · {type:"logo",x,y,w,variant}.`;
+
+  // What the morning run and the desk's Claude buttons are told.
   const GUIDE = `- cgo (USE THIS: the approved designs, Chris 22 Dec 2026): layout + its fields. Layouts:
-${Object.entries(LAYOUTS).filter(([k]) => k !== 'page').map(([k, l]) => `  · ${k} (${l.use}): ${l.fields.join(', ')}${l.need.includes('photo') ? '; photo' : ['type', 'big', 'date', 'list', 'line', 'duo', 'cols', 'article', 'page', 'seats', 'days'].includes(k) ? '; photo optional' : ''}${k === 'trio' ? ', photo2, photo3' : k === 'duo' || k === 'cols' ? ', photo2' : k === 'page' ? '; page {url} = the real page' : ''}. Headline up to ${l.max} characters`).join('\n')}
+${Object.entries(LAYOUTS).map(([k, l]) => `  · ${k} (${l.use}): ${l.fields.join(', ')}${l.need.includes('photo') ? '; photo' : ['type', 'big', 'date', 'list', 'line', 'duo', 'cols', 'article', 'page', 'seats', 'days'].includes(k) ? '; photo optional' : ''}${k === 'trio' ? ', photo2, photo3' : k === 'duo' || k === 'cols' ? ', photo2' : k === 'page' ? '; paper = its id from engine_papers, or page {url} = the real page' : ''}. Headline up to ${l.max} characters`).join('\n')}
   Any layout also takes: ground "blue" | "ink" | "paper" | "tint"; italic true for spoken words, scripture and prayer; buttonStyle "solid" | "pale" | "dark" | "line" | "arrow" | "bar" | "sign" (a signature line; signText = "Add your name here" in the post's language, button = the count, e.g. "56,142 people have signed") | "link"; tall true for a 9:16 Story. full: at "top" puts the words above. items = one line each, "first | second" ("15 January | MPs vote", or for bars "UK | 24").
   cheer "confetti" | "rays" | "bunting" for victories and good news, on full, split, big, type and list: use it, these posts should celebrate. tag "Satire" (in the post's language) on every mock document or notice. The logo is small, in full colour or solid white; logo "faint" or "none" only where the post itself calls for it, such as mourning.
   A words-only card takes a photo as a quiet background: ask for one with photoNeed whenever a fitting picture is likely. Prayer and remembrance: a different sombre picture each time (candles, hands, a church, a graveside), chosen for the words. sheet: names in items only when the people agreed to be shown; otherwise write "Signed" in the post's language.
   Headlines are sentences in sentence case, never capitals, never one word, no hashtags. Words must come from the post and its facts; quotes word for word with name and role. Prayer and mourning cards carry no button. Photos: photo {url, fx, fy, z, alt, credit}; one wide photo across a carousel: the same photo on each slide with pan [slide index from 0, number of slides].`;
 
-  return { LAYOUTS, LABELS, GROUNDS, BUTTONS, CHEER, LOGOS, GUIDE, check, upgrade, wordsOf, altOf, sentence, onBrand, itemsOf, num, draw, quoted };
+  return { LAYOUTS, LABELS, GROUNDS, BUTTONS, CHEER, LOGOS, GUIDE, UNIQUE, check, upgrade, wordsOf, altOf, sentence, onBrand, itemsOf, num, draw, quoted };
 });

@@ -123,6 +123,10 @@
     {
       "path": "/api/cron/bio",
       "schedule": "7 */3 * * *"
+    },
+    {
+      "path": "/api/cron/images",
+      "schedule": "5,25,45 * * * *"
     }
   ],
   "functions": {
@@ -131,6 +135,9 @@
     },
     "api/cron/bio.js": {
       "maxDuration": 120
+    },
+    "api/cron/images.js": {
+      "maxDuration": 300
     }
   },
   "redirects": [

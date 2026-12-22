@@ -3160,6 +3160,7 @@ function graphicTools(d){const opts=d.cardOptions||[];const ph=photoOf(d);
    h+=`<div class="opts-h"><span class="eyebrow">Graphics for this post · ${opts.length+(opts.some(inUse)?0:1)}</span><span class="gkind${isCar?" car":""}">${isCar?`▤ Carousel · ${nS} slides`:"▣ Single image"}</span></div>
    <div class="ostrip">${opts.map((o,i)=>{const on=inUse(o);const k=optKind(o);return `<div class="othumb${on?" on":""}"><button class="opick" data-act="gpick" data-opt="${esc(o.id)}" aria-pressed="${on}" title="${esc(o.why||o.label||"")}"${S.db?"":" disabled"}><canvas data-opt="${esc(o.id)}" width="10" height="10"></canvas>${on?`<span class="oin">✓</span>`:i<9?`<span class="onum">${i+1}</span>`:""}${o.card&&o.card.template==="carousel"?`<span class="ocar">▤ ${(o.card.slides||[]).length}</span>`:""}</button>${on?`<span class="oinlab">✓ In use</span>`:S.db?`<button class="btn small ouse" data-act="gpick" data-opt="${esc(o.id)}">Use this</button>`:""}<span class="okind ${k[1]}">${k[0]}</span><span class="olab">${esc(String(o.label).replace(/^(AI|Set|Previous) · /,""))}</span>${on?"":`<button class="cmp" data-act="cmp" data-opt="${esc(o.id)}" title="Compare with the one in use" aria-label="Compare ${esc(o.label||"")} with the one in use">⇆</button>`}</div>`}).join("")}${S.assets&&S.db?`<div class="othumb"><button class="oup" data-act="gupload" data-drop="main" title="Upload finished images: one = the graphic, several = a carousel">${sideSvg("upload",16)}<span>Upload images</span><small>one = the graphic · several = a carousel</small></button></div>`:""}</div>`;
    h+=whereItGoes(d);}
+  h+=paperStrip(d);
   if(po.length)h+=`<div class="opts-h"><span class="eyebrow">Image options${c0.template==="carousel"?` for slide ${S.slide+1}`:""}</span></div><div class="opts pho">${po.map((o,i)=>{const on=ph&&ph.url===o.url;return `<div class="opt${on?" on":""}">${o.url?`<img src="${esc(o.url)}" alt="${esc(o.label||"")}" loading="lazy" style="object-position:${Math.round((o.fx??0.5)*100)}% ${Math.round((o.fy??0.3)*100)}%">`:`<div class="nophoto">Type only</div>`}<b>${esc(o.label||"")}</b><small>${esc(o.why||"")}</small>${S.db?`<button class="btn small" data-act="gpo" data-i="${i}"${on||(!o.url&&!ph)?" disabled":""}>${on||(!o.url&&!ph)?"In use":"Use this"}</button>`:""}</div>`}).join("")}</div>`;
   return h+`</div>`}
 /* Where it goes (A), opening into one column per platform (B) when "Same graphic everywhere" is unticked. */
@@ -3424,7 +3425,7 @@ function words(text){const segs=[];let hi=false;String(text??"").split(/(\*)/).f
   return out.map(w=>({w:w.parts.map(p=>p.t).join(""),parts:w.parts,br:w.br}))}
 function layout(ctx,text,maxW){const ws=words(text),lines=[];let line=[],wdt=0;const sp=ctx.measureText(" ").width;
   ws.forEach(t=>{const m=ctx.measureText(t.w).width;if(line.length&&(t.br||wdt+sp+m>maxW)){lines.push(line);line=[];wdt=0}wdt+=(line.length?sp:0)+m;line.push(t)});if(line.length)lines.push(line);return lines}
-function fitBlock(ctx,text,{x,y,w,h,family="Roboto",upper=false,weight=700,max,min,lh=1.12,color,hi,hiStyle="color",align="left",valign="top"}){
+function fitBlock(ctx,text,{x,y,w,h,family="Roboto",upper=false,weight=700,max,min,lh=1.12,color,hi,hiStyle="color",align="left",valign="top",italic=false}){if(italic)weight="italic "+weight;
   let size=max,lines;for(;size>=min;size-=2){ctx.font=`${weight} ${size}px ${family}`;lines=layout(ctx,upper?String(text??"").toUpperCase():text,w);if(lines.length*size*lh<=h)break}
   if(!lines){size=Math.min(max,min)||min||max||40;ctx.font=`${weight} ${size}px ${family}`;lines=layout(ctx,upper?String(text??"").toUpperCase():String(text??""),w)}/* a layer whose max is under its min never ran the loop */
   ctx.font=`${weight} ${size}px ${family}`;ctx.textBaseline="alphabetic";
@@ -3622,7 +3623,7 @@ function drawHouse(ctx,W,H,c){const q=W/100,T=c.template,v=c.variant||"";ctx.tex
   let y=card(17*q,c.beforeDate,c.beforeText,true);card(y+4*q,c.afterDate,c.afterText,false);
   if(c.foot)fitBlock(ctx,c.foot,{x:6*q,y:H-12*q,w:W-12*q,h:8*q,weight:700,max:4.4*q,min:3.6*q,lh:1.3,color:"#fff",hi:"#fff"});return}
  if(T==="free"){/* F: free layout, so the engine can design fresh one-offs without new code */ctx.fillStyle=c.bg||HC.black;ctx.fillRect(0,0,W,H);
-  const FAM={anton:"Anton",roboto:"Roboto",fraunces:"Fraunces",archivo:'"Archivo Black"',archivoblack:'"Archivo Black"',serif:'"Source Serif 4"',sourceserif:'"Source Serif 4"',oldstandard:'"Old Standard TT"',mono:'"Roboto Mono"',robotomono:'"Roboto Mono"'};
+  const FAM={anton:"Anton",roboto:"Roboto",robotoserif:'"Roboto Serif"',fraunces:"Fraunces",archivo:'"Archivo Black"',archivoblack:'"Archivo Black"',serif:'"Source Serif 4"',sourceserif:'"Source Serif 4"',oldstandard:'"Old Standard TT"',mono:'"Roboto Mono"',robotomono:'"Roboto Mono"'};
   (c.layers||[]).slice(0,30).forEach(L=>{if(!L)return;const X=(L.x||0)*q,Y=(L.y||0)*q,Wd=(L.w??100)*q,Hd=(L.h??20)*q;ctx.save();ctx.globalAlpha=L.opacity??1;
    if(L.type==="photo"){ctx.beginPath();if(L.r)rr(ctx,X,Y,Wd,Hd,L.r*q);else ctx.rect(X,Y,Wd,Hd);ctx.clip();
      if(L.filter==="duo")duotone(ctx,L,X,Y,Wd,Hd,{dots:!!L.dots,grad:"bottom"});else{ph2(ctx,L,X,Y,Wd,Hd,L.fy??.3);
@@ -3637,8 +3638,10 @@ function drawHouse(ctx,W,H,c){const q=W/100,T=c.template,v=c.variant||"";ctx.tex
    else if(L.type==="text"&&L.text){const fam=FAM[String(L.font||"roboto").toLowerCase().replace(/[^a-z]/g,"")]||"Roboto";const sz=(L.size||6)*q,mn=(L.min||Math.max(2.5,(L.size||6)*.6))*q;
      const wt=L.weight||(/Anton|Archivo/.test(fam)?400:/Fraunces|Serif|Standard/.test(fam)?500:700);
      if(L.box)boxText(ctx,L.text,{x:X,y:Y,w:Wd,h:Hd,family:fam,weight:wt,max:sz,min:mn,lh:L.lh||1.15,color:L.color||"#fff",box:L.box===true?HC.blue:L.box,align:L.align||"left",upper:!!L.upper,valign:L.valign||"top",italic:!!L.italic});
-     else fitBlock(ctx,L.text,{x:X,y:Y,w:Wd,h:Hd,family:fam,weight:wt,upper:!!L.upper,max:sz,min:mn,lh:L.lh||1.1,color:L.color||"#fff",hi:L.hi||"#6fa3ff",align:L.align||"left",valign:L.valign||"top"})}
-   ctx.restore()});return}
+     else{const ser=/Roboto Serif/.test(fam)&&"letterSpacing"in ctx;if(ser)ctx.letterSpacing="-0.028em";fitBlock(ctx,L.text,{x:X,y:Y,w:Wd,h:Hd,family:fam,weight:wt,italic:!!L.italic,upper:!!L.upper,max:sz,min:mn,lh:L.lh||1.1,color:L.color||"#fff",hi:L.hi||"#6fa3ff",align:L.align||"left",valign:L.valign||"top"});if(ser)ctx.letterSpacing="0px"}}
+   ctx.restore()});
+  if(c.credit){ctx.save();ctx.translate(W-1.3*q,3*q);ctx.rotate(Math.PI/2);ctx.font=`500 ${1.7*q}px Roboto`;ctx.fillStyle="rgba(255,255,255,.75)";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=.5*q;ctx.fillText("Photo: "+c.credit,0,0,H*.5);ctx.restore()}
+  return}
  if(T==="story"){/* 9:16 Story frames (1080 × 1920): variant hook | poll | link | quote */
   if(P?.url){ph2(ctx,P,0,0,W,H,.3);fade(ctx,0,0,W,H,[[0,"rgba(0,0,0,.4)"],[.3,"rgba(0,0,0,.1)"],[.55,"rgba(0,0,0,.55)"],[1,"rgba(0,0,0,.9)"]])}
   else{const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,c.bg||HC.blue);g.addColorStop(1,c.bg2||HC.dblue);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
@@ -3983,7 +3986,7 @@ function setPreview(d,card,why){S.gPreview={id:d.id,card,note:why,why}}
 function pvBar(d){const pv=S.gPreview&&S.gPreview.id===d.id;return pv?`<div class="gpv"><span>Preview${S.gPreview.why?": "+esc(S.gPreview.why):""}</span><button class="btn small primary" data-act="gaiKeep">Keep it</button><button class="btn small" data-act="gaiUndo">Undo</button></div>`:""}
 function instantTools(d){if(!S.db)return"";const c=curCard(d);const ph=photoTarget(c).photo;const T=c.template;const php=photoOf(d);
   const more=[T!=="carousel"?`<div class="mrow"><select id="tplSwitch" aria-label="Switch design">${SWITCH_T.map(([k,l])=>`<option value="${k}"${k===tplKey(c)?" selected":""}>${esc(l)}</option>`).join("")}</select><button class="btn small" data-act="tplSwitch">Switch design</button></div>`:"",
-    S.sample?`<button class="btn small" data-act="moreOpts">3 more options</button>`:"",
+    S.sample?`<button class="btn small" data-act="uniqueOpt" title="A one-off design in the house look, made for this post alone">Make a unique design</button><button class="btn small" data-act="moreOpts">3 more options</button>`:"",
     S.downloads?`<button class="btn small" data-act="animate" title="A short video of this graphic with a slow push-in">Make a motion video</button>`:"",
     S.assets&&php?`<button class="btn small" data-act="gphotorm">Remove photo</button>`:""].filter(Boolean).join("");
   let h=`<div class="toolbar"><button class="btn small" data-act="gedit">${S.gedit?"Close editor":"Edit graphic"}</button>${ph?.url?`<button class="btn small" data-act="padj">${S.padj?"Done adjusting":"Adjust photo"}</button>`:""}${S.assets?`<button class="btn small" data-act="gphoto">${php?"Change photo":"Add photo"}</button><button class="btn small" data-act="gupload" title="Finished images: one becomes the graphic, several a carousel; on a carousel they're added as slides">Upload images</button>`:""}${more?`<details class="more"><summary class="btn small">More</summary><div class="menu">${more}</div></details>`:""}</div>`;
@@ -4036,6 +4039,45 @@ ${JSON.stringify(cur)}`;
     await S.db.doc("drafts/"+d.id).update({cardOptions:[...(d.cardOptions||[]),...add]});await logFeedback({draftId:d.id,action:"more-options",added:add.map(o=>o.card.template),type:d.type,issue:d.issue});toast("3 new options added below")}
   catch(e){toast(e?.code==="rate_limited"?"Too many requests. Wait a minute":"Couldn't make new options. Try again")}
   finally{btn.disabled=false;btn.textContent=label}}
+/* A one-off design in the house look (CGCards.UNIQUE), checked before it is offered. */
+async function designUnique(d){
+  const photos=[...new Set([d.card,...(d.cardOptions||[]).map(o=>o.card)].flatMap(c=>c?[c.photo,...(c.photoOptions||[])]:[]).filter(p=>p?.url).map(p=>JSON.stringify({url:p.url,shows:p.alt||p.label||""})))].slice(0,6);
+  const ask=fix=>`You design one social graphic for ${voice(d._team).org}. A fixed renderer draws a JSON card.
+
+${CGCards.UNIQUE}
+
+Return ONLY JSON, no commentary: {"label":"two or three words","why":"one line on the idea","card":{...}}
+Photos you may use (only these; none is fine too): [${photos.join(",")}]
+Write in the language of the post.${fix?`\n\nYOUR LAST TRY COULD NOT GO OUT: ${fix}\nFix exactly that.`:""}
+
+POST TEXT (Facebook)
+${String(textFor(d,"facebook")||"").slice(0,1200)}
+
+FACTS
+${(d.facts||[]).map(f=>"- "+f.claim).join("\n")}
+
+DESIGNS ALREADY ON THIS POST (make something different)
+${(d.cardOptions||[]).map(o=>`- ${o.card?.layout||o.card?.template}: ${o.card?.headline||o.label||""}`).join("\n")}`;
+    let got=null,why="";
+    for(let i=0;i<2&&!got;i++){const r=await askAI(ask(why));const t=r.text;let o=null;try{o=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))}catch(e){why="It was not valid JSON.";continue}
+      if(!o.card){why="There was no card.";continue}
+      const ok=new Set(photos.map(p=>JSON.parse(p).url));o.card={...o.card,template:"free",unique:true};const bad=CGCards.check(o.card).map(x=>x.msg);if((o.card.layers||[]).some(l=>l?.type==="photo"&&!ok.has(l.url)))bad.push("It used a photo that is not on the list.");
+      if(bad.length)why=bad.join(" ");else got=o}
+    if(!got)throw new Error("none");
+    /* the credit a photo's licence asks for travels with it */
+    const cr=[d.card,...(d.cardOptions||[]).map(o=>o.card)].flatMap(c=>c?[c.photo,...(c.photoOptions||[])]:[]);const credits=[...new Set((got.card.layers||[]).filter(l=>l.type==="photo").map(l=>(cr.find(p=>p?.url===l.url)||{}).credit).filter(Boolean))];if(credits.length)got.card.credit=credits.join(" · ");
+    return{id:"ai-u"+Date.now().toString(36),label:"AI · "+String(got.label||"Unique design"),why:String(got.why||""),card:got.card}}
+async function uniqueOption(d,btn,add){const label=btn.textContent;btn.disabled=true;btn.textContent="Designing…";
+  try{const o=await designUnique(d);await add(o);logFeedback({draftId:d.id||CP.id,action:"unique-option",type:d.type,issue:d.issue}).catch(()=>{});toast("Unique design added to the options")}
+  catch(e){toast(e?.code==="rate_limited"?"Too many requests. Wait a minute":"Couldn't make a unique design. Try again")}
+  finally{btn.disabled=false;btn.textContent=label}}
+/* The latest UK front pages, for the "Real front page" design. */
+const paperDay=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+function putPaper(c,id){const p=(S.papers?.pages||[]).find(x=>x.id===id);if(!p||!c)return null;c.page={url:p.url,src:"paper:"+p.id,alt:`Front page${p.outlet?" of "+p.outlet:""}, ${paperDay(p.date)}`};c.dated=paperDay(p.date);c.outlet=p.outlet||"";return p}
+const paperToast=p=>toast(p.outlet?"Front page added":"Front page added. Now type the paper's name");
+function paperStrip(d,comp){const c=d.card||{};const cur=c.template==="carousel"?c.slides?.[comp?CP.slide:S.slide]:c;if(cur?.template!=="cgo"||cur.layout!=="page"||!S.db)return"";
+  if(!S.papers){S.papers={busy:true};const show=()=>{if(comp){if(CP.open)cpRenderKeep()}else renderDetail()};eng("engine_papers",{days:3}).then(r=>{S.papers={pages:r.pages||[]};show()}).catch(()=>{S.papers={err:true};show()})}
+  const P=S.papers,l=P.pages||[];return `<div class="opts-h"><span class="eyebrow">Latest front pages</span></div>${l.length?`<div class="opts pho">${l.map(p=>`<div class="opt${cur.page?.url===p.url?" on":""}"><img src="${esc(p.url)}" alt="${esc(p.outlet?"Front page of "+p.outlet:"A front page, name not read yet")}" loading="lazy" style="object-position:50% 0"><b>${esc(p.outlet||paperDay(p.date))}</b><small>${esc(p.headline||(p.outlet?paperDay(p.date):""))}</small><button class="btn small" ${comp?`data-cp-paper="${esc(p.id)}"`:`data-act="paperUse" data-id="${esc(p.id)}"`}${cur.page?.url===p.url?" disabled":""}>${cur.page?.url===p.url?"In use":"Use this"}</button></div>`).join("")}</div>`:`<p class="src">${P.busy?"Loading the front pages…":P.err?"Couldn't load the front pages. Reopen the post to try again.":"No front pages kept yet. New ones arrive every evening."}</p>`}`}
 function rewriteAllBox(d){if(!S.sample||!S.db)return"";const pv=S.capPreview&&S.capPreview.id===d.id?S.capPreview:null;
   let h=`<div class="gai"><div class="editrow"><input type="text" id="allNote" placeholder="Rewrite all platforms, e.g. more urgent, lead with Isabel"><button class="btn small" data-act="rewriteAll">Rewrite all platforms</button></div>`;
   if(pv)h+=`<div class="allpv">${[["facebook","Facebook"],["instagram","Instagram"],["x","X"]].map(([k,l])=>`<div><span class="eyebrow">${l}</span><div class="ptext">${esc(Array.isArray(pv[k])?pv[k].join("\n\n— next post —\n\n"):pv[k]||"")}</div></div>`).join("")}</div><div class="gpv"><span>Preview of the rewrite: ${esc(pv.note)}</span><button class="btn small primary" data-act="rewriteKeep">Keep it</button><button class="btn small" data-act="rewriteUndo">Undo</button></div>`;
@@ -4434,7 +4476,7 @@ document.addEventListener("click",async ev=>{
         await S.db.doc("drafts/"+d.id).update({card:c});await logFeedback({draftId:d.id,action:"graphic-photo",assetId:r.id,type:d.type,issue:d.issue});toast("Photo added")}
       catch(e){toast(e?.code==="too_large"?"That photo is too large (20 MB max)":e?.code==="unsupported_type"?"Use a JPG, PNG or WebP photo":"Couldn't upload the photo")}};inp.click();return}
   if(act==="gpo"){const c=JSON.parse(JSON.stringify(d.card||{}));const tgt=c.template==="carousel"?c.slides[S.slide]:c;const o=(tgt.photoOptions||[])[+b.dataset.i];if(!o)return;
-    tgt.photo=o.url?{id:o.id||null,url:o.url,fx:o.fx??0.5,fy:o.fy??0.3}:null;
+    tgt.photo=o.url?{id:o.id||null,url:o.url,fx:o.fx??0.5,fy:o.fy??0.3,...Object.fromEntries(["credit","alt","src","page","source"].filter(k=>o[k]).map(k=>[k,o[k]]))}:null;
     try{await S.db.doc("drafts/"+d.id).update({card:c});await logFeedback({draftId:d.id,action:"graphic-photo-choice",slide:c.template==="carousel"?S.slide:null,chosen:o.label||o.url,offered:(tgt.photoOptions||[]).map(x=>x.label),type:d.type,issue:d.issue});toast("Image chosen")}catch(e){failToast(e,"Couldn't save the choice")}return}
   if(act==="gphotorm"){const c=JSON.parse(JSON.stringify(d.card||{}));if(c.template==="carousel"){c.slides[S.slide].photo=null}else{c.photo=null}
     try{await S.db.doc("drafts/"+d.id).update({card:c});toast("Photo removed")}catch(e){failToast(e,"Couldn't remove the photo")}return}
@@ -4529,6 +4571,9 @@ Return only the new post text, nothing else.`;
   if(act==="padj"){S.padj=!S.padj;renderDetail();return}
   if(act==="tplSwitch"){const T=$("#tplSwitch")?.value;if(!T)return;const c=switchTemplate(curCard(d),T);setPreview(d,c,"switched to "+(SWITCH_T.find(x=>x[0]===T)?.[1]||T));renderDetail();return}
   if(act==="moreOpts"){await moreOptions(d,b);return}
+  if(act==="uniqueOpt"){await uniqueOption(d,b,o=>S.db.doc("drafts/"+d.id).update({cardOptions:[...(d.cardOptions||[]),o]}));return}
+  if(act==="paperUse"){const c=JSON.parse(JSON.stringify(d.card||{}));const p=putPaper(c.template==="carousel"?c.slides[S.slide]:c,b.dataset.id);if(!p)return;
+    try{await S.db.doc("drafts/"+d.id).update({card:c});paperToast(p)}catch(e){failToast(e,"Couldn't add the page")}return}
   if(act==="rewriteAll"){const note=($("#allNote")?.value||"").trim();if(!note){$("#allNote")?.focus();return}await rewriteAll(d,note,b);return}
   if(act==="rewriteUndo"){S.capPreview=null;renderDetail();return}
   if(act==="rewriteKeep"){const pv=S.capPreview;if(!pv||pv.id!==d.id)return;const before={facebook:textFor(d,"facebook"),instagram:textFor(d,"instagram"),x:textFor(d,"x")};
@@ -7829,13 +7874,13 @@ function cpMedia(d){const ty=d.cpType||"post";const slides=cpSlides(d);const car
   <div class="row"><span class="cp-addm"><button class="btn small primary" data-cp-addm aria-expanded="${!!CP.addm}" aria-haspopup="menu">＋ Add from ▾</button>${CP.addm?cpAddMenu():""}</span><button class="btn small" data-cp="lib" aria-expanded="${!!CP.lib}">${sideSvg("folder",14)}Media library</button><button class="btn small" data-cp="house">${sideSvg("palette",14)}House design</button>${car?`<button class="btn small" data-cp="addhouse">＋ House design slide</button>`:""}</div>
   ${CP.link?cpLinkHtml():""}
   ${CP.lib?`<div class="cp-lib">${lib.length?lib.map((u,i)=>`<button class="cp-libi" data-cp-lib="${i}" title="${esc(u.from)}"><img src="${esc(u.url)}" alt="" loading="lazy"></button>`).join(""):'<span class="src">Pictures uploaded to this team\'s posts show here.</span>'}</div>`:""}
-  ${HOUSE_T.has(cur.template)&&cur.template!=="free"?`<div class="cp-hd">${cpHouseFields(cur)}</div>`:""}
+  ${HOUSE_T.has(cur.template)&&cur.template!=="free"?`<div class="cp-hd">${cpHouseFields(cur)}</div>`:""}${paperStrip(d,true)}
   <div class="row cp-altrow"><label for="cpAlt"><b>${car?`Slide ${si+1} alt text`:"Alt text"}</b></label><input id="cpAlt" type="text" maxlength="400" value="${esc(alt(si))}" placeholder="What the picture shows, for screen readers">${S.sample?`<button class="ai" data-cp="alt">${sideSvg("sparkle",14)}Write it</button>`:""}</div>
   <span class="src">Alt text is kept with the post to add when you publish by hand; the desk doesn't send it to Meta yet.</span></div>${cpVidFound(d)}`}
 /* The graphics the engine made for this post: pick one, then change it under Media. */
-function cpEngOpts(d){const o=d.cardOptions||[];if(!o.length)return"";const cur=JSON.stringify(d.card);
+function cpEngOpts(d){const o=d.cardOptions||[];const uq=S.sample&&CP.id?`<div class="row"><button class="ai" data-cp-unique title="A one-off design in the house look, made for this post alone">${sideSvg("sparkle",14)}Make a unique design</button></div>`:"";if(!o.length)return uq;const cur=JSON.stringify(d.card);
   return `<div class="cp-bh">⚙ From the engine <small>${o.length} graphic${o.length===1?"":"s"} made for this post · pick one, then change it below</small></div><div class="cp-opts">${o.map(x=>{const on=d.cardChoice===x.id||JSON.stringify(x.card)===cur;
-    return `<button class="cp-ob${on?" on":""}" data-cp-opt="${esc(x.id)}" aria-pressed="${on}" title="${esc(x.why||x.label||"")}"><canvas data-cp-optc="${esc(x.id)}" width="10" height="10"></canvas><small>${on?"✓ ":""}${esc(String(x.label||"Option").replace(/^(AI|Set|Previous) · /,""))}</small></button>`}).join("")}</div>`}
+    return `<button class="cp-ob${on?" on":""}" data-cp-opt="${esc(x.id)}" aria-pressed="${on}" title="${esc(x.why||x.label||"")}"><canvas data-cp-optc="${esc(x.id)}" width="10" height="10"></canvas><small>${on?"✓ ":""}${esc(String(x.label||"Option").replace(/^(AI|Set|Previous) · /,""))}</small></button>`}).join("")}</div>${uq}`}
 /* Clips the morning run found for this post, with Cut it, Trim first and No video, as on the board. */
 function cpVidFound(d){if(!CP.eng)return"";const live=S.drafts.find(x=>x.id===CP.id);if(!live)return"";let h="";try{h=videoBox(live)||""}catch(e){h=""}return h?`<div class="cp-box cp-board">${h}</div>`:""}
 /* Also from the engine: the Story, and the Reel, X long post, polls and launch pack it wrote. */
@@ -8167,6 +8212,8 @@ document.addEventListener("click",async ev=>{const box=ev.target.closest("#cpBox
   if(ds.cpGoto){cpGo(ds.cpGoto);return}
   if(ds.cpOpt){const o=(d.cardOptions||[]).find(x=>x.id===ds.cpOpt);if(!o)return;d.card=cpCopy(o.card);d.cardChoice=o.id;if(o.card?.template==="carousel"){if(d.cpType!=="reel")d.cpType="carousel";CP.slide=0}else if(d.cpType==="carousel")d.cpType="post";cpSaveSoon();cpRenderKeep();
     logFeedback({draftId:CP.id,action:"graphic-choice",chosen:o.id,label:o.label,offered:(d.cardOptions||[]).map(x=>x.id),type:d.type,issue:d.issue}).catch(()=>{});toast("Graphic chosen. Change it under Media");return}
+  if(ds.cpUnique!=null){const id=CP.id;await uniqueOption(d,t,async o=>{const live=S.drafts.find(x=>x.id===id)||d,all=[...(live.cardOptions||[]),o];await S.db.doc("drafts/"+id).update({cardOptions:all});if(CP.id===id){CP.d.cardOptions=cpCopy(all);if(CP.saved)CP.saved.cardOptions=cpCopy(all);cpRenderKeep()}});return}
+  if(ds.cpPaper){const p=putPaper(d.card?.template==="carousel"?d.card.slides[CP.slide]:d.card,ds.cpPaper);if(p){cpSaveSoon();cpRenderKeep();paperToast(p)}return}
   if(ds.cpFact!=null){const i=+ds.cpFact;CP.fpop=CP.fpop===i?null:i;cpFactsLive();return}
   if(ds.cpTick!=null){const i=+ds.cpTick;CP.ticks.has(i)?CP.ticks.delete(i):CP.ticks.add(i);const left=cpFacts(d).filter(x=>!CP.ticks.has(x.i)).length;if(!left){CP.fpop=null;toast("All facts checked. Schedule is unlocked")}else if(CP.ticks.has(i)){const nx=cpFacts(d).find(x=>!CP.ticks.has(x.i));CP.fpop=nx?nx.i:null}cpLive();return}
   if(ds.cpSel!=null){const f=(d.facts||[])[+ds.cpSel];const ta=cpEl("#cpText");const a=f&&ta&&cpAnchor(ta.value,f.claim);if(a){ta.focus();ta.setSelectionRange(a[0],a[1])}return}
