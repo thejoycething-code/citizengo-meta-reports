@@ -248,6 +248,30 @@ async function asanaTests() {
   eq('B2: nothing more for it next run', calls.filter((c) => /T5/.test(c.path)).length, 0);
   eq('B2: 47 hours late is not missed yet', A.stepFor({ status: 'scheduled', post_at: '2026-11-09T11:00:00Z', doc: { posting: { handoff: {}, asanaTaskGid: 'T', asanaSig: 'x', destinations: ['uk-fb'] } } }, { now: Date.parse('2026-11-11T10:00:00Z') }) !== 'missed', true);
 
+  // A task gone from Asana (deleted by hand, or 403): stop asking (22 Dec 2026).
+  {
+    const mk = (id, status, at, gid) => ({ id, team_id: 'uk', status, version: 1, post_at: at, doc: { title: id, final: { facebook: { text: 'a', media: [] } },
+      posting: { destinations: ['uk-fb'], at, handoff: status === 'scheduled' ? { at: 'x', by: 'chris' } : undefined, asanaTaskGid: gid, asanaUrl: 'u', asanaStage: status === 'scheduled' ? 'ready' : undefined } } });
+    db.posts.push(mk('uk-g1', 'scheduled', '2026-11-20T12:00:00Z', 'G404'), mk('uk-g2', 'rejected', null, 'G403'), mk('uk-g3', 'scheduled', '2026-11-25T12:00:00Z', 'G404b'));
+    for (const id of ['uk-g1', 'uk-g3']) { const x = db.posts.find((y) => y.id === id); x.doc.posting.asanaSig = A.sigOf(x); }
+    const goneFetch = async (url, o = {}) => {
+      const u = new URL(url);
+      if (/\/tasks\/G404/.test(u.pathname)) return { ok: false, status: 404, json: async () => ({ errors: [{ message: 'task: Not a recognized ID' }] }) };
+      if (/\/tasks\/G403/.test(u.pathname)) return { ok: false, status: 403, json: async () => ({ errors: [{ message: 'You do not have access to this task.' }] }) };
+      return asanaFetch(url, o);
+    };
+    const now = Date.parse('2026-11-23T12:00:00Z');
+    await run({ ...opts, now, asanaFetch: goneFetch });
+    const g = (id) => db.posts.find((x) => x.id === id);
+    eq('gone: past 48 hours, the post goes to the Bin as Missed', [g('uk-g1').status, g('uk-g1').doc.review.reasons, g('uk-g1').doc.posting.asanaTaskGid, g('uk-g1').doc.posting.asanaOldTask], ['rejected', ['Missed'], null, 'G404']);
+    eq('gone: a binned post forgets its task (403)', [g('uk-g2').doc.posting.asanaTaskGid, g('uk-g2').doc.posting.asanaOldTask, !!g('uk-g2').doc.posting.asanaError], [null, 'G403', false]);
+    eq('gone: one still due forgets it, ready for a new task', [g('uk-g3').status, g('uk-g3').doc.posting.asanaTaskGid, A.stepFor(g('uk-g3'), { now })], ['scheduled', null, 'create']);
+    const v = db.posts.filter((x) => /^uk-g/.test(x.id)).map((x) => x.version);
+    await run({ ...opts, now, asanaFetch: goneFetch });
+    eq('gone: nothing rewritten next run for the binned ones', [g('uk-g1').version, g('uk-g2').version], v.slice(0, 2));
+    db.posts = db.posts.filter((x) => !/^uk-g/.test(x.id));
+  }
+
   // No token (the cloud backup): no Asana at all.
   calls.length = 0;
   await run({ ...opts, asanaToken: null });

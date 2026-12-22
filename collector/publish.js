@@ -219,10 +219,40 @@ async function asanaPass({ store, live, now, log, token, fetchImpl, tally, siteC
         log(`  ✓ ${label}: task ${p.asanaTaskGid} marked Cancelled (post is ${post.status})`);
       }
     } catch (e) {
+      // The task is gone from Asana (deleted by hand, or moved where the token
+      // can't see it): stop asking about it. Before this, such posts retried
+      // every run for weeks (8,000 tries, a new post version each time).
+      if (live && step !== 'create' && A.goneError(e)) {
+        try { await taskGone({ store, post, step, stamp, label, log, tally, message: e.message }); continue; }
+        catch (e2) { log(`  ✗ ${label}: ${e2.message}`); }
+      }
       log(`  ✗ ${label}: ${e.message}`);
       if (live && step !== 'check') await patchDoc(store, post.id, () => ({ posting: { asanaError: { at: stamp, message: e.message, tries: (err.tries || 0) + 1 } } })).catch(() => {});
     }
   }
+}
+
+// Its Asana task can no longer be read (404 or 403). A post past its 48 hours
+// goes to the Bin as Missed, as if the task had been deleted for it; a
+// cancelled one just forgets the task; one still due gets a new task on the
+// next run, since it is still approved.
+async function taskGone({ store, post, step, stamp, label, log, tally, message }) {
+  const p = post.doc.posting || {};
+  const forget = { asanaTaskGid: null, asanaUrl: null, asanaSig: null, asanaMedia: null, asanaStage: null, asanaError: null, asanaPending: null, asanaGoneAt: stamp, asanaOldTask: p.asanaTaskGid };
+  if (step === 'missed') {
+    await patchDoc(store, post.id, () => ({
+      review: { by: 'publisher', at: stamp, action: 'reject', reasons: ['Missed'], note: 'Not marked posted within 48 hours of its time, and its Asana task had already been deleted or closed to the engine. This says nothing about the draft itself.' },
+      missed: { at: stamp, due: A.dueAt(post), task: p.asanaTaskGid, gone: message },
+      posting: { ...forget, handoff: null },
+    }), () => ({ status: 'rejected' }));
+    await store.engineEvent({ post_id: post.id, team_id: post.team_id, who: 'publisher', action: 'missed', detail: { task: p.asanaTaskGid, due: A.dueAt(post), gone: message } });
+    tally.missed = (tally.missed || 0) + 1;
+    log(`  ✓ ${label}: task ${p.asanaTaskGid} gone from Asana (${message}); post in the Bin as Missed`);
+    return;
+  }
+  await patchDoc(store, post.id, () => ({ posting: step === 'cancel' ? { ...forget, handoff: null, asanaCancelledAt: stamp } : forget }));
+  await store.engineEvent({ post_id: post.id, team_id: post.team_id, who: 'publisher', action: 'asana_gone', detail: { task: p.asanaTaskGid, step, message } });
+  log(`  ✓ ${label}: task ${p.asanaTaskGid} gone from Asana (${message}); ${step === 'cancel' ? 'forgotten' : 'a new one is made next run'}`);
 }
 
 // The task was completed: mark the post posted, links filed by account.

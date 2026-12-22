@@ -337,6 +337,7 @@ const quiet = () => {};
       ['made 12 hours ago', mk('d', 'review', {}, { created_at: fresh, updated_at: fresh }), false],
       ['old but a person saved it 12 hours ago', mk('e', 'review', {}, { updated_at: fresh }), false],
       ['the publisher saving it does not count', mk('f', 'hold', {}, { updated_at: fresh, updated_by: 'publisher' }), true],
+      ['the engine redrawing its picture does not count', mk('f2', 'review', { posting: { suggestedAt: '2026-11-30T14:00:00Z' } }, { updated_at: fresh, updated_by: 'engine' }), true],
       ['approved into Finishing 12 hours ago', mk('g', 'hold', { review: { at: fresh } }), false],
       ['planned for later', mk('h', 'review', { posting: { suggestedAt: '2026-12-02T14:00:00Z' } }), false],
       ['a per-account time later', mk('i', 'hold', { posting: { at: '2026-11-30T10:00:00Z', times: { 'uk-ig': '2026-12-01T18:00:00Z' } } }), false],
@@ -353,13 +354,13 @@ const quiet = () => {};
     const s9 = engine();
     s9.db.posts = cases.map(([, post]) => clone(post));
     const t9 = await run({ store: s9, privateKey: keys.privateKey, live: false, now: N, log: quiet });
-    eq('stale dry run: counts, changes nothing', [t9.would, s9.db.posts.filter((p) => p.status === 'rejected').length], [4, 1]);
+    eq('stale dry run: counts, changes nothing', [t9.would, s9.db.posts.filter((p) => p.status === 'rejected').length], [5, 1]);
     const t10 = await run({ store: s9, privateKey: keys.privateKey, live: true, now: N, log: quiet });
     const binned = s9.db.posts.filter((p) => p.doc.cleared).map((p) => p.id);
-    eq('stale live: the four go to the Bin, nothing else', [t10.stale, binned], [4, ['a', 'b', 'c', 'f']]);
+    eq('stale live: the five go to the Bin, nothing else', [t10.stale, binned], [5, ['a', 'b', 'c', 'f', 'f2']]);
     const a = s9.db.posts.find((p) => p.id === 'a');
     eq('stale live: Not used, by the publisher, where it came from', [a.status, a.doc.review.reasons, a.doc.review.by, a.doc.cleared.from, a.doc.posting.suggestedAt], ['rejected', ['Not used'], 'publisher', 'review', '2026-11-30T14:00:00Z']);
-    eq('stale live: logged', s9.db.events.filter((e) => e.action === 'stale').length, 4);
+    eq('stale live: logged', s9.db.events.filter((e) => e.action === 'stale').length, 5);
     const t11 = await run({ store: s9, privateKey: keys.privateKey, live: true, now: N, log: quiet });
     eq('stale live: second run does nothing more', t11.stale || 0, 0);
   }

@@ -188,7 +188,7 @@ const callErr = async (store, name, args, who) => { try { await tool(name)(store
   await call(store, 'engine_evergreen_update', { action: 'snooze', id: eg.post.id }, 'chris');
   bank = await call(store, 'engine_evergreen', { team: 'uk' }, 'chris');
   eq('snooze: 4 weeks, so it is coming up again, not due', bank.posts[0].state, 'coming');
-  const wo = await call(store, 'engine_evergreen_update', { action: 'went_out', id: eg.post.id, last_out: '2026-10-30' }, 'chris');
+  const wo = await call(store, 'engine_evergreen_update', { action: 'went_out', id: eg.post.id, last_out: new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10) }, 'chris');
   eq('a fresh version went out: it rests, and the snooze is cleared', [wo.post.state, wo.post.snoozed_until], ['resting', null]);
 
   // Slice 2: Connect Facebook.
