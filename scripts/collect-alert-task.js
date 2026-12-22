@@ -107,7 +107,7 @@ async function run({ mode, input = '', api, stateFile = DEFAULT_STATE, assignee,
   throw new Error('usage: collect-alert-task.js --stale|--fresh');
 }
 
-module.exports = { run, reasonsOf, taskFor, WORKSPACE };
+module.exports = { run, reasonsOf, taskFor, WORKSPACE, openTaskGid, readState, writeState };
 
 if (require.main === module) {
   (async () => {
