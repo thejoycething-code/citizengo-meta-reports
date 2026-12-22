@@ -14,6 +14,9 @@ const H = require('../lib/handoff');
 const VI = require('../lib/video-ideas');
 const CARDS = require('../lib/cards');
 const PHOTOS = require('../lib/photos');
+const PAPERS = require('../lib/papers');
+const VARIETY = require('../lib/variety');
+const photoOpts = (store) => ({ ...(store.engineCacheGet ? { cache: { get: store.engineCacheGet, set: store.engineCacheSet } } : {}), ...(store.photoOpts || {}) });
 const T = require('../lib/tracked');
 const copilot = require('../lib/copilot');
 const PS = require('../lib/post-signups');
@@ -258,7 +261,7 @@ async function engineCreate(store, args, { who }) {
   let cardNotes = [];
   if (Array.isArray(doc.cardOptions) && !doc.own && !args.source_post) {
     try {
-      const ready = await CARDS.prepare(doc, { team, posts: await store.enginePosts({ team_ids: [team], limit: 200 }), opts: store.photoOpts || {} });
+      const ready = await CARDS.prepare(doc, { team, posts: await store.enginePosts({ team_ids: [team], limit: 200 }), opts: { ...photoOpts(store), papers: await PAPERS.list(store).catch(() => []) } });
       doc = ready.doc; cardNotes = ready.notes;
     } catch (e) { console.error('card prepare:', e.message); cardNotes = ['The card check could not run, so the cards were saved as written.']; }
   }
@@ -281,12 +284,25 @@ async function enginePhotos(store, args, { who }) {
   if (!q && !person) throw err('Say what the picture should show (q), or who (who).', 'ENGINE_LIMIT');
   const posts = await store.enginePosts({ team_ids: [team], limit: 200 });
   if (args.keep) {
-    const p = (await PHOTOS.find({ q, who: person, team, posts, numbers: String(args.numbers || ''), limit: 20 }, store.photoOpts || {})).photos.find((x) => x.src === args.keep);
+    const p = (await PHOTOS.find({ q, who: person, team, posts, numbers: String(args.numbers || ''), limit: 20 }, photoOpts(store))).photos.find((x) => x.src === args.keep);
     if (!p) throw err('That photo is not in the results any more. Search again.', 'ENGINE_NOT_FOUND');
     return json({ ok: true, photo: await PHOTOS.keep(p, store.photoOpts || {}) });
   }
-  const r = await PHOTOS.find({ q, who: person, team, posts, numbers: String(args.numbers || ''), limit: Math.min(20, Number(args.limit) || 8) }, store.photoOpts || {});
+  const r = await PHOTOS.find({ q, who: person, team, posts, numbers: String(args.numbers || ''), limit: Math.min(20, Number(args.limit) || 8) }, photoOpts(store));
   return json({ ok: true, ...r, note: 'Look at the pictures before choosing. Then call again with the same q or who and keep = its src: the photo that comes back goes straight into the card. skipped = used by this team in the last 45 days.' });
+}
+
+// The latest UK front pages (lib/papers.js): the list, one page to read, or
+// the name and headline somebody has read off it.
+async function enginePapers(store, args, { who }) {
+  const ctx = await context(store, who);
+  if (!ctx.maintainer && !Object.keys(ctx.myTeams).length) throw err('Join a Content Engine team first.', 'ENGINE_NOT_MEMBER');
+  const id = String(args.id || '');
+  if (id && (args.outlet || args.headline)) { const p = await PAPERS.name(store, id, args); if (!p) throw err('That front page is not kept any more.', 'ENGINE_NOT_FOUND'); return json({ ok: true, page: p }); }
+  const days = Math.min(PAPERS.KEEP_DAYS, Math.max(1, Number(args.days) || 2)), from = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+  const pages = (await PAPERS.list(store)).filter((p) => (id ? p.id === id : p.date >= from));
+  if (id && !pages.length) throw err('That front page is not kept any more.', 'ENGINE_NOT_FOUND');
+  return json({ ok: true, pages, note: 'Open a page (url) and read the paper\'s name off its masthead and its main headline word for word, then save them with id, outlet and headline. On a card: layout "page", paper = the id. Never name a paper or quote a headline you have not read on the page.' });
 }
 
 // "Copy as an idea to Germany": any post the person can see (their own team's,
@@ -1190,6 +1206,7 @@ async function engineSources(store, args, ctx0) {
     ok: true, team: teamId, since_days: days,
     ...(countries ? { countries_rule: CO.RULE, countries, country_groups: CO.groupsOf(countries), countries_resting: resting } : {}), ...(country ? { country } : {}),
     parliament: parliament.slice(0, 40), parliament_error: parliamentError, key_clips: keyClips, campaigns, kits, listening, ...more,
+    designs_due: VARIETY.due(await store.enginePosts({ team_ids: [teamId], limit: 200 }).catch(() => [])),
     video_limit: { base: VI.DAY_BASE, max: VI.DAY_MAX },
     rules: [
       ...(countries && countries.length ? ['Every country: see countries_rule at the top (draft for every team in countries after UK and Scotland, each from its own engine_sources call).'] : []),
@@ -2846,7 +2863,8 @@ const ENGINE_TOOLS = [
   { name: 'engine_trash', description: "Content Engine: the desk's bin of rejected posts for one of your teams. action count (default) says how many the morning run has already learnt from (ready) and how many are newer (waiting); action empty archives the ready ones: they leave the desk but the morning run still reads them like rejected posts.", inputSchema: obj({ team: { type: 'string' }, action: { type: 'string', enum: ['count', 'empty'] } }, ['team']), handler: engineTrash },
   { name: 'engine_status', description: 'Content Engine: approve (schedules it; needs publishing rights for every Facebook and Instagram account), hold, changes (needs a note), reject, reopen, or mark as posted (it went out) a post.', inputSchema: obj({ id: { type: 'string' }, version: { type: 'number' }, action: { type: 'string', enum: ['approve', 'hold', 'changes', 'reject', 'reopen', 'posted'] }, note: { type: 'string' }, reasons: { type: 'array', items: { type: 'string' } } }, ['id', 'version', 'action']), handler: engineStatus },
   { name: 'engine_create', description: 'Content Engine: add a new post to Review in one of your teams (the daily engine, "Rework for…" and imports use this). A video idea people make with their own Claude: doc.videoIdea = { standalone (true: its own idea in For review; false: an optional video version of this draft), route (make: animated words Claude renders as an MP4; film: Claude writes the shoot; clip: cut from existing footage), seconds (6-60), beats [{ text (*word* = highlight), secs, look (plain|blue), shot }], ask, notes, source { kind parliament|campaign|news|own, title, who, quote, url, dated, place, petition }, footage [{ url (https), from, to (h:mm:ss), who, title, note, rights_ok }] }. The engine writes the copy-ready prompts; footage also becomes the post videoSuggestions so the desk can ask the Mini to cut it. Standalone video ideas: up to 3 a day per team, up to 7 when they come from at least two kinds of source (refused beyond that); kit posts (doc.kit) do not count. A post from Parliament carries doc.source the same shape as videoIdea.source.', inputSchema: obj({ team: { type: 'string' }, doc: { type: 'object' }, id: { type: 'string' }, source_team: { type: 'string' }, source_post: { type: 'string' } }, ['team', 'doc']), handler: engineCreate },
-  { name: 'engine_photos', description: 'Content Engine: find a photograph for a card. q (English: what the picture should show) or who (a named person; only pictures of that person come back). Looks in our own event photos, Wikimedia Commons, the UK Parliament portraits and Openverse (free licences that allow cropping and text only), leaving out pictures the team used in the last 45 days. numbers: figures the post is about, so a petition box showing its number can match. keep (a src from the results, same q or who) stores a copy and returns the photo ready for the card, with its credit.', inputSchema: obj({ team: { type: 'string' }, q: { type: 'string' }, who: { type: 'string' }, numbers: { type: 'string' }, keep: { type: 'string' }, limit: { type: 'number' } }, ['team']), handler: enginePhotos },
+  { name: 'engine_photos', description: 'Content Engine: find a photograph for a card. q (English: what the picture should show) or who (a named person; only pictures of that person come back). Looks in our own event photos, Wikimedia Commons, the UK Parliament portraits, Openverse, Pexels (places and things only) and Pixabay (free licences that allow cropping and text only), leaving out pictures the team used in the last 45 days. numbers: figures the post is about, so a petition box showing its number can match. keep (a src from the results, same q or who) stores a copy and returns the photo ready for the card, with its credit.', inputSchema: obj({ team: { type: 'string' }, q: { type: 'string' }, who: { type: 'string' }, numbers: { type: 'string' }, keep: { type: 'string' }, limit: { type: 'number' } }, ['team']), handler: enginePhotos },
+  { name: 'engine_papers', description: 'Content Engine: the latest UK newspaper front pages, kept every hour (days: how far back, 2 by default). id with outlet and headline records what the page says, read off the page itself, so it is only read once. A card shows one with layout "page" and paper = its id.', inputSchema: obj({ id: { type: 'string' }, outlet: { type: 'string' }, headline: { type: 'string' }, days: { type: 'number' } }), handler: enginePapers },
   { name: 'engine_copy', description: 'Content Engine: copy a post you can see (yours, or another team\'s scheduled or posted one) into one of your teams as a new draft in Review.', inputSchema: obj({ id: { type: 'string' }, to_team: { type: 'string' } }, ['id', 'to_team']), handler: engineCopy },
   { name: 'engine_requests', description: 'Content Engine Plan: the "draft this for that date" requests for one of your teams (open and drafted by default), optionally between from and to (YYYY-MM-DD).', inputSchema: obj({ team: { type: 'string' }, status: { type: 'string', enum: ['open', 'drafted', 'cancelled'] }, from: { type: 'string' }, to: { type: 'string' } }, ['team']), handler: engineRequests },
   { name: 'engine_request', description: 'Content Engine Plan: ask the daily engine to draft a post for a date (action create: team, for_date YYYY-MM-DD, title, optional angle, source key_date or idea), cancel an open request (action cancel: id), or record that it was drafted (action drafted: id, post_id).', inputSchema: obj({ action: { type: 'string', enum: ['create', 'cancel', 'drafted'] }, id: { type: 'number' }, team: { type: 'string' }, for_date: { type: 'string' }, title: { type: 'string' }, angle: { type: 'string' }, source: { type: 'string', enum: ['key_date', 'idea', 'evergreen'] }, evergreen_id: { type: 'number' }, post_id: { type: 'string' } }, ['action']), handler: engineRequest },
