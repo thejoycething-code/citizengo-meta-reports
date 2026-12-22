@@ -126,7 +126,7 @@
     },
     {
       "path": "/api/cron/images",
-      "schedule": "25 * * * *"
+      "schedule": "5,25,45 * * * *"
     }
   ],
   "functions": {
