@@ -181,6 +181,13 @@ const save = async (u) => { if (/broken|ThreeFour/.test(u)) throw new Error('no'
   const t1 = await L.refreshOld(db, { opts }), t2 = await L.refreshOld(db, { opts });
   eq('old drafts are redrawn once; people\'s own and approved ones are not', [t1.done, t2.done, wrote.map((w) => w[0]), wrote[0][2].doc.card.template, wrote[0][2].doc.oldCards.card.headline, wrote[0][2].doc.platforms.facebook], [1, 0, ['o1'], 'cgo', 'THE TALKS ARE BACK', 'The talks are back.']);
 
+  const bare = { id: 'o4', team_id: 'uk', status: 'review', version: 2, updated_by: 'engine', created_at: '2026-12-21T08:00:00Z', doc: { ...olds[0].doc, photoNeed: { q: 'Leinster House Dublin' }, oldCards: { ...olds[0].doc.oldCards } } };
+  olds.push(bare); eq('a redrawn draft with no photo is tried again, but not after a person changes it', [L.wantsPhoto(bare), L.wantsPhoto({ ...bare, updated_by: 'chris' }), L.wantsPhoto({ ...bare, doc: { ...bare.doc, oldCards: { ...bare.doc.oldCards, tries: 3 } } })], [true, false, false]);
+  const pics = { query: { pages: [1, 2, 3].map((n) => ({ index: n, title: `File:Leinster House Dublin ${n}.jpg`, imageinfo: [{ url: `https://upload.wikimedia.org/${n}.jpg`, width: 1600, height: 1200, mime: 'image/jpeg', extmetadata: { LicenseShortName: { value: 'CC0' } } }] })) } };
+  let calls = 0; const busy = async (url) => (/commons/.test(url) && ++calls === 1 ? { ok: false, status: 429, headers: { get: () => '1' } } : web({ 'commons.wikimedia.org': pics })(url));
+  const t3 = await L.refreshOld(db, { opts: { ...opts, gap: 0, fetchImpl: busy, save: async (u) => ({ url: `https://x.supabase.co/storage/v1/object/public/desk-assets/${u.slice(-5)}` }) } });
+  eq('a busy photo site is asked once more, and the old words come back with a picture', [t3.pictured, bare.doc.oldCards.tries, bare.doc.oldCards.card.headline, L.wantsPhoto(bare)], [1, 2, 'THE TALKS ARE BACK', false]);
+
   const mine = { title: 'My own', card: { template: 'ig1d', headline: 'HELLO THERE EVERYONE' } };
   eq('posts people compose are left alone', (await L.prepare(mine, { opts })).doc === mine, true);
   eq('the guide names every layout', Object.keys(C.LAYOUTS).every((k) => C.GUIDE.includes(`· ${k} (`)), true);

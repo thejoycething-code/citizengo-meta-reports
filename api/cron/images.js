@@ -7,6 +7,7 @@
 const { supabaseStore } = require('../../lib/store');
 const PAPERS = require('../../lib/papers');
 const { refreshOld } = require('../../lib/cards');
+const { takeTrouble } = require('../../lib/photos');
 
 module.exports = async (req, res) => {
   const send = (status, body) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(body)); };
@@ -17,6 +18,7 @@ module.exports = async (req, res) => {
   out.papers = {}; const min = new Date().getUTCMinutes();
   if (min >= 20 && min < 40) try { out.papers = await PAPERS.grab(store, { log }); } catch (e) { out.papers = { error: e.message }; }
   try { out.redrawn = await refreshOld(store, { budgetMs: 240000, log, opts: { cache: { get: store.engineCacheGet, set: store.engineCacheSet } } }); } catch (e) { out.redrawn = { error: e.message }; }
+  const trouble = takeTrouble(); if (Object.keys(trouble).length) out.photoSites = trouble;
   const bad = out.papers.error || out.redrawn.error;
   console[bad ? 'error' : 'log'](`images: ${JSON.stringify(out)}${lines.length ? `\n${lines.join('\n')}` : ''}`);
   return send(200, { ok: !bad, ...out });
