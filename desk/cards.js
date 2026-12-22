@@ -475,9 +475,11 @@
     return { fits };
   }
 
-  // What the morning run and the desk's Claude buttons are told.
+  // What the morning run and the desk's Claude buttons are told. The real front
+  // page design is left out: nothing fetches the page yet, so only a person
+  // who has one can choose it, in the desk's editor.
   const GUIDE = `- cgo (USE THIS: the approved designs, Chris 22 Dec 2026): layout + its fields. Layouts:
-${Object.entries(LAYOUTS).map(([k, l]) => `  · ${k} (${l.use}): ${l.fields.join(', ')}${l.need.includes('photo') ? '; photo' : ['type', 'big', 'date', 'list', 'line', 'duo', 'cols', 'article', 'page', 'seats', 'days'].includes(k) ? '; photo optional' : ''}${k === 'trio' ? ', photo2, photo3' : k === 'duo' || k === 'cols' ? ', photo2' : k === 'page' ? '; page {url} = the real page' : ''}. Headline up to ${l.max} characters`).join('\n')}
+${Object.entries(LAYOUTS).filter(([k]) => k !== 'page').map(([k, l]) => `  · ${k} (${l.use}): ${l.fields.join(', ')}${l.need.includes('photo') ? '; photo' : ['type', 'big', 'date', 'list', 'line', 'duo', 'cols', 'article', 'page', 'seats', 'days'].includes(k) ? '; photo optional' : ''}${k === 'trio' ? ', photo2, photo3' : k === 'duo' || k === 'cols' ? ', photo2' : k === 'page' ? '; page {url} = the real page' : ''}. Headline up to ${l.max} characters`).join('\n')}
   Any layout also takes: ground "blue" | "ink" | "paper" | "tint"; italic true for spoken words, scripture and prayer; buttonStyle "solid" | "pale" | "dark" | "line" | "arrow" | "bar" | "sign" (a signature line; signText = "Add your name here" in the post's language, button = the count, e.g. "56,142 people have signed") | "link"; tall true for a 9:16 Story. full: at "top" puts the words above. items = one line each, "first | second" ("15 January | MPs vote", or for bars "UK | 24").
   cheer "confetti" | "rays" | "bunting" for victories and good news, on full, split, big, type and list: use it, these posts should celebrate. tag "Satire" (in the post's language) on every mock document or notice. The logo is small, in full colour or solid white; logo "faint" or "none" only where the post itself calls for it, such as mourning.
   A words-only card takes a photo as a quiet background: ask for one with photoNeed whenever a fitting picture is likely. Prayer and remembrance: a different sombre picture each time (candles, hands, a church, a graveside), chosen for the words. sheet: names in items only when the people agreed to be shown; otherwise write "Signed" in the post's language.

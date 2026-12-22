@@ -102,13 +102,15 @@ const save = async (u) => { if (/broken|ThreeFour/.test(u)) throw new Error('no'
   eq('the draft passed in is not changed', [doc.cardOptions.length, !!doc.cardOptions[0].card.photo], [3, false]);
   out = await L.prepare(doc, { team: 'uk', opts: { fetchImpl: async () => { throw new Error('down'); }, save } });
   eq('no photo to be had: the same words without one', [out.doc.card.layout, out.doc.card.headline, L.blocking(C.check(out.doc.card)).length], ['type', 'Rachel weeping for her children', 0]);
+  out = await L.prepare({ cardOptions: [{ id: 'a', card: cgo({ layout: 'page', headline: 'We read the papers for you', outlet: 'The Daily Telegraph', dated: '22 December' }) }], cardChoice: 'a' }, { team: 'uk', opts: { save } });
+  eq('a front page card with no page becomes words only', [out.doc.card.layout, out.doc.card.outlet, out.doc.card.headline], ['type', undefined, 'We read the papers for you']);
   out = await L.prepare({ title: 'T', altText: 'Good words here. More.', card: { template: 'free', layers: [] }, cardOptions: [{ id: 'x', card: { template: 'free', layers: [] } }] }, { opts });
   eq('no good card left: the post still gets one', [out.doc.card.template, out.doc.card.headline, C.check(out.doc.card).length], ['cgo', 'Good words here.', 0]);
   out = await L.prepare({ title: 'T', cardOptions: [{ id: 'x', card: cgo({ layout: 'type', headline: 'Podpisz petycję dziś', button: '15 958 podpisów', buttonStyle: 'sign' }) }] }, { team: 'pl', opts });
   eq('an English signature line never lands on a Polish card', out.doc.card.buttonStyle, 'solid');
   const mine = { title: 'My own', card: { template: 'ig1d', headline: 'HELLO THERE EVERYONE' } };
   eq('posts people compose are left alone', (await L.prepare(mine, { opts })).doc === mine, true);
-  eq('the guide names every layout', Object.keys(C.LAYOUTS).every((k) => C.GUIDE.includes(`· ${k} (`)), true);
+  eq('the guide names every layout but the front page, which needs a person', Object.keys(C.LAYOUTS).every((k) => k === 'page' ? !C.GUIDE.includes('· page (') : C.GUIDE.includes(`· ${k} (`)), true);
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
