@@ -86,6 +86,11 @@
   const TEXT_FIELDS = Object.keys(LABELS).filter((k) => !['layout', 'ground', 'items', 'cheer', 'logo'].includes(k));
   const has = (c, k) => (/^photo|^page$/.test(k) ? !!(c[k] && c[k].url) : k === 'items' ? itemsOf(c.items).length > 0 : !!str(c[k]));
   // Each issue: { code, field, msg }. An empty list means the card can go out.
+  // A Bible reference on its own ("Acts 7:60", "Matthew 2:16-18 NIV", "1 Juan 4,8"), shown as the quote's citation.
+  function scripture(v) {
+    return /^(?:[1-3]\s?)?\p{Lu}[\p{Ll}.]+(?:\s(?:of\s|de\s)?\p{Lu}[\p{Ll}.]+)*\s\d+[:,.]\s?\d+(?:\s?[-–]\s?\d+(?:[:,.]\d+)?)?(?:,?\s*\(?(?:NIV|NIVUK|KJV|ESV|NRSV|RSV|NKJV|NLT)\)?)?$/u.test(String(v || '').trim());
+  }
+
   function check(card) {
     const out = []; const add = (code, field, msg) => out.push({ code, field, msg });
     if (!card || typeof card !== 'object') return [{ code: 'empty', field: 'card', msg: 'There is no card.' }];
@@ -300,9 +305,9 @@
     const tall = h > 800, M = 36, T0 = tall ? 120 : 40, B0 = tall ? 150 : 34; // Stories keep clear of the app's own buttons
     const rect = (x, y, ww, hh, col) => { ctx.fillStyle = col; ctx.fillRect(x, y, ww, hh); };
     const shade = (x, y, ww, hh, stops) => { const q = ctx.createLinearGradient(0, y, 0, y + hh); stops.forEach(([p, a]) => q.addColorStop(p, `rgba(12,15,19,${a})`)); ctx.fillStyle = q; ctx.fillRect(x, y, ww, hh); };
-    let shot = null; // where the first photograph sits, for its credit
+    let shot = null; // the box of the first credited photograph, for its credit
     const pic = (p, x, y, ww, hh) => {
-      if (!shot && p && p.url && p.credit) shot = [Math.min(w, x + ww), Math.max(0, y)];
+      if (!shot && p && p.url && p.credit) shot = [Math.max(0, x), Math.max(0, y), Math.min(w, x + ww), Math.min(h, y + hh)];
       ctx.save(); ctx.beginPath(); ctx.rect(x, y, ww, hh); ctx.clip();
       // pan: [slide, slides] runs one wide picture across a carousel.
       if (p && Array.isArray(p.pan) && p.pan[1] > 1) env.photo(ctx, p, x - p.pan[0] * ww, y, ww * p.pan[1], hh); else env.photo(ctx, p || {}, x, y, ww, hh);
@@ -370,22 +375,22 @@
     // and shrinks before anything is cut. Returns where the words start.
     let fits = true;
     const stack = (x, y, ww, hh, gg, o = {}) => {
-      const gap = 14, hs = (o.heads || [['headline', c.italic, 0]]);
+      const gap = 14, cite = !!c.italic && scripture(c.sub), hs = (o.heads || [['headline', c.italic, 0]]);
       const make = (size, s2) => { const out = [];
         if (!o.noLabel && str(c.label)) out.push([small(plain(c.label), 19 * s2, ww, 500), gg.mu]);
         if (o.number) { let ns = o.number; font(ns, SERIF, 600); track(-0.065, ns); while (ns > 40 && ctx.measureText(plain(c.number)).width > ww) { ns -= 2; font(ns, SERIF, 600); track(-0.065, ns); } track(0, ns); out.push([block(plain(c.number).replace(/ /g, '\u00a0'), { size: ns, fam: SERIF, weight: 600, lh: 1.02, ls: -0.065, ww: ww + 40 }), gg.num, -4]); }
         hs.forEach(([f, it]) => { if (str(c[f])) out.push([head(plain(c[f]), size, ww, it, o.fam), gg.fg, 0, 1]); });
         if (o.mid) out.push([o.mid(ww, s2), gg.fg]);
-        if (!o.noSub && str(c.sub)) out.push([small(plain(c.sub), (o.subSize || 21) * s2, ww), gg.mu]);
+        if (!o.noSub && str(c.sub)) out.push(cite ? [small(plain(c.sub), 19 * s2, ww, 600), gg.bg === BLUE ? '#fff' : gg.neg ? '#7FB0FF' : '#2B6BDB', 0, 0, 1] : [small(plain(c.sub), (o.subSize || 21) * s2, ww), gg.mu]);
         if (!o.noSub && str(c.name)) out.push([{ ...by(ww, s2) }, gg.mu]);
         return out; };
       const by = (bw, s2) => { const a = block(plain(c.name), { size: 19 * s2, ww: bw, weight: 700, lh: 1.35 }), b = str(c.role) ? block(plain(c.role), { size: 19 * s2, ww: bw, lh: 1.35 }) : null; return { h: a.h + (b ? b.h : 0), draw: (bx, yy, col) => { a.draw(bx, yy, col); if (b) b.draw(bx, yy + a.h, col); } }; };
-      const total = (bs) => bs.reduce((a, b) => a + b[0].h, 0) + gap * Math.max(0, bs.length - 1);
+      const gapOf = (b) => (b[4] ? 8 : gap), total = (bs) => bs.reduce((a, b, i) => a + b[0].h + (i ? gapOf(b) : 0), 0);
       const maxLines = o.maxLines || 7; let best = null;
       for (const s2 of o.sizes || [1, 0.92, 0.84]) { for (let s = o.max || 54; s >= (s2 > 1 ? 40 : o.min || 24); s--) { const bs = make(s, s2); if (total(bs) <= hh * (o.fill || 1) && !bs.some((b) => b[0].over || (b[3] && b[0].n > maxLines))) { best = bs; break; } } if (best) break; }
       if (!best) { best = make(o.min || 24, 0.84); if (total(best) > hh + 1 || best.some((b) => b[0].over)) fits = false; }
       let yy = o.at === 'bottom' ? y + hh - total(best) : o.at === 'middle' ? y + Math.max(0, (hh - total(best)) / 2) : y; const start = yy;
-      const paint = () => best.forEach(([b, col, dx]) => { b.draw(x + (dx || 0), yy, col); yy += b.h + gap; });
+      const paint = () => best.forEach((r, i) => { const [b, col, dx] = r; if (i) yy += gapOf(r); b.draw(x + (dx || 0), yy, col); yy += b.h; });
       if (o.before) o.before(start); paint(); return start;
     };
     const base = h - B0 - barH, colH = (top) => base - footH - 20 - top;
@@ -496,7 +501,14 @@
     }
     bar();
     const credits = [c.photo, c.photo2, c.photo3].map((p) => (p && p.url ? str(p.credit) : '')).filter(Boolean);
-    if (credits.length) { ctx.save(); const [cx, cy] = shot || [w, 0], line = `${credits.every((x) => /^AI-generated/.test(x)) ? '' : 'Photo: '}${credits.join(' · ')}`; ctx.translate(cx - 7, Math.max(tall ? 130 : 16, cy + 14)); ctx.rotate(Math.PI / 2); font(9, SANS, 500); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 4 * k; for (let i = 0; i < 2; i++) ctx.fillText(line, 0, 0, h * 0.5); ctx.restore(); }
+    if (credits.length) {
+      // Small and level, in the quiet margin under the logo when the photo runs to the foot of the card; otherwise in the photo's own lower corner.
+      const [x0, , x1, y1] = shot || [0, 0, w, h], low = y1 >= h - 1 && !barH, line = `${credits.every((x) => /^AI-generated/.test(x)) ? '' : 'Photo: '}${credits.join(' · ')}`;
+      ctx.save(); font(10, SANS, 400); ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(241,244,248,.62)';
+      if (low) ctx.fillText(line, w - M, h - B0 + (tall ? 26 : 21), w - 2 * M);
+      else { ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 3 * k; ctx.fillText(line, x1 - 12, y1 - 10, (x1 - x0) - 24); }
+      ctx.restore();
+    }
     ctx.restore();
     return { fits };
   }
@@ -514,8 +526,8 @@
 ${Object.entries(LAYOUTS).map(([k, l]) => `  · ${k} (${l.use}): ${l.fields.join(', ')}${l.need.includes('photo') ? '; photo' : ['type', 'big', 'date', 'list', 'line', 'duo', 'cols', 'article', 'page', 'seats', 'days'].includes(k) ? '; photo optional' : ''}${k === 'trio' ? ', photo2, photo3' : k === 'duo' || k === 'cols' ? ', photo2' : k === 'page' ? '; paper = its id from engine_papers, or page {url} = the real page' : ''}. Headline up to ${l.max} characters`).join('\n')}
   Any layout also takes: ground "blue" | "ink" | "paper" | "tint"; italic true for spoken words, scripture and prayer; buttonStyle "solid" | "pale" | "dark" | "line" | "arrow" | "bar" | "sign" (a signature line; signText = "Add your name here" in the post's language, button = the count, e.g. "56,142 people have signed") | "link"; tall true for a 9:16 Story. full: at "top" puts the words above. items = one line each, "first | second" ("15 January | MPs vote", or for bars "UK | 24").
   cheer "confetti" | "rays" | "bunting" for victories and good news, on full, split, big, type and list: use it, these posts should celebrate. tag "Satire" (in the post's language) on every mock document or notice. The logo is small, in full colour or solid white; logo "faint" or "none" only where the post itself calls for it, such as mourning.
-  A words-only card takes a photo as a quiet background: ask for one with photoNeed whenever a fitting picture is likely. Prayer and remembrance: a different sombre picture each time (candles, hands, a church, a graveside), chosen for the words. sheet: names in items only when the people agreed to be shown; otherwise write "Signed" in the post's language.
+  A words-only card takes a photo as a quiet background: ask for one with photoNeed whenever a fitting picture is likely. Prayer, scripture and feasts: religious art of that story (a stained-glass window or a painting), chosen for the words; other remembrance: a different sombre picture each time. sheet: names in items only when the people agreed to be shown; otherwise write "Signed" in the post's language.
   Headlines are sentences in sentence case, never capitals, never one word, no hashtags. Words must come from the post and its facts; quotes word for word with name and role. Prayer and mourning cards carry no button. Photos: photo {url, fx, fy, z, alt, credit}; one wide photo across a carousel: the same photo on each slide with pan [slide index from 0, number of slides].`;
 
-  return { LAYOUTS, LABELS, GROUNDS, BUTTONS, CHEER, LOGOS, GUIDE, UNIQUE, check, upgrade, wordsOf, altOf, sentence, onBrand, itemsOf, num, draw, quoted };
+  return { LAYOUTS, LABELS, GROUNDS, BUTTONS, CHEER, LOGOS, GUIDE, UNIQUE, check, upgrade, wordsOf, altOf, sentence, onBrand, itemsOf, num, draw, quoted, scripture };
 });
