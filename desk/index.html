@@ -2320,7 +2320,7 @@ const ACC_SHORT={"uk-fb":"FB","uk-ig":"IG","uk-x":"X","sc-fb":"Scot FB","sc-ig":
 function qAvatar(k){const p=platOfKey(k);const sc=/^sc-/.test(k);return `<span class="cp-av sm qav${sc?" sc":""}" title="${esc(accLabel(k))}" aria-label="${esc(accLabel(k))}">${sc?"SC":"GO"}<i class="nb ${p}" aria-hidden="true">${p==="facebook"?"f":p==="instagram"?"◎":"𝕏"}</i></span>`}
 function qAccts(d){const ds=((d.posting||{}).destinations)||defaultDests(d);return ds.map(qAvatar).join("")}
 // The 72-hour auto-clear (22 Dec 2026): when an untouched draft goes to the Bin.
-function qPack(d){return d.pack&&d.pack.id&&["pending","changes"].includes(d.status||"pending")?`<span class="qpk" title="Drafted together for the feast days; open one to approve them all">${esc(d.pack.title||"Feast-day pack")}</span>`:""}
+function qPack(d){return d.pack&&d.pack.id&&["pending","changes"].includes(d.status||"pending")?`<span class="qpk" title="Drafted together for the feast days; each is approved on its own">${esc(d.pack.title||"Feast-day pack")}</span>`:""}
 function qClears(d){if(!d._clears||!["pending","changes","hold"].includes(d.status))return"";const h=(Date.parse(d._clears)-Date.now())/3600e3;if(!(h>-1))return"";const t=h<1?"Clears within the hour":h<48?`Clears in ${Math.round(h)} h`:`Clears in ${Math.round(h/24)} days`;return`<span class="qclr${h<12?" soon":""}" title="Untouched drafts go to the Bin 72 hours after anyone last worked on them, once their planned time has passed. Restore brings them back.">${esc(t)}</span>`}
 function qPill(d){const st=tabOf(d),g=d.posting||{};const P=(t,c,ti)=>`<span class="rp ${c}"${ti?` title="${esc(ti)}"`:""}>${esc(t)}</span>`;
   if(st==="pending"&&isVidIdea(d))return P("Video prompt ready","ok","Copy the prompt into your own Claude to make the video. Nothing is made until someone does");
@@ -2346,7 +2346,7 @@ document.addEventListener("click",async ev=>{const r=ev.target.closest("[data-bu
   if(a==="cancel"){S.bulkNo=false;renderQueue();return}
   if(a!=="ok"&&a!=="noGo"&&a!=="no")return;b.disabled=true;
   await bulkMove(S.drafts.filter(d=>S.ticks.has(d.id)),a==="ok"?"hold":"rejected")});
-/* Approve or bin several drafts at once: the bulk bar, and a feast-day pack's "Approve all". */
+/* Approve or bin several ticked drafts at once (the bulk bar). */
 async function bulkMove(pick,to){const reasons=[];const prev=[];let ok=0,bad=0;
   for(const d of pick){const review={by:S.me,at:new Date().toISOString(),...(to==="rejected"?{reasons,note:"Binned from the board"}:{})};const was=[d,d.status||"pending",JSON.parse(JSON.stringify(d.review||{}))];
     try{await S.db.doc("drafts/"+d.id).update({status:to,review});if(to!=="rejected")await logFeedback({draftId:d.id,action:to,type:d.type,issue:d.issue});ok++;prev.push(was)}catch(e){bad++}}
@@ -2602,7 +2602,7 @@ function reasonBar(isRej){return `<div class="row"><b style="font-size:13.5px">$
     <div class="row"><input type="text" id="decNote" placeholder="${isRej?"Anything else? (optional)":"Describe the change"}"><button class="btn ${isRej?"bad":"warn"}" data-act="${isRej?"confirmReject":"confirmChanges"}">${isRej?"Reject":"Send back for changes"}</button><button class="btn" data-act="cancelMode">Cancel</button></div>`}
 function ideaDecide(d){if(!S.db)return `<div class="state">Read-only view.</div>`;if(d.status==="rejected")return decideBar(d,"rejected",false);
   if(S.mode==="reject")return reasonBar(true);
-  return `<div class="row"><span class="src">${isVidIdea(d)?"Approve it to make it: it moves to Finishing, where you upload the video your Claude made. Reject sends it to the Bin.":"Approve the idea to finish it in Finishing. Reject sends it to the Bin."}</span>${isVidIdea(d)?`<button class="btn" data-vi-copy>Copy video prompt</button>`:""}<button class="btn bad" data-act="reject">Reject</button>${packMates(d).length>1?`<button class="btn" data-act="approvePack">Approve all ${packMates(d).length}</button>`:""}<button class="btn primary" data-act="approveIdea">Approve idea</button></div>`}
+  return `<div class="row"><span class="src">${isVidIdea(d)?"Approve it to make it: it moves to Finishing, where you upload the video your Claude made. Reject sends it to the Bin.":"Approve the idea to finish it in Finishing. Reject sends it to the Bin."}</span>${isVidIdea(d)?`<button class="btn" data-vi-copy>Copy video prompt</button>`:""}<button class="btn bad" data-act="reject">Reject</button><button class="btn primary" data-act="approveIdea">Approve idea</button></div>`}
 /* The time a post starts on: your pick, else the time picked for it (if still ahead), else our next best slot. */
 function whenDefault(d){const p=d.posting||{};const dests=p.destinations||defaultDests(d);
   const v=p.at||p.suggestedAt;const x=v?new Date(v):null;
@@ -4268,10 +4268,10 @@ function lintDraft(d){const w=[],c=d.card||{},T=c.template;staleReasons(d).forEa
   if(/\[ACTION LINK\]/.test(all)&&!d.action?.url)w.push("There’s an [ACTION LINK] placeholder but no petition is linked.");
   if(T==="reel"&&!/\*/.test(c.caption||""))w.push("Reel cover: mark the impact word with *stars* so it gets the blue highlight.");
   return w}
-/* Feast-day packs (Chris, 22 Dec 2026): the morning run drafts a season's feasts together (doc.pack), each with its time; approve them in one tap. */
+/* Feast-day packs (Chris, 22 Dec 2026): the morning run drafts a season's feasts together (doc.pack), each with its time. Each is approved on its own (Chris, 22 Dec). */
 function packMates(d){const P=d.pack;if(!P||!P.id)return[];return S.drafts.filter(x=>x.pack&&x.pack.id===P.id&&x._team===d._team&&["pending","changes"].includes(x.status||"pending")).sort((a,b)=>String((a.posting||{}).suggestedAt||"").localeCompare(String((b.posting||{}).suggestedAt||"")))}
 function packBox(d){const P=d.pack;if(!P||!P.id)return"";const m=packMates(d);const t=x=>{const v=(x.posting||{}).at||(x.posting||{}).suggestedAt;const w=v?new Date(v):null;return w&&!isNaN(w)?w.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"No time yet"};
-  return `<div class="fpack"><h3>${esc(P.title||"Feast-day pack")}</h3><p>Written for Christians of every tradition. Each post keeps its own time; Approve all sends the whole pack to Finishing.</p>${m.length?`<ol>${m.map(x=>`<li${x.id===d.id?' class="on"':""}><span class="fpt">${esc(t(x))}</span> <a href="#" data-act="openPack" data-id="${esc(x.id)}">${esc(x.title||"")}</a></li>`).join("")}</ol>`:`<p>The rest of this pack has been approved or binned.</p>`}</div>`}
+  return `<div class="fpack"><h3>${esc(P.title||"Feast-day pack")}</h3><p>Written for Christians of every tradition. Each post keeps its own time and is approved on its own.</p>${m.length?`<ol>${m.map(x=>`<li${x.id===d.id?' class="on"':""}><span class="fpt">${esc(t(x))}</span> <a href="#" data-act="openPack" data-id="${esc(x.id)}">${esc(x.title||"")}</a></li>`).join("")}</ol>`:`<p>The rest of this pack has been approved or binned.</p>`}</div>`}
 function launchBox(d){const L=d.launch;if(!L)return"";const li=a=>(a||[]).map(x=>`<li><b>${esc(x.title||"")}</b>${x.detail?" · "+esc(x.detail):""}</li>`).join("");const ideas=(L.videoIdeas||[]).length+(L.designIdeas||[]).length;
   return `<div class="launch"><h3>Launch pack${L.petitionId?" · petition "+esc(L.petitionId):""}${L.launched?" · launched "+esc(L.launched):""}</h3><p>The first 24 hours decide a petition's total (R4).</p>
   ${(L.schedule||[]).length?`<ol>${L.schedule.map(x=>`<li><b>${esc(x.when||"")}</b>: ${esc(x.what||"")}</li>`).join("")}</ol>`:""}
@@ -4553,7 +4553,6 @@ Return only the new post text, nothing else.`;
     const patch=act==="pubRetry"?{publishErrors:{[k]:null},publishing:{[k]:null}}:{publishErrors:{[k]:null},publishing:{[k]:null},published:{[k]:{at:new Date().toISOString(),by:S.me,url:null,manual:true}}};
     try{await S.db.doc("drafts/"+d.id).update(patch);toast(act==="pubRetry"?`Retrying ${accLabel(k)}: the publisher picks it up within 5 minutes`:`${accLabel(k)} marked as posted`)}catch(e){failToast(e,"Couldn't save that")}return}
   if(act==="openPack"){ev.preventDefault();S.openId=b.dataset.id;resetDraftUi();renderAll();return}
-  if(act==="approvePack"){const m=packMates(d);if(!m.length)return;b.disabled=true;await bulkMove(m,"hold");return}
   if(act==="approve"){const pst=readPosting();if(!pst.destinations.length){toast("Pick at least one place to post it");return}
     {const cl=pst.collaborators||[];const bad=cl.filter(h=>!/^[a-z0-9._]{1,30}$/.test(h));if(bad.length){toast("Not an Instagram handle: "+bad.join(", "));return}if(cl.length>3){toast("Instagram allows 3 collaborators at most");return}}
     const now=!b.dataset.hold&&S.postNow;S.postNow=false;
