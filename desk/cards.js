@@ -490,7 +490,7 @@
     }
     bar();
     const credits = [c.photo, c.photo2, c.photo3].map((p) => (p && p.url ? str(p.credit) : '')).filter(Boolean);
-    if (credits.length) { ctx.save(); const [cx, cy] = shot || [w, 0], line = `Photo: ${credits.join(' · ')}`; ctx.translate(cx - 7, Math.max(tall ? 130 : 16, cy + 14)); ctx.rotate(Math.PI / 2); font(9, SANS, 500); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 4 * k; for (let i = 0; i < 2; i++) ctx.fillText(line, 0, 0, h * 0.5); ctx.restore(); }
+    if (credits.length) { ctx.save(); const [cx, cy] = shot || [w, 0], line = `${credits.every((x) => /^AI-generated/.test(x)) ? '' : 'Photo: '}${credits.join(' · ')}`; ctx.translate(cx - 7, Math.max(tall ? 130 : 16, cy + 14)); ctx.rotate(Math.PI / 2); font(9, SANS, 500); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 4 * k; for (let i = 0; i < 2; i++) ctx.fillText(line, 0, 0, h * 0.5); ctx.restore(); }
     ctx.restore();
     return { fits };
   }

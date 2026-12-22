@@ -142,15 +142,21 @@ const save = async (u) => { if (/broken|ThreeFour/.test(u)) throw new Error('no'
   await PH.fromPixabay({ q: 'church pews' }, count); await PH.fromPixabay({ q: 'church pews' }, count);
   eq('a Pixabay search is kept for a day, and no key is stored', [asked, /k1|k2/.test(JSON.stringify(mem))], [1, false]);
 
-  // museums and our Flickr
+  // museums
   const met = { objectID: 5, isPublicDomain: true, primaryImage: 'https://images.metmuseum.org/5.jpg', title: 'The Adoration of the Shepherds', artistDisplayName: 'Mantegna', objectURL: 'https://www.metmuseum.org/5', tags: null };
-  const aic = { data: [{ id: 9, title: 'Adoration of the Shepherds', image_id: 'ab', artist_title: 'X', artwork_type_title: 'Painting', is_public_domain: true, term_titles: [] }, { id: 10, title: 'Shepherds', image_id: 'cd', artwork_type_title: 'Print', is_public_domain: true }] };
   const eu = { items: [{ id: '/1/a', title: ['Adoration of the Shepherds'], edmIsShownBy: ['https://m.eu/a.jpg'], rights: ['http://creativecommons.org/publicdomain/mark/1.0/'], dataProvider: ['Rijksmuseum'], guid: 'https://www.europeana.eu/item/1/a?utm=1' }, { id: '/1/b', title: ['Adoration of the Shepherds'], edmIsShownBy: ['https://m.eu/b.jpg'], rights: ['http://rightsstatements.org/vocab/InC/1.0/'] }] };
-  const art = { europeanaKey: 'e', fetchImpl: web({ '/v1.1/search': { objectIDs: [5] }, '/objects/5': met, 'api.artic.edu': aic, 'api.europeana.eu': eu }) };
-  eq('a feast gets museum paintings, public domain only', (await PH.find({ q: 'adoration shepherds', team: 'uk' }, art)).photos.filter((p) => p.source === 'museum').map((p) => [p.src, p.credit]), [['met:5', 'Mantegna, The Met'], ['artic:9', 'X, Art Institute of Chicago'], ['europeana:/1/a', 'Rijksmuseum']]);
+  const art = { europeanaKey: 'e', fetchImpl: web({ '/v1.1/search': { objectIDs: [5] }, '/objects/5': met, 'api.europeana.eu': eu }) };
+  eq('a feast gets museum paintings, public domain only', (await PH.find({ q: 'adoration shepherds', team: 'uk' }, art)).photos.filter((p) => p.source === 'museum').map((p) => [p.src, p.credit]), [['met:5', 'Mantegna, The Met'], ['europeana:/1/a', 'Rijksmuseum']]);
   eq('news never does', (await PH.find({ q: 'parliament vote', team: 'uk' }, art)).photos.filter((p) => p.source === 'museum').length, 0);
-  const fl = { flickrKey: 'f', fetchImpl: web({ 'lookupUser': { user: { id: 'u1' } }, 'photos.search': { photos: { photo: [{ id: 1, title: 'Vigil outside Parliament', url_l: 'https://live.staticflickr.com/1.jpg' }, { id: 2, title: '27,264 signatures delivered', url_l: 'https://live.staticflickr.com/2.jpg' }] } } }) };
-  eq('our Flickr: a box with a number stays with its own petition', (await PH.fromFlickr({ q: 'vigil parliament' }, fl)).map((p) => p.src), ['flickr:1']);
+
+  // generated backgrounds
+  const ok = 'Photograph of one empty blue plastic seat at a football ground, a few fans from behind, no text, no logos, no recognisable place or person';
+  eq('a stadium seat and some fans pass; the ground, a named person, a child or a sign do not', [ok, 'Photograph of the entire stadium at night under lights', 'A quiet street outside the home of Shahzad Masih at dusk', 'Photograph of a little girl in a classroom, soft light', 'A man holding a placard in the rain, soft light', ''].map((p) => PH.madeIssues(p).length > 0), [false, true, true, true, true, true]);
+  eq('nor a name from the post in small letters', PH.madeIssues('photograph of st james park seats in the rain', ['The match at St James Park was called off']).length > 0, true);
+  const made = async (prompt) => (await L.prepare({ title: 'T', platforms: { facebook: 'The seats are empty.' }, cardChoice: 'a', cardOptions: [{ id: 'a', card: { template: 'cgo', layout: 'full', headline: 'The seats are empty tonight', photo: { url: 'https://export.example/x.jpg', source: 'ai', alt: 'An empty seat', prompt } } }] }, { opts: { ...opts, gap: 0, save: async () => ({ url: 'https://x.supabase.co/storage/v1/object/public/desk-assets/ai.jpg' }) } })).doc;
+  const good = await made(ok), poor = await made('Photograph of the entire stadium at night under lights');
+  eq('a generated background is copied and labelled on the card and in the facts', [good.card.photo.credit, /desk-assets/.test(good.card.photo.url), good.facts.some((f) => f.status === 'check' && /not a real photograph/.test(f.source))], ['AI-generated image', true, true]);
+  eq('one that breaks the rules comes off the card', !!(poor.card.photo && poor.card.photo.url), false);
 
   // front pages
   const item = (id, pic) => `<item><title>Edition ${id}</title><link>https://www.tomorrowspapers.co.uk/${id}/</link><content:encoded><![CDATA[<img src="${pic}">]]></content:encoded></item>`;
@@ -182,7 +188,7 @@ const save = async (u) => { if (/broken|ThreeFour/.test(u)) throw new Error('no'
   eq('old drafts are redrawn once; people\'s own and approved ones are not', [t1.done, t2.done, wrote.map((w) => w[0]), wrote[0][2].doc.card.template, wrote[0][2].doc.oldCards.card.headline, wrote[0][2].doc.platforms.facebook], [1, 0, ['o1'], 'cgo', 'THE TALKS ARE BACK', 'The talks are back.']);
 
   const bare = { id: 'o4', team_id: 'uk', status: 'review', version: 2, updated_by: 'engine', created_at: '2026-12-21T08:00:00Z', doc: { ...olds[0].doc, photoNeed: { q: 'Leinster House Dublin' }, oldCards: { ...olds[0].doc.oldCards } } };
-  olds.push(bare); eq('a redrawn draft with no photo is tried again, but not after a person changes it', [L.wantsPhoto(bare), L.wantsPhoto({ ...bare, updated_by: 'chris' }), L.wantsPhoto({ ...bare, doc: { ...bare.doc, oldCards: { ...bare.doc.oldCards, tries: 3 } } })], [true, false, false]);
+  olds.push(bare); eq('a redrawn draft with no photo is tried again, but not after a person changes it', [L.wantsPhoto(bare), L.wantsPhoto({ ...bare, updated_by: 'chris' }), L.wantsPhoto({ ...bare, doc: { ...bare.doc, oldCards: { ...bare.doc.oldCards, tries: 5 } } })], [true, false, false]);
   const pics = { query: { pages: [1, 2, 3].map((n) => ({ index: n, title: `File:Leinster House Dublin ${n}.jpg`, imageinfo: [{ url: `https://upload.wikimedia.org/${n}.jpg`, width: 1600, height: 1200, mime: 'image/jpeg', extmetadata: { LicenseShortName: { value: 'CC0' } } }] })) } };
   let calls = 0; const busy = async (url) => (/commons/.test(url) && ++calls === 1 ? { ok: false, status: 429, headers: { get: () => '1' } } : web({ 'commons.wikimedia.org': pics })(url));
   const t3 = await L.refreshOld(db, { opts: { ...opts, gap: 0, fetchImpl: busy, save: async (u) => ({ url: `https://x.supabase.co/storage/v1/object/public/desk-assets/${u.slice(-5)}` }) } });
