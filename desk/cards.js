@@ -82,7 +82,7 @@
 
   /* ---------------------------------------------------------------- check */
   const JUNK = /\b(undefined|NaN)\b|\[object |\{\{|\[(?:number|name|date|headline|photo|insert|tbc|x+)\b|lorem ipsum/i;
-  const caps = (t) => { const l = plain(t).replace(/[^\p{L}]/gu, ''); return l.length > 12 && l.replace(/[^\p{Lu}]/gu, '').length / l.length > 0.7; };
+  const caps = (t) => { const l = plain(t).replace(/[^\p{L}]/gu, ''); return (l.length > 12 && l.replace(/[^\p{Lu}]/gu, '').length / l.length > 0.7) || (!/\p{Ll}/u.test(l) && (plain(t).match(/\p{Lu}{4,}/gu) || []).length > 1); };
   const TEXT_FIELDS = Object.keys(LABELS).filter((k) => !['layout', 'ground', 'items', 'cheer', 'logo'].includes(k));
   const has = (c, k) => (/^photo|^page$/.test(k) ? !!(c[k] && c[k].url) : k === 'items' ? itemsOf(c.items).length > 0 : !!str(c[k]));
   // Each issue: { code, field, msg }. An empty list means the card can go out.
@@ -178,10 +178,12 @@
   // itself writes them ("WHO", "Westminster"), so names keep their capitals.
   const EN_CAPS = /^(january|february|april|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|christmas|easter|advent|god|jesus|christ|christian|christians)$/i;
   const MONTHS = /^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|gennaio|febbraio|aprile|maggio|giugno|luglio|settembre|ottobre|dicembre|janeiro|fevereiro|março|maio|junho|julho|setembro|outubro|novembro|dezembro|januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december|stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|września|października|listopada|grudnia|siječnja|veljače|ožujka|travnja|svibnja|lipnja|srpnja|kolovoza|rujna|listopada|studenoga|prosinca|januára|februára|apríla|mája|júna|júla|augusta|septembra|októbra|novembra|decembra|január|február|március|április|május|június|július|augusztus|szeptember|október|januar|februar|märz|august|dezember|de|del|du|di|do|le|la|el|les|los|las|et|y|e|und|en|i|a)$/i;
+  // Ordinary words people put in capitals to stress them; never initials.
+  const SHOUTED = /^(ever|never|not|no|all|now|only|every|stop|again|back|must|real|zero|both|more|none|why)$/i;
   // strict: a label in capitals is left off ('') when it has a word the post never shows us how to write.
   function sentence(text, sources, lang, { start = true, short = false, strict = false } = {}) {
     if (!caps(text) && !(short && /\p{Lu}{2}/u.test(str(text)) && !/\p{Ll}/u.test(str(text)))) return str(text);
-    const seen = {};
+    const seen = {}, titles = new Set();
     [].concat(sources || []).filter(Boolean).forEach((s) => {
       const words = String(s).split(/\s+/);
       words.forEach((w, i) => {
@@ -189,12 +191,16 @@
         const start = i === 0 || /[.!?:"“”'‘«„(]$/.test(words[i - 1]) || /^["“'‘«„(]/.test(w);
         const note = (f, n) => { const e = (seen[f.toLowerCase()] = seen[f.toLowerCase()] || {}); e[f] = (e[f] || 0) + n; };
         note(k, start ? 0.2 : 1);
+        // "cancel The Body": a title that starts with The keeps it.
+        const next = str(words[i + 1]).match(/^\p{Lu}\p{Ll}[\p{L}'’-]*/u); if (k === 'The' && k === w && !start && next) titles.add(next[0]);
         // "dell'OMS" and "NHS's" also show how "OMS" and "NHS" are written.
         const parts = k.split(/['’]/); if (parts.length > 1) parts.forEach((f, j) => { if (f.length > 1) note(f, start && !j ? 0.2 : 1); });
       });
     });
     // Capitals in the sources only count when the word is not just part of a shouted line.
-    const known = (b) => { const f = Object.entries(seen[b.toLowerCase()] || {}).filter(([x]) => x !== x.toUpperCase() || x.length <= 5).sort((x, y) => y[1] - x[1]); return f.length ? f[0][0] : null; };
+    const known = (b) => { const f = Object.entries(seen[b.toLowerCase()] || {}).filter(([x]) => x !== x.toUpperCase() || (x.length <= 5 && !SHOUTED.test(x))).sort((x, y) => y[1] - x[1]);
+      // A little word only ever seen opening a sentence ("Se hace...") is not a name.
+      return !f.length ? null : f[0][1] < 1 && f[0][0].length < 4 && f[0][0] !== f[0][0].toUpperCase() ? f[0][0].toLowerCase() : f[0][0]; };
     const bits = (b) => b.split(/(['’])/);
     if (strict && (str(text).match(/\p{L}[\p{L}'’-]*/gu) || []).some((w) => w.length > 1 && w === w.toUpperCase() && !known(w) && !MONTHS.test(w) && !(lang === 'en' && EN_CAPS.test(w)) && !bits(w).every((x) => x.length < 3 || known(x)))) return '';
     // German nouns take capitals, so a word the post never uses can't be guessed: leave the line as it is.
@@ -214,7 +220,7 @@
       });
       if (/(?:[.!?]["”’»*)]*|[·|])$/.test(w)) first = true;
       return out;
-    }).join('');
+    }).join('').replace(/(?<=\s)the(?=\s+(\p{Lu}[\p{L}'’-]*))/gu, (m, n) => (titles.has(n) ? 'The' : m));
   }
   // A card in one of the older designs, as one of the approved ones. Returns
   // null when there is no fair equivalent (torn news sheets, phone, reel...).
