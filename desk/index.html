@@ -1698,7 +1698,8 @@ input[type=date],input[type=time],input[type=datetime-local],select,input[type=s
 .qtick input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
 .qacc{display:flex;flex-wrap:wrap;gap:3px}.qacc i{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);background:var(--surface)}
 .qtm{font:700 12.5px inherit;font-variant-numeric:tabular-nums}
-.qready{display:flex;justify-content:flex-start}
+.qready{display:flex;justify-content:flex-start;align-items:center;gap:6px;flex-wrap:wrap}
+.qclr{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}.qclr.soon{color:var(--warn)}
 .rp{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--sunk);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .rp.ok{background:#e3f4ea;color:#1a7f45}.rp.warn{background:#fdf1dc;color:#9a5b00}.rp.bad{background:#fde6e6;color:#b42318}.rp.as{background:var(--accent-soft);color:var(--accent)}
 .bulkbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-size:13px}
@@ -2168,7 +2169,7 @@ function renderSwDeck(list){if(S.swI==null||S.swI>=list.length)S.swI=Math.max(0,
   const no=S.swNo===d.id;
   $("#queue").innerHTML=`<div class="swdeck"><div class="swtop"><b>For review</b><span class="src">${S.swI+1} of ${list.length}</span><button class="btn small" data-sw="list">List</button></div>
   <article class="swcard" id="swCard" data-sw-id="${esc(d.id)}"><span class="swstamp ok">Approve</span><span class="swstamp no">No</span>${pic}
-    <div class="swmeta">${vid?"":qAccts(d)}<span class="src">${t?esc(t.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):"No date yet"}${d.type?" · "+esc(d.type):""}</span></div>
+    <div class="swmeta">${vid?"":qAccts(d)}<span class="src">${t?esc(t.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):"No date yet"}${d.type?" · "+esc(d.type):""}</span>${qClears(d)}</div>
     <h3>${esc(d.title||"Untitled")}</h3>${viSource(d.source||(d.videoIdea||{}).source)}${txt?`<p class="swtext">${esc(txt)}</p>`:""}
     <button class="btn small" data-sw="open">Open the full post</button></article>
   ${no?`<div class="swno"><b>Why not?</b><span class="src">Helps the morning run</span><div class="row">${REJECT_REASONS.map(r=>`<button class="chip rr" data-sw-r="${esc(r)}" aria-pressed="${S.swR.has(r)}">${esc(r)}</button>`).join("")}</div><div class="swbtns"><button class="btn" data-sw="back">Back</button><button class="btn bad" data-sw="bin">Send to Bin</button></div></div>`
@@ -2185,12 +2186,12 @@ function swBind(){const c=$("#swCard");if(!c)return;let x0=null,dx=0;
   const end=()=>{if(x0==null)return;x0=null;c.classList.remove("drag");if(dx>90)swAct("ok");else if(dx<-90)swAct("no");else{c.style.transform="";c.classList.remove("toOk","toNo")}};
   c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end)}
 async function swDecide(d,to,reasons){const review={by:S.me,at:new Date().toISOString(),...(to==="rejected"?{reasons,note:"Binned on a phone"}:{})};const was=[d.status||"pending",JSON.parse(JSON.stringify(d.review||{}))];
-  try{await S.db.doc("drafts/"+d.id).update({status:to,review});await logFeedback({draftId:d.id,action:to,...(to==="rejected"?{reasons}:{}),type:d.type,issue:d.issue});
+  try{await S.db.doc("drafts/"+d.id).update({status:to,review});if(to!=="rejected")await logFeedback({draftId:d.id,action:to,type:d.type,issue:d.issue});
     S.swNo=null;renderAll();toast(to==="hold"?"Approved: finish it in Finishing":"Moved to the Bin",async()=>{try{await S.db.doc("drafts/"+d.id).update({status:was[0],review:was[1]})}catch(e){}renderAll();toast("Undone")})}
   catch(e){failToast(e,"Couldn't change it, try again");renderQueue()}}
 function swAct(a){const list=filtered();const d=list[S.swI||0];if(!d)return;
   if(a==="ok")return swDecide(d,"hold",[]);
-  if(a==="no"){S.swNo=d.id;S.swR=new Set();renderQueue();$(".swno")?.scrollIntoView({block:"end",behavior:"smooth"});return}
+  if(a==="no")return swDecide(d,"rejected",[]);
   if(a==="bin")return swDecide(d,"rejected",[...(S.swR||[])]);
   if(a==="back"){S.swNo=null;renderQueue();return}
   if(a==="prev"){S.swI=Math.max(0,(S.swI||0)-1);S.swNo=null;renderQueue();return}
@@ -2225,7 +2226,7 @@ function renderQueue(){pageMode();document.body.classList.toggle("swmode",swDeck
       ${vid?`<span class="qthumb qvid" aria-hidden="true">▶</span>`:`<canvas class="qthumb" data-q="${esc(d.id)}" width="10" height="10" aria-hidden="true"></canvas>`}
       <span class="qbody"><span class="qt" title="${esc([vid?"Video idea":d.type,d.issue,d.launch?"Launch pack":""].filter(Boolean).join(" · "))}">${esc(d.title)}</span>
       <span class="qm">${grouped?`<b class="qtm">${esc(qtime(d))}</b>`:""}<span class="qacc">${vid?"Video idea":qAccts(d)}</span></span>
-      <span class="qready">${qPill(d)}</span></span>${S.status==="rejected"?`<span class="qbin src">${(d.review||{}).at?"Binned "+esc(fmtWhen(d.review.at)):""}</span>`:""}
+      <span class="qready">${qPill(d)}${qClears(d)}</span></span>${S.status==="rejected"?`<span class="qbin src">${(d.review||{}).at?"Binned "+esc(fmtWhen(d.review.at)):""}</span>`:""}
     </button>${S.status==="rejected"&&S.db?`<button type="button" class="btn small qrest" data-restore="${esc(d.id)}" title="Move it back to For review">Restore</button>`:""}</div>`}).join("")+`</div>`;
   drawQThumbs();
 }
@@ -2234,7 +2235,7 @@ function renderQueue(){pageMode();document.body.classList.toggle("swmode",swDeck
    Teammates' own posts and launch packs are left alone. */
 function oldDrafts(){const now=Date.now(),cut=now-3*864e5;return S.drafts.filter(d=>(d.status||"pending")==="pending"&&!d.own&&!d.launch&&Date.parse(d.createdAt||d.batch||"")<cut&&!(Date.parse((d.posting||{}).at||(d.posting||{}).suggestedAt||"")>now))}
 function oldBar(){if(S.status!=="pending"||!S.db)return"";const n=oldDrafts().length;if(!n)return"";
-  if(S.oldAsk)return `<div class="trashbar"><span>Move ${n} old draft${n===1?"":"s"} to Rejected as "Not used"? They were made over 3 days ago and their time has passed. The morning run still learns from them.</span><span class="row"><button class="btn small" data-act="oldNo">Cancel</button><button class="btn small bad" data-act="oldYes">Move ${n}</button></span></div>`;
+  if(S.oldAsk)return `<div class="trashbar"><span>Move ${n} old draft${n===1?"":"s"} to Rejected as "Not used"? They were made over 3 days ago and their time has passed.</span><span class="row"><button class="btn small" data-act="oldNo">Cancel</button><button class="btn small bad" data-act="oldYes">Move ${n}</button></span></div>`;
   return `<div class="trashbar"><button class="btn small" data-act="oldAsk">Clear ${n} old draft${n===1?"":"s"}</button><span class="src">Made over 3 days ago, time passed</span></div>`}
 document.addEventListener("click",async ev=>{const b=ev.target.closest('[data-act="oldAsk"],[data-act="oldNo"],[data-act="oldYes"]');if(!b)return;const a=b.dataset.act;
   if(a!=="oldYes"){S.oldAsk=a==="oldAsk";renderQueue();return}
@@ -2254,9 +2255,9 @@ document.addEventListener("click",ev=>{const b=ev.target.closest('[data-act="use
 /* Empty the bin (2 Nov): the engine archives rejected drafts the morning run has already learnt from;
    newer ones wait for its next run. Archived drafts leave the desk but the run still reads them. */
 function trashBar(){if(S.status!=="rejected"||!S.db)return"";const t=S.trash;
-  if(!t)return `<div class="trashbar"><span class="src">Checking what the morning run has learnt from…</span></div>`;
-  if(t.confirm)return `<div class="trashbar"><span>Clear ${t.ready} rejected draft${t.ready===1?"":"s"} from the desk? The engine keeps what it learnt from them.</span><span class="row"><button class="btn small" data-act="trashNo">Cancel</button><button class="btn small bad" data-act="trashYes"${t.busy?" disabled":""}>${t.busy?"Clearing…":"Clear them"}</button></span></div>`;
-  return `<div class="trashbar"><button class="btn small" data-act="trashEmpty"${t.ready?"":" disabled"}>Empty bin${t.ready?` (${t.ready})`:""}</button><span class="src">${t.err?"Couldn't check the bin":t.waiting?`${t.waiting} newer ${t.waiting===1?"waits":"wait"} until the morning run has learnt from ${t.waiting===1?"it":"them"}`:t.ready?"The morning run has learnt from all of these":"Nothing to clear"}</span></div>`}
+  if(!t)return `<div class="trashbar"><span class="src">Checking the bin…</span></div>`;
+  if(t.confirm)return `<div class="trashbar"><span>Clear ${t.ready} rejected draft${t.ready===1?"":"s"} from the desk?</span><span class="row"><button class="btn small" data-act="trashNo">Cancel</button><button class="btn small bad" data-act="trashYes"${t.busy?" disabled":""}>${t.busy?"Clearing…":"Clear them"}</button></span></div>`;
+  return `<div class="trashbar"><button class="btn small" data-act="trashEmpty"${t.ready?"":" disabled"}>Empty bin${t.ready?` (${t.ready})`:""}</button><span class="src">${t.err?"Couldn't check the bin":t.ready?"":"Nothing to clear"}</span></div>`}
 async function loadTrash(){try{const r=await eng("engine_trash",{team:S.team});S.trash={ready:r.ready||0,waiting:r.waiting||0}}catch(e){S.trash={ready:0,waiting:0,err:true}}if(S.status==="rejected")renderQueue()}
 document.addEventListener("click",async ev=>{const b=ev.target.closest('[data-act="trashEmpty"],[data-act="trashNo"],[data-act="trashYes"]');if(!b||!S.trash)return;const a=b.dataset.act;
   if(a!=="trashYes"){S.trash.confirm=a==="trashEmpty";renderQueue();return}
@@ -2316,6 +2317,8 @@ const ACC_SHORT={"uk-fb":"FB","uk-ig":"IG","uk-x":"X","sc-fb":"Scot FB","sc-ig":
 /* 3B (12 Nov): profile avatars with a network badge, as in Edit post; Scotland is SC on slate. */
 function qAvatar(k){const p=platOfKey(k);const sc=/^sc-/.test(k);return `<span class="cp-av sm qav${sc?" sc":""}" title="${esc(accLabel(k))}" aria-label="${esc(accLabel(k))}">${sc?"SC":"GO"}<i class="nb ${p}" aria-hidden="true">${p==="facebook"?"f":p==="instagram"?"◎":"𝕏"}</i></span>`}
 function qAccts(d){const ds=((d.posting||{}).destinations)||defaultDests(d);return ds.map(qAvatar).join("")}
+// The 72-hour auto-clear (22 Dec 2026): when an untouched draft goes to the Bin.
+function qClears(d){if(!d._clears||!["pending","changes","hold"].includes(d.status))return"";const h=(Date.parse(d._clears)-Date.now())/3600e3;if(!(h>-1))return"";const t=h<1?"Clears within the hour":h<48?`Clears in ${Math.round(h)} h`:`Clears in ${Math.round(h/24)} days`;return`<span class="qclr${h<12?" soon":""}" title="Untouched drafts go to the Bin 72 hours after anyone last worked on them, once their planned time has passed. Restore brings them back.">${esc(t)}</span>`}
 function qPill(d){const st=tabOf(d),g=d.posting||{};const P=(t,c,ti)=>`<span class="rp ${c}"${ti?` title="${esc(ti)}"`:""}>${esc(t)}</span>`;
   if(st==="pending"&&isVidIdea(d))return P("Video prompt ready","ok","Copy the prompt into your own Claude to make the video. Nothing is made until someone does");
   if(st==="pending"){const sp=staleSplit(d);if(sp.real.length)return P("Stale","bad",sp.real.join("; "));if(sp.retime)return P("New time needed","warn");if(d.ask?.to)return P(`Waiting for ${d.ask.to==="*"?"the team":nameOf(d.ask.to)}`,"warn");if(hasChecks(d)){const n=checkFacts(d).length;return P(`${n} fact${n===1?"":"s"} to check`,"warn")}return P("Ready to review","ok")}
@@ -2337,12 +2340,11 @@ document.addEventListener("click",async ev=>{const r=ev.target.closest("[data-bu
   const b=ev.target.closest("[data-bulk]");if(!b)return;const a=b.dataset.bulk;
   if(a==="old"){S.ticks=new Set(oldDrafts().filter(d=>tabOf(d)===S.status).map(d=>d.id));renderQueue();return}
   if(a==="clear"){S.ticks=new Set();S.bulkNo=false;renderQueue();return}
-  if(a==="no"){S.bulkNo=true;S.bulkR=new Set();renderQueue();return}
   if(a==="cancel"){S.bulkNo=false;renderQueue();return}
-  if(a!=="ok"&&a!=="noGo")return;b.disabled=true;
-  const pick=S.drafts.filter(d=>S.ticks.has(d.id));const to=a==="ok"?"hold":"rejected";const reasons=a==="noGo"?[...(S.bulkR||[])]:[];const prev=[];let ok=0,bad=0;
+  if(a!=="ok"&&a!=="noGo"&&a!=="no")return;b.disabled=true;
+  const pick=S.drafts.filter(d=>S.ticks.has(d.id));const to=a==="ok"?"hold":"rejected";const reasons=[];const prev=[];let ok=0,bad=0;
   for(const d of pick){const review={by:S.me,at:new Date().toISOString(),...(to==="rejected"?{reasons,note:"Binned from the board"}:{})};const was=[d,d.status||"pending",JSON.parse(JSON.stringify(d.review||{}))];
-    try{await S.db.doc("drafts/"+d.id).update({status:to,review});await logFeedback({draftId:d.id,action:to,...(to==="rejected"?{reasons}:{}),type:d.type,issue:d.issue});ok++;prev.push(was)}catch(e){bad++}}
+    try{await S.db.doc("drafts/"+d.id).update({status:to,review});if(to!=="rejected")await logFeedback({draftId:d.id,action:to,type:d.type,issue:d.issue});ok++;prev.push(was)}catch(e){bad++}}
   S.ticks=new Set();S.bulkNo=false;S.bulkR=null;S.openId=null;resetDraftUi();renderAll();
   toast(`${ok} ${to==="hold"?"approved: finish them in Finishing":"moved to the Bin"}${bad?` · ${bad} couldn't be changed, try again`:""}`,ok?async()=>{for(const [d,st,rv] of prev){try{await S.db.doc("drafts/"+d.id).update({status:st,review:rv})}catch(e){}}renderAll();toast("Undone")}:null)});
 /* K2: one-tap best slots */
@@ -4404,7 +4406,7 @@ async function setStatus(d,status,extra={},msgOver=null){
   const review=status==="pending"?{}:{by:S.me,at:new Date().toISOString(),...extra};
   try{
     await S.db.doc("drafts/"+d.id).update({status,review});
-    await logFeedback({draftId:d.id,action:status==="pending"?"reopen":status,...extra,type:d.type,issue:d.issue});
+    if(status!=="rejected")await logFeedback({draftId:d.id,action:status==="pending"?"reopen":status,...extra,type:d.type,issue:d.issue});
     if(status==="scheduled")await logFinalEdits(d);
     const prev=d.status||"pending",prevReview=d.review||{};
     const msg=msgOver?msgOver:status==="scheduled"?(HO()?"Handed off: post it from its Asana task, then complete the task":"Approved and scheduled"):status==="hold"?"Moved to Finishing":status==="rejected"?"Moved to the Bin":status==="changes"?"Sent back for changes":"Moved back to For review";
@@ -4587,7 +4589,8 @@ Return only the new post text, nothing else.`;
     {const cl=pst.collaborators||[];const bad=cl.filter(h=>!/^[a-z0-9._]{1,30}$/.test(h));if(bad.length){toast("Not an Instagram handle: "+bad.join(", "));return}if(cl.length>3){toast("Instagram allows 3 collaborators at most");return}}
     try{await S.db.doc("drafts/"+d.id).update({posting:{...(d.posting||{}),...pst,changedBy:S.me,changedAt:new Date().toISOString()}});await logFeedback({draftId:d.id,action:"posting-edit",...pst});toast("Updated. The Asana task follows on the next run")}catch(e){failToast(e,"Couldn't save")}return}
   if(act==="canvaReq"){try{await S.db.doc("drafts/"+d.id).update({canvaRequest:{by:S.me,at:new Date().toISOString()}});toast("Requested. A Canva copy appears here after the next run")}catch(e){failToast(e,"Couldn't request it")}return}
-  if(act==="reject"||act==="changes"){S.mode=act;S.picked=new Set();renderDetail();$("#decNote")?.focus();return}
+  if(act==="reject"){await setStatus(d,"rejected",{reasons:[],note:""});return}
+  if(act==="changes"){S.mode=act;S.picked=new Set();renderDetail();$("#decNote")?.focus();return}
   if(act==="cancelMode"){S.mode=null;renderDetail();return}
   if(act==="confirmReject"||act==="confirmChanges"){
     const note=$("#decNote").value.trim();const reasons=[...S.picked];
@@ -4625,7 +4628,7 @@ document.fonts?.ready?.then(()=>{const d=S.drafts.find(x=>x.id===S.openId);if(d)
    engine_status action. Video requests and feedback stay in this page's store. */
 const ENGINE="CitizenGO Organic Meta";
 const ACTION={scheduled:"approve",hold:"hold",changes:"changes",rejected:"reject",pending:"reopen",posted:"posted"};
-const fromEngine=p=>({...(p.doc||{}),id:p.id,status:p.status==="review"?"pending":p.status,_v:p.version,_team:p.team_id});
+const fromEngine=p=>({...(p.doc||{}),id:p.id,status:p.status==="review"?"pending":p.status,_v:p.version,_team:p.team_id,_clears:p.clears_at||null});
 async function eng(tool,input){
   try{const r=await S.mcp.callTool(ENGINE,tool,input||{},{cache:false});return r.payload}
   catch(e){if(e?.code==="tool_error")throw Object.assign(new Error(String(e.message||"The Content Engine refused that")),{code:"engine_refused"});throw e}

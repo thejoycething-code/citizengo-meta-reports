@@ -301,10 +301,10 @@ const callErr = async (store, name, args, who) => { try { await tool(name)(store
       { id: 'uk-run', team_id: 'uk', status: 'posted', version: 1, doc: {}, created_by: 'import', created_at: '2026-10-21T07:00:00Z' },
       { id: 'uk-new', team_id: 'uk', status: 'rejected', version: 1, doc: { review: { at: '2026-10-22T09:00:00Z' } }, created_by: 'chris', created_at: '2026-10-21T08:00:00Z' });
     const n = await call(store, 'engine_trash', { team: 'uk' }, 'chris');
-    eq('engine_trash count: only rejections the morning run has read since are ready', [n.ready, n.waiting, n.learnt_at], [1, 1, '2026-10-21T07:00:00.000Z']);
+    eq('engine_trash count: every rejected draft is ready (bins are not feedback since 22 Dec)', [n.ready, n.waiting], [2, 0]);
     const e = await call(store, 'engine_trash', { team: 'uk', action: 'empty' }, 'chris');
     const old = store.db.posts.find((p) => p.id === 'uk-old');
-    eq('engine_trash empty: archives the ready ones and keeps the rest', [e.archived, e.waiting, old.status, old.doc.archived.from, store.db.posts.find((p) => p.id === 'uk-new').status], [1, 1, 'archived', 'rejected', 'rejected']);
+    eq('engine_trash empty: archives them all', [e.archived, e.waiting, old.status, old.doc.archived.from, store.db.posts.find((p) => p.id === 'uk-new').status], [2, 0, 'archived', 'rejected', 'archived']);
     eq('archived posts cannot be edited, rejected or reopened', [E.saveAllowed({ status: 'archived' }).ok, E.transition({ from: 'archived', action: 'reject' }).ok, E.transition({ from: 'archived', action: 'reopen' }).ok], [false, false, false]);
     eq('engine_trash: another team cannot empty it', await callErr(store, 'engine_trash', { team: 'uk', action: 'empty' }, 'greg'), 'ENGINE_NOT_MEMBER');
   }

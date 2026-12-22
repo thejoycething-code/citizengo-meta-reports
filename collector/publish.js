@@ -313,7 +313,7 @@ async function staleSweep({ store, live, now, log, tally }) {
     for (let i = 0; i < 3 && !saved; i++) {
       const cur = i ? await store.enginePost(post.id) : post;
       if (!cur || !P.staleDraft(cur, now)) break; // someone acted on it meanwhile
-      const doc = E.mergeDoc(cur.doc, { review: { by: 'publisher', at: stamp, action: 'reject', reasons: ['Not used'], note: 'Cleared automatically: nobody acted on it for 36 hours and its time had passed. Restore it from the Bin if you still want it.' }, cleared: { at: stamp, from, why: 'stale' } });
+      const doc = E.mergeDoc(cur.doc, { review: { by: 'publisher', at: stamp, action: 'reject', reasons: ['Not used'], note: 'Cleared automatically: nobody acted on it for 72 hours and its time had passed. Restore it from the Bin if you still want it.' }, cleared: { at: stamp, from, why: 'stale' } });
       saved = await store.engineUpdatePost(post.id, cur.version, { status: 'rejected', doc, updated_by: 'publisher' });
     }
     if (!saved) continue;
