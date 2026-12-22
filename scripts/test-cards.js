@@ -142,6 +142,16 @@ const save = async (u) => { if (/broken|ThreeFour/.test(u)) throw new Error('no'
   await PH.fromPixabay({ q: 'church pews' }, count); await PH.fromPixabay({ q: 'church pews' }, count);
   eq('a Pixabay search is kept for a day, and no key is stored', [asked, /k1|k2/.test(JSON.stringify(mem))], [1, false]);
 
+  // museums and our Flickr
+  const met = { objectID: 5, isPublicDomain: true, primaryImage: 'https://images.metmuseum.org/5.jpg', title: 'The Adoration of the Shepherds', artistDisplayName: 'Mantegna', objectURL: 'https://www.metmuseum.org/5', tags: null };
+  const aic = { data: [{ id: 9, title: 'Adoration of the Shepherds', image_id: 'ab', artist_title: 'X', artwork_type_title: 'Painting', is_public_domain: true, term_titles: [] }, { id: 10, title: 'Shepherds', image_id: 'cd', artwork_type_title: 'Print', is_public_domain: true }] };
+  const eu = { items: [{ id: '/1/a', title: ['Adoration of the Shepherds'], edmIsShownBy: ['https://m.eu/a.jpg'], rights: ['http://creativecommons.org/publicdomain/mark/1.0/'], dataProvider: ['Rijksmuseum'], guid: 'https://www.europeana.eu/item/1/a?utm=1' }, { id: '/1/b', title: ['Adoration of the Shepherds'], edmIsShownBy: ['https://m.eu/b.jpg'], rights: ['http://rightsstatements.org/vocab/InC/1.0/'] }] };
+  const art = { europeanaKey: 'e', fetchImpl: web({ '/v1.1/search': { objectIDs: [5] }, '/objects/5': met, 'api.artic.edu': aic, 'api.europeana.eu': eu }) };
+  eq('a feast gets museum paintings, public domain only', (await PH.find({ q: 'adoration shepherds', team: 'uk' }, art)).photos.filter((p) => p.source === 'museum').map((p) => [p.src, p.credit]), [['met:5', 'Mantegna, The Met'], ['artic:9', 'X, Art Institute of Chicago'], ['europeana:/1/a', 'Rijksmuseum']]);
+  eq('news never does', (await PH.find({ q: 'parliament vote', team: 'uk' }, art)).photos.filter((p) => p.source === 'museum').length, 0);
+  const fl = { flickrKey: 'f', fetchImpl: web({ 'lookupUser': { user: { id: 'u1' } }, 'photos.search': { photos: { photo: [{ id: 1, title: 'Vigil outside Parliament', url_l: 'https://live.staticflickr.com/1.jpg' }, { id: 2, title: '27,264 signatures delivered', url_l: 'https://live.staticflickr.com/2.jpg' }] } } }) };
+  eq('our Flickr: a box with a number stays with its own petition', (await PH.fromFlickr({ q: 'vigil parliament' }, fl)).map((p) => p.src), ['flickr:1']);
+
   // front pages
   const item = (id, pic) => `<item><title>Edition ${id}</title><link>https://www.tomorrowspapers.co.uk/${id}/</link><content:encoded><![CDATA[<img src="${pic}">]]></content:encoded></item>`;
   const up1 = 'https://www.tomorrowspapers.co.uk/wp-content/uploads/2026/12/2026-12-22-2bf61a.jpg', feed = `<rss>${item('2026-12-22-2bf61a', up1)}${item('2026-12-22-aaaaaa', 'https://evil.example/x.jpg')}</rss>`;
