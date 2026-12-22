@@ -107,6 +107,17 @@ module.exports = async (req, res) => {
   const who = session.who;
 
   try {
+    // A background Claude drew (lib/photos.js keepDrawing): a picture, never a page.
+    if (op === 'art' && req.method === 'GET') {
+      const svg = await require('../lib/photos').drawing(store(), url.searchParams.get('id'));
+      if (!svg) return send(res, 404, { error: 'No such picture.' });
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
+      res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox; frame-ancestors 'none'");
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'private, max-age=31536000, immutable');
+      return res.end(svg);
+    }
     if (op === 'me' && req.method === 'GET') {
       const people = await D.pg('GET', `engine_people?select=who,initials,fb_name&who=eq.${encodeURIComponent(who)}`);
       return send(res, 200, { who, name: (people[0] && people[0].fb_name) || who, initials: (people[0] && people[0].initials) || null });
