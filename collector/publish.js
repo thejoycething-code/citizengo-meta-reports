@@ -137,6 +137,9 @@ async function asanaPass({ store, live, now, log, token, fetchImpl, tally, siteC
     const p = post.doc.posting || {};
     const err = p.asanaError || {};
     const label = `${post.id} → Asana`;
+    // Any other step that keeps failing is tried once an hour, not every run
+    // (each failure writes a new version of the post).
+    if (step !== 'create' && (err.tries || 0) >= A.MAX_TRIES && now - Date.parse(err.at || 0) < 3600_000) continue;
     try {
       if (step === 'create') {
         if ((err.tries || 0) >= A.MAX_TRIES) continue;

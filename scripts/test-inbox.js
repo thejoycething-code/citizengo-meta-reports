@@ -24,6 +24,15 @@ const { ENGINE_TOOLS } = require('../mcp/engine-tools');
 
 const keys = xauth.generateKeyPair();
 const NOW = Date.parse('2026-11-03T14:00:00Z');
+// The tools read the clock (new Date()); keep it on the fixtures' day so the
+// 24-hour DM window doesn't close as real time passes.
+{
+  const RealDate = Date, SHIFT = NOW - RealDate.now();
+  global.Date = class extends RealDate {
+    constructor(...a) { super(...(a.length ? a : [RealDate.now() + SHIFT])); }
+    static now() { return RealDate.now() + SHIFT; }
+  };
+}
 
 function engine() {
   const db = {
@@ -535,6 +544,15 @@ function fakeMeta() {
       for (let k = 0; k < 20; k++) reps[`x${k}`] = { by: 'sam', text: 'x', at: new Date().toISOString(), status: 'open' };
       eq('report: at most 20 a day each', (await call(s, 'engine_report', { action: 'send', text: 'one more' }, 'sam')).ok, false);
     } finally { if (was === undefined) delete process.env.ENGINE_ADMINS; else process.env.ENGINE_ADMINS = was; }
+  }
+
+  {
+    // Only new or changed rows are written (22 Dec 2026).
+    const row = { id: 'fbc_1', text: 'Hello', hidden: false, parent_id: null, created_at: '2026-12-20T10:00:00+0000' };
+    eq('inbox write: a new row is written', I.inboxChanged(null, row), true);
+    eq('inbox write: the same row from the database is not (time written differently)', I.inboxChanged({ ...row, created_at: '2026-12-20T10:00:00+00:00', status: 'done', seen_at: 'x' }, { ...row, seen_at: 'y' }), false);
+    eq('inbox write: an edited or hidden comment is', [I.inboxChanged(row, { ...row, text: 'Hello!' }), I.inboxChanged(row, { ...row, hidden: true })], [true, true]);
+    eq('inbox write: a from-us row whose status is done stays put', I.inboxChanged({ ...row, status: 'done' }, { ...row, status: 'done' }), false);
   }
 
   console.log(`\n${passed} passed, ${failed} failed`);
