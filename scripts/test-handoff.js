@@ -270,6 +270,16 @@ async function asanaTests() {
     await run({ ...opts, now, asanaFetch: goneFetch });
     eq('gone: nothing rewritten next run for the binned ones', [g('uk-g1').version, g('uk-g2').version], v.slice(0, 2));
     db.posts = db.posts.filter((x) => !/^uk-g/.test(x.id));
+    // Other errors: after 3 tries, once an hour.
+    const b = mk('uk-b1', 'scheduled', '2026-11-25T12:00:00Z', 'B500');
+    b.doc.posting.asanaSig = A.sigOf(b); b.doc.posting.asanaError = { at: new Date(now - 10 * 60e3).toISOString(), tries: 3, message: 'Asana 500' };
+    db.posts.push(b);
+    calls.length = 0;
+    await run({ ...opts, now });
+    eq('backoff: a task failing 3 times is left alone within the hour', [calls.filter((c) => /B500/.test(c.path)).length, g('uk-b1').version], [0, 1]);
+    await run({ ...opts, now: now + 3600_000 });
+    eq('backoff: and asked again after it', calls.filter((c) => /B500/.test(c.path)).length > 0, true);
+    db.posts = db.posts.filter((x) => x.id !== 'uk-b1');
   }
 
   // No token (the cloud backup): no Asana at all.
