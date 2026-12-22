@@ -380,6 +380,19 @@ const linksDone = (async () => {
     const st = { engineTeams: async () => [{ id: 'uk', accounts: [{}] }, { id: 'pl', name: 'Polska', accounts: [{ platform: 'x', handle: 'CitizenGO_PL' }] }, { id: 'scotland', accounts: [{}] }, { id: 'hu', name: 'Magyarország', accounts: [] }], engineBios: async () => [{ team_id: 'uk', slug: 'uk' }], engineBio: async () => null, engineSaveBio: async (r) => { saved.push(r.team_id); return r; } };
     const sum = await R.refresh(st, { budgetMs: 1000 });
     eq('refresh makes the missing pages (teams with accounts only)', [saved, sum.new_pages], [['pl'], ['pl']]);
+    // New launch on its first view [22 Dec 2026]: the site's title and picture at once.
+    {
+      const body = JSON.stringify([{ id: 20195, title: 'Stop plans to experiment on unborn babies | CitizenGO', signature_count: 15000, padding: 0, cluster_count: 0, featured_image: 'https://api.citizengo.org/media/images/embryo.png', segment: { code: 'en-gb', listcode: 'EN_GB' } }]);
+      const fetchImpl = async () => ({ status: 200, ok: true, headers: { get: () => null }, arrayBuffer: async () => Buffer.from(body) });
+      const lookup = async () => [{ address: '104.18.1.1', family: 4 }];
+      const sets = [];
+      const status = { 20195: { petition_id: '20195' }, 19960: { petition_id: '19960', page_title: 'Netflix: Cancel The Body', page_title_src: 'page', site_checked_at: new Date().toISOString() } };
+      const got = await R.liveTotals({ petitionPagesSet: async (rows) => { sets.push(Object.keys(rows[0]).sort().join(',')); } }, status, ['20195', '19960'], { fetchImpl, lookup });
+      eq('live: a new petition gets its title, saved apart from the totals', [got, sets, status[20195].page_title, status[20195].site_image], [{ read: 1, titles: 1 }, ['petition_id,site_checked_at,site_count,site_total', 'page_title,page_title_src,petition_id'], 'Stop plans to experiment on unborn babies', 'https://api.citizengo.org/media/images/embryo.png']);
+      const items = [{ petition_id: '20195', title: 'Embryo 14 day limit', title_src: 'url' }, { petition_id: '19960', title: 'My own words', retitled: true, title_src: 'page' }];
+      R.applySite(items, status);
+      eq('live: stand-in titles and missing pictures replaced, typed titles kept', items.map((i) => [i.title, i.image || null]), [['Stop plans to experiment on unborn babies', 'https://api.citizengo.org/media/images/embryo.png'], ['My own words', null]]);
+    }
   }
   Date.now = realNow;
   console.log(`\n${passed} passed, ${failed} failed`);

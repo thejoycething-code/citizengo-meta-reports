@@ -76,6 +76,7 @@ module.exports = async function handler(req, res) {
     if (q.get('go') == null && !(q.get('p') != null && human)) {
       const ids = q.get('p') != null ? [q.get('p')] : L.shown.filter((i) => i.petition_id && !i.won).map((i) => i.petition_id);
       await R.liveTotals(s, L.status, ids, live).catch(() => null);
+      R.applySite(L.shown.concat(L.hero ? [L.hero] : []), L.status);
     }
     // A petition's share card [5a]: previews get its picture and total,
     // people go straight on to sign (counted as a click).
