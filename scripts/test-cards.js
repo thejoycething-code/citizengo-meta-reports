@@ -158,6 +158,10 @@ const save = async (u) => { if (/broken|ThreeFour/.test(u)) throw new Error('no'
   eq('a generated background is copied and labelled on the card and in the facts', [good.card.photo.credit, /desk-assets/.test(good.card.photo.url), good.facts.some((f) => f.status === 'check' && /not a real photograph/.test(f.source))], ['AI-generated image', true, true]);
   eq('one that breaks the rules comes off the card', !!(poor.card.photo && poor.card.photo.url), false);
 
+  const kept = { url: 'https://x.supabase.co/storage/v1/object/public/desk-assets/ai.jpg', source: 'ai', credit: 'AI-generated image', alt: 'An empty seat', prompt: ok };
+  const last = (await L.prepare({ title: 'T', platforms: { facebook: 'The seats are empty.' }, photoNeed: { q: 'zzz qqq', made: kept }, cardChoice: 'a', cardOptions: [{ id: 'a', card: { template: 'ig1d', headline: 'THE SEATS ARE EMPTY TONIGHT' } }] }, { opts: { ...opts, gap: 0, fetchImpl: web({}) } })).doc;
+  eq('a generated background is used only when no real photo is found', last.card.photo && last.card.photo.credit, 'AI-generated image');
+
   // front pages
   const item = (id, pic) => `<item><title>Edition ${id}</title><link>https://www.tomorrowspapers.co.uk/${id}/</link><content:encoded><![CDATA[<img src="${pic}">]]></content:encoded></item>`;
   const up1 = 'https://www.tomorrowspapers.co.uk/wp-content/uploads/2026/12/2026-12-22-2bf61a.jpg', feed = `<rss>${item('2026-12-22-2bf61a', up1)}${item('2026-12-22-aaaaaa', 'https://evil.example/x.jpg')}</rss>`;
