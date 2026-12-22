@@ -354,6 +354,7 @@ input#postTime,input#cpTime{font:inherit;font-size:12.5px;padding:4px 4px;border
 .launch h3{margin:0;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:inherit;font-weight:700}
 .launch ol,.launch ul{margin:0;padding-left:20px;font-size:14px}.launch p{margin:0;font-size:12.5px}
 .launch details summary{cursor:pointer;font-size:12.5px;font-weight:600}
+.fpack{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:8px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.fpack h3{margin:0;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;font-weight:700}.fpack p{margin:0;font-size:12.5px;color:var(--muted)}.fpack ol{margin:0;padding-left:20px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}.fpack li.on a{font-weight:700;color:inherit}.fpack .fpt{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px}
 /* K7 alt text */
 .alt{display:flex;flex-direction:column;gap:6px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;background:transparent}.alttext{font-size:12.5px;line-height:1.45}
 /* M phone */
@@ -1699,7 +1700,7 @@ input[type=date],input[type=time],input[type=datetime-local],select,input[type=s
 .qacc{display:flex;flex-wrap:wrap;gap:3px}.qacc i{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);background:var(--surface)}
 .qtm{font:700 12.5px inherit;font-variant-numeric:tabular-nums}
 .qready{display:flex;justify-content:flex-start;align-items:center;gap:6px;flex-wrap:wrap}
-.qclr{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}.qclr.soon{color:var(--warn)}
+.qpk{font-size:11px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 5px}.qclr{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}.qclr.soon{color:var(--warn)}
 .rp{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--sunk);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .rp.ok{background:#e3f4ea;color:#1a7f45}.rp.warn{background:#fdf1dc;color:#9a5b00}.rp.bad{background:#fde6e6;color:#b42318}.rp.as{background:var(--accent-soft);color:var(--accent)}
 .bulkbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-size:13px}
@@ -2156,7 +2157,7 @@ function renderFilters(){
 function draftBy(d){return d.own?(d.own.name||d.own.by||"A teammate"):"The engine"}
 /* 30A (3 Nov): labels are automatic and never longer than three words (campaign names are cut to their first three). */
 function short3(t){const w=String(t||"").replace(/\s+/g," ").trim().split(" ").filter(Boolean);return w.slice(0,3).join(" ")}
-function draftLabels(d){const l=[];if(d.launch)l.push("Launch pack");if(d.own)l.push(d.own.translatedFrom?"Translated":"Own post");if(d.action&&d.action.title)l.push(short3(d.action.title));if(d.evergreen_id||/evergreen/i.test(d.type||""))l.push("Evergreen");return l}
+function draftLabels(d){const l=[];if(d.launch)l.push("Launch pack");if(d.pack&&d.pack.id)l.push("Feast-day pack");if(d.own)l.push(d.own.translatedFrom?"Translated":"Own post");if(d.action&&d.action.title)l.push(short3(d.action.title));if(d.evergreen_id||/evergreen/i.test(d.type||""))l.push("Evergreen");return l}
 function draftText(d){const p=d.platforms||{};return [d.title,d.issue,d.type,d.rationale,p.facebook,p.instagram,p.x,p.facebookComment,(d.source||{}).label,(d.action||{}).title,...(d.notes||[]).map(n=>n&&n.text)].filter(Boolean).join(" \n").toLowerCase()}
 function hasChecks(d){return (d.facts||[]).some(f=>f.status==="check")}
 /* B8 (Chris, 12 Nov): For review on a phone, one post per screen. Swipe right (or tap Approve) to approve it into Finishing, left (or No) to pick reasons and bin it. "List" goes back to the normal board. */
@@ -2169,7 +2170,7 @@ function renderSwDeck(list){if(S.swI==null||S.swI>=list.length)S.swI=Math.max(0,
   const no=S.swNo===d.id;
   $("#queue").innerHTML=`<div class="swdeck"><div class="swtop"><b>For review</b><span class="src">${S.swI+1} of ${list.length}</span><button class="btn small" data-sw="list">List</button></div>
   <article class="swcard" id="swCard" data-sw-id="${esc(d.id)}"><span class="swstamp ok">Approve</span><span class="swstamp no">No</span>${pic}
-    <div class="swmeta">${vid?"":qAccts(d)}<span class="src">${t?esc(t.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):"No date yet"}${d.type?" · "+esc(d.type):""}</span>${qClears(d)}</div>
+    <div class="swmeta">${vid?"":qAccts(d)}<span class="src">${t?esc(t.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})):"No date yet"}${d.type?" · "+esc(d.type):""}</span>${qPack(d)}${qClears(d)}</div>
     <h3>${esc(d.title||"Untitled")}</h3>${viSource(d.source||(d.videoIdea||{}).source)}${txt?`<p class="swtext">${esc(txt)}</p>`:""}
     <button class="btn small" data-sw="open">Open the full post</button></article>
   ${no?`<div class="swno"><b>Why not?</b><span class="src">Helps the morning run</span><div class="row">${REJECT_REASONS.map(r=>`<button class="chip rr" data-sw-r="${esc(r)}" aria-pressed="${S.swR.has(r)}">${esc(r)}</button>`).join("")}</div><div class="swbtns"><button class="btn" data-sw="back">Back</button><button class="btn bad" data-sw="bin">Send to Bin</button></div></div>`
@@ -2226,7 +2227,7 @@ function renderQueue(){pageMode();document.body.classList.toggle("swmode",swDeck
       ${vid?`<span class="qthumb qvid" aria-hidden="true">▶</span>`:`<canvas class="qthumb" data-q="${esc(d.id)}" width="10" height="10" aria-hidden="true"></canvas>`}
       <span class="qbody"><span class="qt" title="${esc([vid?"Video idea":d.type,d.issue,d.launch?"Launch pack":""].filter(Boolean).join(" · "))}">${esc(d.title)}</span>
       <span class="qm">${grouped?`<b class="qtm">${esc(qtime(d))}</b>`:""}<span class="qacc">${vid?"Video idea":qAccts(d)}</span></span>
-      <span class="qready">${qPill(d)}${qClears(d)}</span></span>${S.status==="rejected"?`<span class="qbin src">${(d.review||{}).at?"Binned "+esc(fmtWhen(d.review.at)):""}</span>`:""}
+      <span class="qready">${qPill(d)}${qPack(d)}${qClears(d)}</span></span>${S.status==="rejected"?`<span class="qbin src">${(d.review||{}).at?"Binned "+esc(fmtWhen(d.review.at)):""}</span>`:""}
     </button>${S.status==="rejected"&&S.db?`<button type="button" class="btn small qrest" data-restore="${esc(d.id)}" title="Move it back to For review">Restore</button>`:""}</div>`}).join("")+`</div>`;
   drawQThumbs();
 }
@@ -2304,6 +2305,7 @@ function qTone(d){const st=d.status||"pending";if(staleSplit(d).real.length)retu
 function qFlags(d){const st=d.status||"pending",f=[];const p=d.posting||{};
   const sp=staleSplit(d);if(sp.real.length)f.push(`<span class="qf s" title="${esc(sp.real.join("; "))}">Stale</span>`);else if(sp.retime&&["pending","changes"].includes(st))f.push(`<span class="qf r" title="The suggested time has passed: pick a new one when you approve">New time needed</span>`);
   if(d.launch&&["pending","changes"].includes(st))f.push(`<span class="qf l">Launch pack</span>`);
+  if(d.pack&&d.pack.id&&["pending","changes"].includes(st))f.push(`<span class="qf f">${esc(d.pack.title||"Feast-day pack")}</span>`);
   if(d.ask?.to&&["pending","changes"].includes(st))f.push(`<span class="qf ask">Waiting for ${esc(d.ask.to==="*"?"the team":nameOf(d.ask.to))}</span>`);
   if(hasChecks(d)&&["pending","changes"].includes(st)){const n=checkFacts(d).length;f.push(`<span class="qf c">${n} to check</span>`)}
   if(d.card?.template==="free")f.push(`<span class="qf f">Fresh design</span>`);
@@ -2318,6 +2320,7 @@ const ACC_SHORT={"uk-fb":"FB","uk-ig":"IG","uk-x":"X","sc-fb":"Scot FB","sc-ig":
 function qAvatar(k){const p=platOfKey(k);const sc=/^sc-/.test(k);return `<span class="cp-av sm qav${sc?" sc":""}" title="${esc(accLabel(k))}" aria-label="${esc(accLabel(k))}">${sc?"SC":"GO"}<i class="nb ${p}" aria-hidden="true">${p==="facebook"?"f":p==="instagram"?"◎":"𝕏"}</i></span>`}
 function qAccts(d){const ds=((d.posting||{}).destinations)||defaultDests(d);return ds.map(qAvatar).join("")}
 // The 72-hour auto-clear (22 Dec 2026): when an untouched draft goes to the Bin.
+function qPack(d){return d.pack&&d.pack.id&&["pending","changes"].includes(d.status||"pending")?`<span class="qpk" title="Drafted together for the feast days; open one to approve them all">${esc(d.pack.title||"Feast-day pack")}</span>`:""}
 function qClears(d){if(!d._clears||!["pending","changes","hold"].includes(d.status))return"";const h=(Date.parse(d._clears)-Date.now())/3600e3;if(!(h>-1))return"";const t=h<1?"Clears within the hour":h<48?`Clears in ${Math.round(h)} h`:`Clears in ${Math.round(h/24)} days`;return`<span class="qclr${h<12?" soon":""}" title="Untouched drafts go to the Bin 72 hours after anyone last worked on them, once their planned time has passed. Restore brings them back.">${esc(t)}</span>`}
 function qPill(d){const st=tabOf(d),g=d.posting||{};const P=(t,c,ti)=>`<span class="rp ${c}"${ti?` title="${esc(ti)}"`:""}>${esc(t)}</span>`;
   if(st==="pending"&&isVidIdea(d))return P("Video prompt ready","ok","Copy the prompt into your own Claude to make the video. Nothing is made until someone does");
@@ -2342,11 +2345,13 @@ document.addEventListener("click",async ev=>{const r=ev.target.closest("[data-bu
   if(a==="clear"){S.ticks=new Set();S.bulkNo=false;renderQueue();return}
   if(a==="cancel"){S.bulkNo=false;renderQueue();return}
   if(a!=="ok"&&a!=="noGo"&&a!=="no")return;b.disabled=true;
-  const pick=S.drafts.filter(d=>S.ticks.has(d.id));const to=a==="ok"?"hold":"rejected";const reasons=[];const prev=[];let ok=0,bad=0;
+  await bulkMove(S.drafts.filter(d=>S.ticks.has(d.id)),a==="ok"?"hold":"rejected")});
+/* Approve or bin several drafts at once: the bulk bar, and a feast-day pack's "Approve all". */
+async function bulkMove(pick,to){const reasons=[];const prev=[];let ok=0,bad=0;
   for(const d of pick){const review={by:S.me,at:new Date().toISOString(),...(to==="rejected"?{reasons,note:"Binned from the board"}:{})};const was=[d,d.status||"pending",JSON.parse(JSON.stringify(d.review||{}))];
     try{await S.db.doc("drafts/"+d.id).update({status:to,review});if(to!=="rejected")await logFeedback({draftId:d.id,action:to,type:d.type,issue:d.issue});ok++;prev.push(was)}catch(e){bad++}}
   S.ticks=new Set();S.bulkNo=false;S.bulkR=null;S.openId=null;resetDraftUi();renderAll();
-  toast(`${ok} ${to==="hold"?"approved: finish them in Finishing":"moved to the Bin"}${bad?` · ${bad} couldn't be changed, try again`:""}`,ok?async()=>{for(const [d,st,rv] of prev){try{await S.db.doc("drafts/"+d.id).update({status:st,review:rv})}catch(e){}}renderAll();toast("Undone")}:null)});
+  toast(`${ok} ${to==="hold"?"approved: finish them in Finishing":"moved to the Bin"}${bad?` · ${bad} couldn't be changed, try again`:""}`,ok?async()=>{for(const [d,st,rv] of prev){try{await S.db.doc("drafts/"+d.id).update({status:st,review:rv})}catch(e){}}renderAll();toast("Undone")}:null)}
 /* K2: one-tap best slots */
 function bestFor(lead,from){const now=Date.now();for(let i=0;i<9;i++){const c=new Date(from||Date.now());c.setDate(c.getDate()+i);const we=[0,6].includes(c.getDay());const [h,m]=BEST[lead][we?"we":"wd"];c.setHours(h,m,0,0);if(c.getTime()>now+30*60e3)return c}return null}
 function slotChips(dests,max){const ds=dests||[];const leads=[["fb","FB"],["ig","IG"],["x","X"]].filter(([k])=>ds.some(x=>x.endsWith(k)));if(!leads.length)leads.push(["fb","Facebook"]);
@@ -2575,7 +2580,7 @@ function rvPreview(d,pic,sp,top){const vid=isVidIdea(d);const ps=rvPlats(d);cons
      <div class="rvreact"><span>${tab==="x"?"Reply":"Like"}</span><span>${tab==="x"?"Repost":"Comment"}</span><span>Share</span></div></div>`;
   const cf=checkFacts(d);const words=["facebook","instagram","x"].filter(p=>ps.includes(p));
   const ck=(ok,t,warn)=>`<li class="${ok?"ok":warn?"warn":"bad"}"><i aria-hidden="true">${ok?"✓":"!"}</i><span>${t}</span></li>`;
-  const checks=vid?"":`<section class="rvbox"><h3>Before it goes</h3><ul class="rvck">
+  const checks=vid?"":`${packBox(d)}<section class="rvbox"><h3>Before it goes</h3><ul class="rvck">
      ${words.map(p=>{const t=asPosts(textFor(d,p)).join("");return ck(!!t.trim(),`Words for ${{facebook:"Facebook",instagram:"Instagram",x:"X"}[p]}${p==="x"&&xl.some(n=>n>280)?": too long":""}`,true)}).join("")}
      ${ck(!!(d.card||d.fbTextOnly),d.fbTextOnly?"No picture (text or link post)":"Picture",true)}
      ${d.action?.url?ck(true,"Petition link (tracked)"):""}
@@ -2597,7 +2602,7 @@ function reasonBar(isRej){return `<div class="row"><b style="font-size:13.5px">$
     <div class="row"><input type="text" id="decNote" placeholder="${isRej?"Anything else? (optional)":"Describe the change"}"><button class="btn ${isRej?"bad":"warn"}" data-act="${isRej?"confirmReject":"confirmChanges"}">${isRej?"Reject":"Send back for changes"}</button><button class="btn" data-act="cancelMode">Cancel</button></div>`}
 function ideaDecide(d){if(!S.db)return `<div class="state">Read-only view.</div>`;if(d.status==="rejected")return decideBar(d,"rejected",false);
   if(S.mode==="reject")return reasonBar(true);
-  return `<div class="row"><span class="src">${isVidIdea(d)?"Approve it to make it: it moves to Finishing, where you upload the video your Claude made. Reject sends it to the Bin.":"Approve the idea to finish it in Finishing. Reject sends it to the Bin."}</span>${isVidIdea(d)?`<button class="btn" data-vi-copy>Copy video prompt</button>`:""}<button class="btn bad" data-act="reject">Reject</button><button class="btn primary" data-act="approveIdea">Approve idea</button></div>`}
+  return `<div class="row"><span class="src">${isVidIdea(d)?"Approve it to make it: it moves to Finishing, where you upload the video your Claude made. Reject sends it to the Bin.":"Approve the idea to finish it in Finishing. Reject sends it to the Bin."}</span>${isVidIdea(d)?`<button class="btn" data-vi-copy>Copy video prompt</button>`:""}<button class="btn bad" data-act="reject">Reject</button>${packMates(d).length>1?`<button class="btn" data-act="approvePack">Approve all ${packMates(d).length}</button>`:""}<button class="btn primary" data-act="approveIdea">Approve idea</button></div>`}
 /* The time a post starts on: your pick, else the time picked for it (if still ahead), else our next best slot. */
 function whenDefault(d){const p=d.posting||{};const dests=p.destinations||defaultDests(d);
   const v=p.at||p.suggestedAt;const x=v?new Date(v):null;
@@ -4263,6 +4268,10 @@ function lintDraft(d){const w=[],c=d.card||{},T=c.template;staleReasons(d).forEa
   if(/\[ACTION LINK\]/.test(all)&&!d.action?.url)w.push("There’s an [ACTION LINK] placeholder but no petition is linked.");
   if(T==="reel"&&!/\*/.test(c.caption||""))w.push("Reel cover: mark the impact word with *stars* so it gets the blue highlight.");
   return w}
+/* Feast-day packs (Chris, 22 Dec 2026): the morning run drafts a season's feasts together (doc.pack), each with its time; approve them in one tap. */
+function packMates(d){const P=d.pack;if(!P||!P.id)return[];return S.drafts.filter(x=>x.pack&&x.pack.id===P.id&&x._team===d._team&&["pending","changes"].includes(x.status||"pending")).sort((a,b)=>String((a.posting||{}).suggestedAt||"").localeCompare(String((b.posting||{}).suggestedAt||"")))}
+function packBox(d){const P=d.pack;if(!P||!P.id)return"";const m=packMates(d);const t=x=>{const v=(x.posting||{}).at||(x.posting||{}).suggestedAt;const w=v?new Date(v):null;return w&&!isNaN(w)?w.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"No time yet"};
+  return `<div class="fpack"><h3>${esc(P.title||"Feast-day pack")}</h3><p>Written for Christians of every tradition. Each post keeps its own time; Approve all sends the whole pack to Finishing.</p>${m.length?`<ol>${m.map(x=>`<li${x.id===d.id?' class="on"':""}><span class="fpt">${esc(t(x))}</span> <a href="#" data-act="openPack" data-id="${esc(x.id)}">${esc(x.title||"")}</a></li>`).join("")}</ol>`:`<p>The rest of this pack has been approved or binned.</p>`}</div>`}
 function launchBox(d){const L=d.launch;if(!L)return"";const li=a=>(a||[]).map(x=>`<li><b>${esc(x.title||"")}</b>${x.detail?" · "+esc(x.detail):""}</li>`).join("");const ideas=(L.videoIdeas||[]).length+(L.designIdeas||[]).length;
   return `<div class="launch"><h3>Launch pack${L.petitionId?" · petition "+esc(L.petitionId):""}${L.launched?" · launched "+esc(L.launched):""}</h3><p>The first 24 hours decide a petition's total (R4).</p>
   ${(L.schedule||[]).length?`<ol>${L.schedule.map(x=>`<li><b>${esc(x.when||"")}</b>: ${esc(x.what||"")}</li>`).join("")}</ol>`:""}
@@ -4543,6 +4552,8 @@ Return only the new post text, nothing else.`;
   if(act==="pubRetry"||act==="pubUp"){const k=b.dataset.slot;if(!k)return;
     const patch=act==="pubRetry"?{publishErrors:{[k]:null},publishing:{[k]:null}}:{publishErrors:{[k]:null},publishing:{[k]:null},published:{[k]:{at:new Date().toISOString(),by:S.me,url:null,manual:true}}};
     try{await S.db.doc("drafts/"+d.id).update(patch);toast(act==="pubRetry"?`Retrying ${accLabel(k)}: the publisher picks it up within 5 minutes`:`${accLabel(k)} marked as posted`)}catch(e){failToast(e,"Couldn't save that")}return}
+  if(act==="openPack"){ev.preventDefault();S.openId=b.dataset.id;resetDraftUi();renderAll();return}
+  if(act==="approvePack"){const m=packMates(d);if(!m.length)return;b.disabled=true;await bulkMove(m,"hold");return}
   if(act==="approve"){const pst=readPosting();if(!pst.destinations.length){toast("Pick at least one place to post it");return}
     {const cl=pst.collaborators||[];const bad=cl.filter(h=>!/^[a-z0-9._]{1,30}$/.test(h));if(bad.length){toast("Not an Instagram handle: "+bad.join(", "));return}if(cl.length>3){toast("Instagram allows 3 collaborators at most");return}}
     const now=!b.dataset.hold&&S.postNow;S.postNow=false;
