@@ -502,11 +502,13 @@
     bar();
     const credits = [c.photo, c.photo2, c.photo3].map((p) => (p && p.url ? str(p.credit) : '')).filter(Boolean);
     if (credits.length) {
-      // Small and level, in the quiet margin under the logo when the photo runs to the foot of the card; otherwise in the photo's own lower corner.
-      const [x0, , x1, y1] = shot || [0, 0, w, h], low = y1 >= h - 1 && !barH, line = `${credits.every((x) => /^AI-generated/.test(x)) ? '' : 'Photo: '}${credits.join(' · ')}`;
-      ctx.save(); font(10, SANS, 400); ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(241,244,248,.62)';
-      if (low) ctx.fillText(line, w - M, h - B0 + (tall ? 26 : 21), w - 2 * M);
-      else { ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 3 * k; ctx.fillText(line, x1 - 12, y1 - 10, (x1 - x0) - 24); }
+      // Small and level, always in the quiet margin under the logo (Chris, 22 Dec 2026): never sideways, never over the photo.
+      const line = `${credits.every((x) => /^AI-generated/.test(x)) ? '' : 'Photo: '}${credits.join(' · ')}`;
+      const cy = h - B0 - barH + (tall ? 26 : 21);
+      let dark = true; // light words on a dark margin, dark words on a pale one
+      try { const t = ctx.getTransform(), d = ctx.getImageData(Math.round((w - M - 40) * t.a + t.e), Math.round((cy - 4) * t.d + t.f), 1, 1).data; dark = 0.299 * d[0] + 0.587 * d[1] + 0.114 * d[2] < 150; } catch (e) { /* a picture from another site can block reading the canvas */ }
+      ctx.save(); font(10, SANS, 400); ctx.textAlign = 'right'; ctx.fillStyle = dark ? 'rgba(241,244,248,.62)' : 'rgba(21,24,29,.6)';
+      ctx.fillText(line, w - M, cy, w - 2 * M);
       ctx.restore();
     }
     ctx.restore();
