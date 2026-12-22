@@ -475,6 +475,12 @@ const callErr = async (store, name, args, who) => { try { await tool(name)(store
     const now = Date.parse('2026-11-02T12:00:00Z');
     const h = T.healthChecks({ team: { accounts: [{ key: 'uk-fb', platform: 'facebook', page_id: 'p1', label: 'UK Facebook' }, { key: 'uk-ig', platform: 'instagram' }] }, rights: [{ who: 'chris', account_key: 'uk-fb', checked_at: '2026-11-02T03:00:00Z' }], runs: [{ page_id: 'p1', started_at: '2026-11-02T04:30:00Z', status: 'ok' }], sigPulled: '2026-10-28T08:00:00Z', listenRows: 5, inviterLast: { p1: '2026-10-20' }, now });
     eq('tools: health puts problems first', h.slice(0, 3).map((c) => c.level + ':' + c.title).join(' | '), 'bad:Nobody can post to uk-ig | warn:Only chris can post to UK Facebook | warn:Signatures are late');
+    const hp = (posts) => T.healthChecks({ team: { accounts: [] }, posts, now }).map((c) => c.title);
+    const stuckPost = { id: 's', title: 'Stuck one', status: 'scheduled', doc: { posting: { asanaError: { tries: 3, message: 'Asana 500' } } } };
+    const latePost = { id: 'l', title: 'Late one', status: 'scheduled', post_at: '2026-11-02T10:00:00Z', doc: { posting: { handoff: { at: 'x' }, asanaTaskGid: 'T' } } };
+    const onTime = { id: 'o', title: 'Later', status: 'scheduled', post_at: '2026-11-02T18:00:00Z', doc: { posting: { handoff: { at: 'x' }, asanaTaskGid: 'T' } } };
+    eq('health: posts that cannot reach Asana, and handed-off posts past their time', hp([stuckPost, latePost, onTime]).filter((t) => /Asana|past/.test(t)), ["1 post can't reach Asana", '1 handed-off post past its time']);
+    eq('health: binned posts and two failures say nothing', hp([{ ...stuckPost, status: 'rejected' }, { ...stuckPost, doc: { posting: { asanaError: { tries: 2 } } } }]).filter((t) => /Asana/.test(t)), []);
   }
 
   // México team (3 Nov 2026): its own time zone, language and news edition.

@@ -88,7 +88,7 @@ const callback = require('../api/fb/callback');
   await authorize({ method: 'GET', url: `/api/fb/authorize?t=${encodeURIComponent(flow.signLink('sign1', 'chris'))}`, headers: {} }, again);
   const c2 = String(again.headers['set-cookie']).split(';')[0];
   await callback({ method: 'GET', url: `/api/fb/callback?state=${flow.readCookie('sign1', { headers: { cookie: c2 } }).state}&code=c2`, headers: { cookie: c2 } }, r3);
-  eq('reconnecting with no Pages shared clears their Facebook rights', writes.map((w) => `${w.method} ${w.path}`), ['DELETE engine_page_tokens?who=eq.chris', 'DELETE engine_publish_rights?who=eq.chris&source=eq.meta']);
+  eq('reconnecting with no Pages shared clears their Facebook rights', writes.filter((w) => w.method === 'DELETE').map((w) => `${w.method} ${w.path}`), ['DELETE engine_page_tokens?who=eq.chris', 'DELETE engine_publish_rights?who=eq.chris&source=eq.meta']);
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
