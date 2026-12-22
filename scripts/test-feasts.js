@@ -50,3 +50,9 @@ console.log(`${n}/${n} feast tests passed`);
   assert.deepStrictEqual(p[0].feasts.map((f) => f.key), ['innocents']);
   console.log('covered: existing feast drafts are not written twice');
 }
+{
+  // Plan calendar markers are built from the same list (mcp/engine-tools feastDates).
+  const all = F.feastsIn(2027).map((f) => f.key);
+  for (const k of ['christmas', 'christmas-orthodox', 'epiphany', 'epiphany-orthodox', 'easter', 'easter-orthodox', 'pentecost', 'annunciation']) assert.ok(all.includes(k), k);
+  console.log('calendar list has Western and Orthodox feasts');
+}

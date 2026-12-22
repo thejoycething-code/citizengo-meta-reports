@@ -335,6 +335,20 @@ async function engineCopy(store, args, { who }) {
   return out;
 }
 
+// Feasts for every tradition on the Plan calendar (Chris, 22 Dec 2026),
+// Orthodox dates included; a feast already among the key dates is left out.
+function feastDates(keyDates, from, to) {
+  const F = require('../lib/feasts');
+  const y0 = Number(String(from).slice(0, 4)), y1 = Number(String(to).slice(0, 4));
+  const have = (f) => keyDates.some((k) => k.starts === f.date && String(k.title || '').toLowerCase().includes(f.name.toLowerCase().replace(/^the /, '').split(/[ ,(]/)[0]));
+  const out = [];
+  for (let y = y0; y <= y1; y++) for (const f of F.feastsIn(y)) {
+    if (f.date < String(from).slice(0, 10) || f.date > String(to).slice(0, 10) || have(f)) continue;
+    out.push({ team_id: null, starts: f.date, ends: null, title: f.name, kind: 'feast', confidence: 'fixed', angle: f.key === 'easter-orthodox' ? 'Kept on this day by every Orthodox church' : f.tradition === 'orthodox' ? 'Kept on this day by Orthodox churches on the Julian calendar' : `Kept by ${String(f.kept_by).replace(/^all\b/, 'Christians of every tradition')}` });
+  }
+  return out.sort((a, b) => a.starts.localeCompare(b.starts));
+}
+
 async function engineCalendar(store, args, { who }) {
   const ctx = await context(store, who);
   const from = args.from && /^\d{4}-\d{2}-\d{2}/.test(args.from) ? args.from : new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
@@ -353,7 +367,7 @@ async function engineCalendar(store, args, { who }) {
     from, to,
     teams: ctx.teams.map((t) => ({ id: t.id, name: t.name, flag: t.flag, mine: E.canEditTeam(ctx, t.id) })),
     items: E.calendarFor(posts, ctx),
-    key_dates: keyDates.concat(parl),
+    key_dates: keyDates.concat(parl, feastDates(keyDates, from, to)),
   });
 }
 
@@ -2898,4 +2912,4 @@ const ENGINE_TOOLS = [
   { name: 'engine_calendar', description: 'Content Engine calendar: every team\'s scheduled and posted items (read-only for teams you are not in) plus your own teams\' drafts and holds, and the key dates (CitizenGO-wide and your teams\' own), between from and to (YYYY-MM-DD).', inputSchema: obj({ from: { type: 'string' }, to: { type: 'string' } }), handler: engineCalendar },
 ];
 
-module.exports = { cached, wellFormed, signaturesFor, CACHE_MS, addDayGain, addPictures, convergence, convergenceBuilding, topicsOf, langOf, storyKeys, ENGINE_TOOLS, context };
+module.exports = { cached, wellFormed, signaturesFor, CACHE_MS, addDayGain, addPictures, convergence, convergenceBuilding, topicsOf, langOf, storyKeys, ENGINE_TOOLS, context, feastDates };
