@@ -4496,7 +4496,7 @@ document.addEventListener("click",async ev=>{
       catch(e){toast(e?.code==="too_large"?"An image is too large (20 MB max)":e?.code==="unsupported_type"?"Use JPG, PNG or WebP images":"Couldn't upload the images")}};inp.click();return}
   if(act==="gphoto"){const inp=$("#gfile");inp.value="";inp.onchange=async()=>{const f=inp.files[0];if(!f)return;toast("Uploading photo…");
       try{const r=await S.assets.upload(f);const c=JSON.parse(JSON.stringify(d.card||{}));
-        if(c.template==="carousel"){c.slides[S.slide].photo={id:r.id,url:r.url}}else{if(!["photo","photosplit"].includes(c.template)){c.headline=c.headline||c.quote||"";c.template="photosplit"}c.photo={id:r.id,url:r.url}}
+        if(c.template==="carousel"){c.slides[S.slide].photo={id:r.id,url:r.url}}else{if(!["photo","photosplit","cgo","free"].includes(c.template)){c.headline=c.headline||c.quote||"";c.template="photosplit"}c.photo={id:r.id,url:r.url}}
         await S.db.doc("drafts/"+d.id).update({card:c});await logFeedback({draftId:d.id,action:"graphic-photo",assetId:r.id,type:d.type,issue:d.issue});toast("Photo added")}
       catch(e){toast(e?.code==="too_large"?"That photo is too large (20 MB max)":e?.code==="unsupported_type"?"Use a JPG, PNG or WebP photo":"Couldn't upload the photo")}};inp.click();return}
   if(act==="gpo"){const c=JSON.parse(JSON.stringify(d.card||{}));const tgt=c.template==="carousel"?c.slides[S.slide]:c;const o=(tgt.photoOptions||[])[+b.dataset.i];if(!o)return;
